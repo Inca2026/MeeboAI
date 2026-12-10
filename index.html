@@ -116,9 +116,19 @@
       border: 1px solid #3c4043;
       border-radius: 16px;
       padding: 14px 16px;
+      flex-wrap: wrap;
+    }
+    .setting input {
+      background: #131314;
+      color: #e3e3e3;
+      border: 1px solid #3c4043;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      width: 170px;
     }
     .sub { display: block; font-size: 0.78rem; color: #9aa0a6; margin-top: 2px; }
-    .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
     .composer {
       background: #1e1f20;
@@ -156,7 +166,7 @@
       <div class="brand">
         <button id="menuBtn" class="btn" type="button">Chats</button>
         <span class="spark">✦</span>
-        <span>Meebo</span>
+        <span id="brandName">Meebo</span>
       </div>
       <button id="tabSet" class="btn" type="button">Settings</button>
     </header>
@@ -164,6 +174,16 @@
     <div id="log" class="panel"></div>
 
     <div id="settings" class="panel hidden">
+      <div class="setting">
+        <div>
+          <strong>Meebo Super (Gemini)</strong>
+          <span class="sub">Uses your Gemini key. Password stays in this tab only.</span>
+        </div>
+        <div class="seg">
+          <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
+          <input id="passInput" type="password" placeholder="Password" />
+        </div>
+      </div>
       <div class="setting">
         <div>
           <strong>Riddle mode</strong>
@@ -232,9 +252,12 @@
     let imgMode = false;
     let pendingMedia = [];
     let pendingKind = null;
+    let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
+
+    passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
 
     const save = () => localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 30)));
     const active = () => convos.find((c) => c.id === activeId) || null;
@@ -396,13 +419,21 @@
     }
 
     function syncUI() {
+      brandName.textContent = superMode ? "Meebo Super" : "Meebo";
       log.classList.toggle("hidden", showSettings);
       dock.classList.toggle("hidden", showSettings);
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
       imgModeBtn.classList.toggle("active", imgMode);
       imgModeBtn.setAttribute("aria-pressed", String(imgMode));
-      m.placeholder = imgMode ? "Describe a simple picture..." : "Ask Meebo...";
+      m.placeholder = imgMode
+        ? "Describe a simple picture..."
+        : superMode
+          ? "Ask Meebo Super..."
+          : "Ask Meebo...";
+      superBtn.classList.toggle("active", superMode);
+      superBtn.setAttribute("aria-pressed", String(superMode));
+      superBtn.textContent = superMode ? "On" : "Off";
       riddleBtn.classList.toggle("active", riddleMode);
       riddleBtn.setAttribute("aria-pressed", String(riddleMode));
       riddleBtn.textContent = riddleMode ? "On" : "Off";
@@ -415,6 +446,13 @@
     tabSet.onclick = () => { showSettings = !showSettings; syncUI(); };
     imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); m.focus(); };
     attachBtn.onclick = () => filePick.click();
+
+    passInput.oninput = () => sessionStorage.setItem("meebo_super_pass", passInput.value);
+    superBtn.onclick = () => {
+      superMode = !superMode;
+      sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
+      syncUI();
+    };
 
     filePick.onchange = async () => {
       const file = filePick.files?.[0];
@@ -505,11 +543,21 @@
       try {
         const payload = wantImage
           ? { mode: "image", prompt: txt }
-          : { messages: c.messages.slice(-8), riddleMode, tokenTier, media, mediaKind };
+          : {
+              messages: c.messages.slice(superMode ? -12 : -8),
+              riddleMode,
+              tokenTier,
+              media,
+              mediaKind,
+              superMode,
+            };
 
         const r = await fetch(WORKER, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "X-Meebo-Pass": passInput.value,
+          },
           body: JSON.stringify(payload),
         });
         const d = await r.json();
