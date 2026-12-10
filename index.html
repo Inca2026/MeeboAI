@@ -8,7 +8,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font: 15px/1.45 system-ui, -apple-system, sans-serif;
       background: #0f172a;
       color: #e2e8f0;
       display: flex;
@@ -17,160 +17,323 @@
     }
     .app {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       display: flex;
       flex-direction: column;
       height: 100%;
-      padding: 16px;
-      gap: 12px;
+      padding: 14px;
+      gap: 10px;
     }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid #1e293b;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
-    #clear {
+    h1 { margin: 0; font-size: 1.1rem; }
+    .tabs, form { display: flex; gap: 6px; }
+    .tabs { flex-wrap: wrap; }
+    .btn {
       background: #1e293b;
       color: #cbd5e1;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       cursor: pointer;
+      font-size: 0.84rem;
     }
-    #log {
+    .btn.active, button[type="submit"] {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .hidden { display: none !important; }
+    #log, #saved {
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-right: 4px;
+      gap: 9px;
     }
     .msg {
-      max-width: 82%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      line-height: 1.45;
-      white-space: pre-wrap;
+      max-width: 86%;
+      padding: 9px 12px;
+      border-radius: 13px;
       word-break: break-word;
+      white-space: pre-wrap;
     }
-    .user {
-      align-self: flex-end;
-      background: #2563eb;
-      color: #fff;
-    }
+    .user { align-self: flex-end; background: #2563eb; color: #fff; }
     .bot {
       align-self: flex-start;
       background: #1e293b;
-      color: #f1f5f9;
-    }
-    form {
       display: flex;
+      flex-direction: column;
       gap: 8px;
+    }
+    .card {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .chead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 9px;
+      background: #0b1220;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    pre {
+      margin: 0;
+      padding: 9px;
+      overflow-x: auto;
+      font: 13px/1.4 ui-monospace, monospace;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 8px;
+    }
+    .row.cur { border-color: #2563eb; }
+    .open {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: #f1f5f9;
+      cursor: pointer;
+      padding: 0;
     }
     input {
       flex: 1;
-      padding: 12px;
-      border-radius: 10px;
+      padding: 10px;
+      border-radius: 9px;
       border: 1px solid #334155;
       background: #1e293b;
       color: #f8fafc;
       font-size: 1rem;
     }
     button[type="submit"] {
-      padding: 0 18px;
+      padding: 0 16px;
       border: 0;
-      border-radius: 10px;
-      background: #2563eb;
-      color: #fff;
+      border-radius: 9px;
       font-weight: 600;
       cursor: pointer;
     }
-    button:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
+    button:disabled { opacity: 0.55; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
       <h1>Meebo</h1>
-      <button id="clear" type="button">New chat</button>
+      <div class="tabs">
+        <button id="tabChat" class="btn active" type="button">Chat</button>
+        <button id="tabSaved" class="btn" type="button">Conversations</button>
+        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Riddles: off</button>
+        <button id="tierBtn" class="btn" type="button">Meebo Medium</button>
+        <button id="clear" class="btn" type="button">New chat</button>
+      </div>
     </header>
     <div id="log"></div>
+    <div id="saved" class="hidden"></div>
     <form id="f">
       <input id="m" placeholder="Message Meebo..." autocomplete="off" />
       <button id="send" type="submit">Send</button>
     </form>
   </div>
-
   <script>
-    const WORKER_NAME = "shy-bird-90c3";
-    const CF_SUBDOMAIN = "gage-emmons";
-    const WORKER = "https://" + WORKER_NAME + "." + CF_SUBDOMAIN + ".workers.dev";
+    const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
+    const STORE = "meebo_convos_v1";
+    const TIERS = ["low", "medium", "high"];
+    const LABELS = { low: "Meebo Low", medium: "Meebo Medium", high: "Meebo High" };
 
-    const log = document.getElementById("log");
-    const form = document.getElementById("f");
-    const input = document.getElementById("m");
-    const send = document.getElementById("send");
-    const clear = document.getElementById("clear");
+    const el = (tag, cls, txt) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (txt != null) node.textContent = txt;
+      return node;
+    };
 
-    const history = [];
+    let convos = [];
+    try {
+      convos = JSON.parse(localStorage.getItem(STORE) || "[]");
+      if (!Array.isArray(convos)) convos = [];
+    } catch {}
 
-    function addBubble(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      log.appendChild(div);
+    let activeId = null;
+    let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
+    let tokenTier = localStorage.getItem("meebo_tier_v1");
+    if (!TIERS.includes(tokenTier)) tokenTier = "medium";
+
+    const save = () => localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 30)));
+    const active = () => convos.find((c) => c.id === activeId) || null;
+
+    const sync = () => {
+      riddleBtn.classList.toggle("active", riddleMode);
+      riddleBtn.setAttribute("aria-pressed", String(riddleMode));
+      riddleBtn.textContent = riddleMode ? "Riddles: on" : "Riddles: off";
+      tierBtn.textContent = LABELS[tokenTier];
+    };
+
+    const copy = (txt, btn) => {
+      const done = () => {
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+      };
+      const fb = () => {
+        const ta = el("textarea", "", txt);
+        document.body.append(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        done();
+      };
+      navigator.clipboard?.writeText
+        ? navigator.clipboard.writeText(txt).then(done).catch(fb)
+        : fb();
+    };
+
+    function renderBot(box, txt) {
+      box.innerHTML = "";
+      const re = /```([\w+-]*)\n([\s\(\S\)]*?)```/g;
+      let i = 0;
+      let match;
+      while ((match = re.exec(txt)) !== null) {
+        const before = txt.slice(i, match.index).trim();
+        if (before) box.append(el("div", "", before));
+        const code = match[2].replace(/\n$/, "");
+        const card = el("div", "card");
+        const head = el("div", "chead");
+        const btn = el("button", "btn", "Copy");
+        btn.type = "button";
+        btn.onclick = () => copy(code, btn);
+        head.append(el("span", "", match[1] || "code"), btn);
+        const pre = el("pre");
+        pre.append(el("code", "", code));
+        card.append(head, pre);
+        box.append(card);
+        i = re.lastIndex;
+      }
+      const after = txt.slice(i).trim();
+      if (after || !box.childNodes.length) box.append(el("div", "", after || txt));
+    }
+    const add = (txt, who) => {
+      const div = el("div", "msg " + who);
+      who === "bot" ? renderBot(div, txt) : (div.textContent = txt);
+      log.append(div);
       log.scrollTop = log.scrollHeight;
       return div;
+    };
+
+    const drawChat = () => {
+      log.innerHTML = "";
+      const c = active();
+      if (!c || !c.messages.length) return add("yo, i'm meebo. what's good?", "bot");
+      c.messages.forEach((x) => add(x.content, x.role === "user" ? "user" : "bot"));
+    };
+
+    function drawSaved() {
+      saved.innerHTML = "";
+      if (!convos.length) return saved.append(el("div", "", "No saved conversations yet."));
+      convos.forEach((c) => {
+        const row = el("div", "row" + (c.id === activeId ? " cur" : ""));
+        const open = el("button", "open", (c.title || "Untitled") + " (" + c.messages.length + ")");
+        const del = el("button", "btn", "Delete");
+        open.type = del.type = "button";
+        open.onclick = () => { activeId = c.id; view(true); drawChat(); };
+        del.onclick = () => {
+          convos = convos.filter((k) => k.id !== c.id);
+          if (activeId === c.id) activeId = null;
+          save();
+          drawSaved();
+          drawChat();
+        };
+        row.append(open, del);
+        saved.append(row);
+      });
     }
 
-    addBubble("Hey, I'm Meebo. What's up?", "bot");
-
-    clear.onclick = () => {
-      history.length = 0;
-      log.innerHTML = "";
-      addBubble("Fresh chat. What's up?", "bot");
+    const view = (chat) => {
+      log.classList.toggle("hidden", !chat);
+      f.classList.toggle("hidden", !chat);
+      saved.classList.toggle("hidden", chat);
+      tabChat.classList.toggle("active", chat);
+      tabSaved.classList.toggle("active", !chat);
+      if (!chat) drawSaved();
     };
 
-    form.onsubmit = async (e) => {
+    tabChat.onclick = () => view(true);
+    tabSaved.onclick = () => view(false);
+    clear.onclick = () => { activeId = null; view(true); drawChat(); m.focus(); };
+
+    riddleBtn.onclick = () => {
+      riddleMode = !riddleMode;
+      localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
+      sync();
+    };
+
+    tierBtn.onclick = () => {
+      tokenTier = TIERS[(TIERS.indexOf(tokenTier) + 1) % TIERS.length];
+      localStorage.setItem("meebo_tier_v1", tokenTier);
+      sync();
+    };
+
+    f.onsubmit = async (e) => {
       e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      input.value = "";
+      const txt = m.value.trim();
+      if (!txt) return;
+      m.value = "";
       send.disabled = true;
-      history.push({ role: "user", content: text });
-      addBubble(text, "user");
 
-      const thinking = addBubble("...", "bot");
+      let c = active();
+      if (!c) {
+        c = { id: String(Date.now()), title: txt.slice(0, 42), messages: [] };
+        convos.unshift(c);
+        activeId = c.id;
+      }
+
+      c.messages.push({ role: "user", content: txt });
+      save();
+      add(txt, "user");
+      const wait = add("...", "bot");
 
       try {
-        const res = await fetch(WORKER, {
+        const r = await fetch(WORKER, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.slice(-8) }),
+          body: JSON.stringify({
+            messages: c.messages.slice(-8),
+            riddleMode,
+            tokenTier,
+          }),
         });
-        const data = await res.json();
-        const reply = data.reply || data.error || "No reply.";
-        thinking.textContent = reply;
-        if (data.reply) {
-          history.push({ role: "assistant", content: reply });
+        const d = await r.json();
+        const reply = d.reply || d.error || "No reply.";
+        renderBot(wait, reply);
+        if (d.reply) {
+          c.messages.push({ role: "assistant", content: reply });
+          save();
         }
       } catch (err) {
-        thinking.textContent = "Couldn't reach Meebo (" + err.message + ").";
-      } finally {
-        send.disabled = false;
-        input.focus();
+        renderBot(wait, "Couldn't reach Meebo (" + err.message + ").");
       }
+
+      send.disabled = false;
+      m.focus();
     };
+
+    sync();
+    drawChat();
   </script>
 </body>
 </html>
