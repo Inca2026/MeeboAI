@@ -121,6 +121,31 @@
       white-space: pre;
       font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    .thinking {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      color: #9aa0a6;
+      font-size: 0.88rem;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7cacf8;
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .dot:nth-child(2) { animation-delay: 0.16s; }
+    .dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+    .cool-wrap { margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .cool-text { font-size: 0.78rem; color: #c2e7ff; }
+    .cool-track { height: 5px; border-radius: 999px; background: #282a2c; overflow: hidden; }
+    .cool-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4285f4, #9b72cb); }
     .setting {
       display: flex;
       align-items: center;
@@ -208,7 +233,7 @@
       <div class="setting">
         <div>
           <strong>Reply cap</strong>
-          <span class="sub">Low (220) · Medium (500) · High (900) tokens</span>
+          <span class="sub">Regular Meebo only: Low (220) · Medium (500) · High (900)</span>
         </div>
         <div class="seg" id="tierGroup">
           <button class="btn" type="button" data-tier="low">Meebo Low</button>
@@ -226,6 +251,10 @@
     </div>
 
     <div class="dock" id="dock">
+      <div id="coolWrap" class="cool-wrap hidden">
+        <div id="coolText" class="cool-text"></div>
+        <div class="cool-track"><div id="coolFill" class="cool-fill"></div></div>
+      </div>
       <form id="f" class="composer">
         <input id="m" placeholder="Ask Meebo..." autocomplete="off" />
         <div class="tools">
@@ -246,6 +275,7 @@
     const STORE = "meebo_convos_v1";
     const TIERS = ["low", "medium", "high"];
     const SUPER_RPM = 10;
+    const SUPER_GAP_MS = 4000;
     const SUPER_LOG_KEY = "meebo_super_rpm_v1";
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
@@ -352,29 +382,62 @@
         : fb();
     };
 
+    function splitFences(txt) {
+      const lines = String(txt || "").replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let buf = [];
+      let inCode = false;
+      let lang = "code";
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!inCode && trimmed.startsWith("```")) {
+          if (buf.length) out.push({ type: "text", text: buf.join("\n").trim() });
+          buf = [];
+          inCode = true;
+          lang = trimmed.slice(3).trim() || "code";
+        } else if (inCode && trimmed.startsWith("```")) {
+          out.push({ type: "code", lang, text: buf.join("\n") });
+          buf = [];
+          inCode = false;
+          lang = "code";
+        } else {
+          buf.push(line);
+        }
+      }
+
+      if (buf.length) {
+        out.push(
+          inCode
+            ? { type: "code", lang, text: buf.join("\n") }
+            : { type: "text", text: buf.join("\n").trim() }
+        );
+      }
+      return out;
+    }
+
     function renderBot(box, txt, truncated = false, image = "") {
       box.innerHTML = "";
-      const re = /```([\w+-]*)[ \t]*\(\r\)?\n([\s\(\S\)]*?)```/g;
-      let i = 0;
-      let match;
-      while ((match = re.exec(txt)) !== null) {
-        const before = txt.slice(i, match.index).trim();
-        if (before) box.append(el("div", "", before));
-        const code = match[2].replace(/\r?\n$/, "");
-        const card = el("div", "card");
-        const head = el("div", "chead");
-        const btn = el("button", "btn", "Copy code");
-        btn.type = "button";
-        btn.onclick = () => copy(code, btn);
-        head.append(el("span", "", match[1] || "code"), btn);
-        const pre = el("pre");
-        pre.append(el("code", "", code));
-        card.append(head, pre);
-        box.append(card);
-        i = re.lastIndex;
+      const parts = splitFences(txt);
+
+      for (const part of parts) {
+        if (part.type === "text" && part.text) {
+          box.append(el("div", "", part.text));
+        } else if (part.type === "code") {
+          const card = el("div", "card");
+          const head = el("div", "chead");
+          const btn = el("button", "btn", "Copy code");
+          btn.type = "button";
+          btn.onclick = () => copy(part.text, btn);
+          head.append(el("span", "", part.lang), btn);
+          const pre = el("pre");
+          pre.append(el("code", "", part.text));
+          card.append(head, pre);
+          box.append(card);
+        }
       }
-      const after = txt.slice(i).trim();
-      if (after || (!box.childNodes.length && !image)) box.append(el("div", "", after || txt));
+
+      if (!box.childNodes.length && !image) box.append(el("div", "", txt));
       if (image) {
         const pic = el("img", "gen-img");
         pic.src = image;
@@ -382,6 +445,17 @@
         box.append(pic);
       }
       if (truncated) box.append(el("div", "cap-note", CAP_TEXT));
+    }
+
+    function addThinking() {
+      const box = el("div", "msg bot");
+      const wrap = el("div", "thinking");
+      wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
+      wrap.append(el("span", "", superMode ? "Meebo Super is thinking" : "Meebo is thinking"));
+      box.append(wrap);
+      log.append(box);
+      log.scrollTop = log.scrollHeight;
+      return box;
     }
 
     const add = (txt, who, truncated = false, image = "") => {
@@ -457,7 +531,6 @@
         btn.classList.toggle("active", btn.dataset.tier === tokenTier);
       });
     }
-
     function getSuperHits() {
       const cutoff = Date.now() - 60000;
       try {
@@ -468,10 +541,20 @@
       }
     }
 
-    function superWaitSeconds() {
+    function getSuperCooldown() {
+      const now = Date.now();
       const hits = getSuperHits();
-      if (hits.length < SUPER_RPM) return 0;
-      return Math.max(1, Math.ceil((hits[0] + 60000 - Date.now()) / 1000));
+      let ms = 0;
+      let total = SUPER_GAP_MS;
+      if (hits.length) {
+        const gapLeft = hits[hits.length - 1] + SUPER_GAP_MS - now;
+        if (gapLeft > ms) { ms = gapLeft; total = SUPER_GAP_MS; }
+      }
+      if (hits.length >= SUPER_RPM) {
+        const rpmLeft = hits[0] + 60000 - now;
+        if (rpmLeft > ms) { ms = rpmLeft; total = 60000; }
+      }
+      return { ms: Math.max(0, ms), total };
     }
 
     function recordSuperHit() {
@@ -480,18 +563,25 @@
       localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
     }
 
-    setInterval(() => {
-      if (send.disabled) return;
-      const waitSec = superMode && !imgMode ? superWaitSeconds() : 0;
-      send.textContent = waitSec > 0 ? waitSec + "s" : "Send";
-      if (!waitSec && attachStatus.textContent.startsWith("Super cooldown:")) {
-        attachStatus.textContent = "";
+    function paintCooldown() {
+      const activeCool = superMode && !imgMode && !showSettings;
+      const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
+      coolWrap.classList.toggle("hidden", ms <= 0);
+      if (ms > 0) {
+        const sec = (ms / 1000).toFixed(1);
+        coolText.textContent = "Meebo Super cooldown · " + sec + "s";
+        coolFill.style.width = Math.min(100, (ms / total) * 100) + "%";
+        if (!send.disabled) send.textContent = Math.ceil(ms / 1000) + "s";
+      } else if (!send.disabled) {
+        send.textContent = "Send";
       }
-    }, 500);
+    }
+
+    setInterval(paintCooldown, 100);
 
     menuBtn.onclick = () => sidebar.classList.toggle("closed");
-    tabSet.onclick = () => { showSettings = !showSettings; syncUI(); };
-    imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); m.focus(); };
+    tabSet.onclick = () => { showSettings = !showSettings; syncUI(); paintCooldown(); };
+    imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); paintCooldown(); m.focus(); };
     attachBtn.onclick = () => filePick.click();
 
     passInput.oninput = () => sessionStorage.setItem("meebo_super_pass", passInput.value);
@@ -499,6 +589,7 @@
       superMode = !superMode;
       sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
       syncUI();
+      paintCooldown();
     };
 
     filePick.onchange = async () => {
@@ -563,12 +654,9 @@
       const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
       if (!txt && !pendingMedia.length) return;
 
-      if (superMode && !wantImage) {
-        const waitSec = superWaitSeconds();
-        if (waitSec > 0) {
-          attachStatus.textContent = "Super cooldown: " + waitSec + "s";
-          return;
-        }
+      if (superMode && !wantImage && getSuperCooldown().ms > 0) {
+        paintCooldown();
+        return;
       }
 
       m.value = "";
@@ -593,10 +681,13 @@
       save();
       drawSaved();
       add(shown, "user");
-      const wait = add("...", "bot");
+      const wait = addThinking();
 
       try {
-        if (superMode && !wantImage) recordSuperHit();
+        if (superMode && !wantImage) {
+          recordSuperHit();
+          paintCooldown();
+        }
 
         const payload = wantImage
           ? { mode: "image", prompt: txt }
@@ -630,12 +721,14 @@
       }
 
       send.disabled = false;
+      paintCooldown();
       m.focus();
     };
 
     syncUI();
     drawSaved();
     drawChat();
+    paintCooldown();
   </script>
 </body>
 </html>
