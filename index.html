@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meebo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      height: 100dvh;
+    }
+    .app {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 16px;
+      gap: 12px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    #clear {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    #log {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .user {
+      align-self: flex-end;
+      background: #2563eb;
+      color: #fff;
+    }
+    .bot {
+      align-self: flex-start;
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+    }
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 1rem;
+    }
+    button[type="submit"] {
+      padding: 0 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Meebo</h1>
+      <button id="clear" type="button">New chat</button>
+    </header>
+    <div id="log"></div>
+    <form id="f">
+      <input id="m" placeholder="Message Meebo..." autocomplete="off" />
+      <button id="send" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const WORKER_NAME = "shy-bird-90c3";
+    const CF_SUBDOMAIN = "gage-emmons";
+    const WORKER = "https://" + WORKER_NAME + "." + CF_SUBDOMAIN + ".workers.dev";
+
+    const log = document.getElementById("log");
+    const form = document.getElementById("f");
+    const input = document.getElementById("m");
+    const send = document.getElementById("send");
+    const clear = document.getElementById("clear");
+
+    const history = [];
+
+    function addBubble(text, who) {
+      const div = document.createElement("div");
+      div.className = "msg " + who;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    }
+
+    addBubble("Hey, I'm Meebo. What's up?", "bot");
+
+    clear.onclick = () => {
+      history.length = 0;
+      log.innerHTML = "";
+      addBubble("Fresh chat. What's up?", "bot");
+    };
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = "";
+      send.disabled = true;
+      history.push({ role: "user", content: text });
+      addBubble(text, "user");
+
+      const thinking = addBubble("...", "bot");
+
+      try {
+        const res = await fetch(WORKER, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history.slice(-8) }),
+        });
+        const data = await res.json();
+        const reply = data.reply || data.error || "No reply.";
+        thinking.textContent = reply;
+        if (data.reply) {
+          history.push({ role: "assistant", content: reply });
+        }
+      } catch (err) {
+        thinking.textContent = "Couldn't reach Meebo (" + err.message + ").";
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    };
+  </script>
+</body>
+</html>
