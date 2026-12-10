@@ -41,7 +41,7 @@
       color: #cbd5e1;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       cursor: pointer;
       font-size: 0.84rem;
     }
@@ -51,12 +51,13 @@
       color: #fff;
     }
     .hidden { display: none !important; }
-    #log, #saved {
+    .panel {
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
+      padding-right: 2px;
     }
     .msg {
       max-width: 86%;
@@ -73,6 +74,7 @@
       flex-direction: column;
       gap: 8px;
     }
+    .cap-note { font-size: 0.75rem; color: #94a3b8; }
     .card {
       background: #020617;
       border: 1px solid #334155;
@@ -94,14 +96,15 @@
       overflow-x: auto;
       font: 13px/1.4 ui-monospace, monospace;
     }
-    .row {
+    .row, .setting {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 8px;
+      border-radius: 10px;
+      padding: 10px 12px;
     }
     .row.cur { border-color: #2563eb; }
     .open {
@@ -112,7 +115,10 @@
       color: #f1f5f9;
       cursor: pointer;
       padding: 0;
+      font-size: 0.94rem;
     }
+    .sub { display: block; font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+    .seg { display: flex; gap: 4px; flex-wrap: wrap; }
     input {
       flex: 1;
       padding: 10px;
@@ -139,13 +145,42 @@
       <div class="tabs">
         <button id="tabChat" class="btn active" type="button">Chat</button>
         <button id="tabSaved" class="btn" type="button">Conversations</button>
-        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Riddles: off</button>
-        <button id="tierBtn" class="btn" type="button">Meebo Medium</button>
+        <button id="tabSet" class="btn" type="button">Settings</button>
         <button id="clear" class="btn" type="button">New chat</button>
       </div>
     </header>
-    <div id="log"></div>
-    <div id="saved" class="hidden"></div>
+
+    <div id="log" class="panel"></div>
+    <div id="saved" class="panel hidden"></div>
+
+    <div id="settings" class="panel hidden">
+      <div class="setting">
+        <div>
+          <strong>Riddle mode</strong>
+          <span class="sub">Answer in 2–4 line riddles. Hit New chat when switching.</span>
+        </div>
+        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Reply cap</strong>
+          <span class="sub">Low (220) · Medium (500) · High (900) tokens</span>
+        </div>
+        <div class="seg" id="tierGroup">
+          <button class="btn" type="button" data-tier="low">Meebo Low</button>
+          <button class="btn" type="button" data-tier="medium">Meebo Medium</button>
+          <button class="btn" type="button" data-tier="high">Meebo High</button>
+        </div>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Saved chats</strong>
+          <span class="sub">Stored only in this browser.</span>
+        </div>
+        <button id="wipeAll" class="btn" type="button">Clear all</button>
+      </div>
+    </div>
+
     <form id="f">
       <input id="m" placeholder="Message Meebo..." autocomplete="off" />
       <button id="send" type="submit">Send</button>
@@ -155,7 +190,8 @@
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE = "meebo_convos_v1";
     const TIERS = ["low", "medium", "high"];
-    const LABELS = { low: "Meebo Low", medium: "Meebo Medium", high: "Meebo High" };
+    const CAP_TEXT =
+      "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
 
     const el = (tag, cls, txt) => {
       const node = document.createElement(tag);
@@ -178,13 +214,6 @@
     const save = () => localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 30)));
     const active = () => convos.find((c) => c.id === activeId) || null;
 
-    const sync = () => {
-      riddleBtn.classList.toggle("active", riddleMode);
-      riddleBtn.setAttribute("aria-pressed", String(riddleMode));
-      riddleBtn.textContent = riddleMode ? "Riddles: on" : "Riddles: off";
-      tierBtn.textContent = LABELS[tokenTier];
-    };
-
     const copy = (txt, btn) => {
       const done = () => {
         btn.textContent = "Copied";
@@ -203,7 +232,7 @@
         : fb();
     };
 
-    function renderBot(box, txt) {
+    function renderBot(box, txt, truncated = false) {
       box.innerHTML = "";
       const re = /```([\w+-]*)\n([\s\(\S\)]*?)```/g;
       let i = 0;
@@ -226,10 +255,11 @@
       }
       const after = txt.slice(i).trim();
       if (after || !box.childNodes.length) box.append(el("div", "", after || txt));
+      if (truncated) box.append(el("div", "cap-note", CAP_TEXT));
     }
-    const add = (txt, who) => {
+    const add = (txt, who, truncated = false) => {
       const div = el("div", "msg " + who);
-      who === "bot" ? renderBot(div, txt) : (div.textContent = txt);
+      who === "bot" ? renderBot(div, txt, truncated) : (div.textContent = txt);
       log.append(div);
       log.scrollTop = log.scrollHeight;
       return div;
@@ -239,7 +269,9 @@
       log.innerHTML = "";
       const c = active();
       if (!c || !c.messages.length) return add("yo, i'm meebo. what's good?", "bot");
-      c.messages.forEach((x) => add(x.content, x.role === "user" ? "user" : "bot"));
+      c.messages.forEach((x) =>
+        add(x.content, x.role === "user" ? "user" : "bot", Boolean(x.truncated))
+      );
     };
 
     function drawSaved() {
@@ -247,10 +279,13 @@
       if (!convos.length) return saved.append(el("div", "", "No saved conversations yet."));
       convos.forEach((c) => {
         const row = el("div", "row" + (c.id === activeId ? " cur" : ""));
-        const open = el("button", "open", (c.title || "Untitled") + " (" + c.messages.length + ")");
+        const open = el("button", "open", c.title || "Untitled");
+        open.type = "button";
+        open.append(el("span", "sub", c.messages.length + " msgs"));
+        open.onclick = () => { activeId = c.id; show("chat"); drawChat(); };
+
         const del = el("button", "btn", "Delete");
-        open.type = del.type = "button";
-        open.onclick = () => { activeId = c.id; view(true); drawChat(); };
+        del.type = "button";
         del.onclick = () => {
           convos = convos.filter((k) => k.id !== c.id);
           if (activeId === c.id) activeId = null;
@@ -263,29 +298,52 @@
       });
     }
 
-    const view = (chat) => {
-      log.classList.toggle("hidden", !chat);
-      f.classList.toggle("hidden", !chat);
-      saved.classList.toggle("hidden", chat);
-      tabChat.classList.toggle("active", chat);
-      tabSaved.classList.toggle("active", !chat);
-      if (!chat) drawSaved();
-    };
+    function syncSettings() {
+      riddleBtn.classList.toggle("active", riddleMode);
+      riddleBtn.setAttribute("aria-pressed", String(riddleMode));
+      riddleBtn.textContent = riddleMode ? "On" : "Off";
+      tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === tokenTier);
+      });
+    }
 
-    tabChat.onclick = () => view(true);
-    tabSaved.onclick = () => view(false);
-    clear.onclick = () => { activeId = null; view(true); drawChat(); m.focus(); };
+    function show(name) {
+      log.classList.toggle("hidden", name !== "chat");
+      f.classList.toggle("hidden", name !== "chat");
+      saved.classList.toggle("hidden", name !== "saved");
+      settings.classList.toggle("hidden", name !== "settings");
+      tabChat.classList.toggle("active", name === "chat");
+      tabSaved.classList.toggle("active", name === "saved");
+      tabSet.classList.toggle("active", name === "settings");
+      if (name === "saved") drawSaved();
+      if (name === "settings") syncSettings();
+    }
+
+    tabChat.onclick = () => show("chat");
+    tabSaved.onclick = () => show("saved");
+    tabSet.onclick = () => show("settings");
+    clear.onclick = () => { activeId = null; show("chat"); drawChat(); m.focus(); };
 
     riddleBtn.onclick = () => {
       riddleMode = !riddleMode;
       localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
-      sync();
+      syncSettings();
     };
 
-    tierBtn.onclick = () => {
-      tokenTier = TIERS[(TIERS.indexOf(tokenTier) + 1) % TIERS.length];
+    tierGroup.onclick = (e) => {
+      const tier = e.target.dataset?.tier;
+      if (!TIERS.includes(tier)) return;
+      tokenTier = tier;
       localStorage.setItem("meebo_tier_v1", tokenTier);
-      sync();
+      syncSettings();
+    };
+
+    wipeAll.onclick = () => {
+      convos = [];
+      activeId = null;
+      save();
+      drawChat();
+      show("chat");
     };
 
     f.onsubmit = async (e) => {
@@ -319,9 +377,10 @@
         });
         const d = await r.json();
         const reply = d.reply || d.error || "No reply.";
-        renderBot(wait, reply);
+        const truncated = Boolean(d.truncated);
+        renderBot(wait, reply, truncated);
         if (d.reply) {
-          c.messages.push({ role: "assistant", content: reply });
+          c.messages.push({ role: "assistant", content: reply, truncated });
           save();
         }
       } catch (err) {
@@ -332,7 +391,7 @@
       m.focus();
     };
 
-    sync();
+    syncSettings();
     drawChat();
   </script>
 </body>
