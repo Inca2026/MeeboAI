@@ -93,20 +93,34 @@
       padding: 11px 16px;
       border-radius: 20px 20px 6px 20px;
     }
-    .bot { align-self: flex-start; display: flex; flex-direction: column; gap: 10px; }
+    .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .cap-note { font-size: 0.76rem; color: #9aa0a6; }
     .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #3c4043; }
-    .card { background: #1e1f20; border: 1px solid #3c4043; border-radius: 14px; overflow: hidden; }
+    .card {
+      width: 100%;
+      background: #1e1f20;
+      border: 1px solid #3c4043;
+      border-radius: 14px;
+      overflow: hidden;
+    }
     .chead {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 12px;
+      padding: 8px 12px;
       background: #282a2c;
       font-size: 0.78rem;
       color: #9aa0a6;
     }
-    pre { margin: 0; padding: 12px; overflow-x: auto; font: 13px/1.45 ui-monospace, monospace; }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      overflow-y: visible;
+      max-height: none;
+      white-space: pre;
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
     .setting {
       display: flex;
       align-items: center;
@@ -231,6 +245,8 @@
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE = "meebo_convos_v1";
     const TIERS = ["low", "medium", "high"];
+    const SUPER_RPM = 10;
+    const SUPER_LOG_KEY = "meebo_super_rpm_v1";
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
 
@@ -321,7 +337,7 @@
     const copy = (txt, btn) => {
       const done = () => {
         btn.textContent = "Copied";
-        setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+        setTimeout(() => { btn.textContent = "Copy code"; }, 1200);
       };
       const fb = () => {
         const ta = el("textarea", "", txt);
@@ -338,16 +354,16 @@
 
     function renderBot(box, txt, truncated = false, image = "") {
       box.innerHTML = "";
-      const re = /```([\w+-]*)\n([\s\(\S\)]*?)```/g;
+      const re = /```([\w+-]*)[ \t]*\(\r\)?\n([\s\(\S\)]*?)```/g;
       let i = 0;
       let match;
       while ((match = re.exec(txt)) !== null) {
         const before = txt.slice(i, match.index).trim();
         if (before) box.append(el("div", "", before));
-        const code = match[2].replace(/\n$/, "");
+        const code = match[2].replace(/\r?\n$/, "");
         const card = el("div", "card");
         const head = el("div", "chead");
-        const btn = el("button", "btn", "Copy");
+        const btn = el("button", "btn", "Copy code");
         btn.type = "button";
         btn.onclick = () => copy(code, btn);
         head.append(el("span", "", match[1] || "code"), btn);
@@ -442,6 +458,37 @@
       });
     }
 
+    function getSuperHits() {
+      const cutoff = Date.now() - 60000;
+      try {
+        const arr = JSON.parse(localStorage.getItem(SUPER_LOG_KEY) || "[]");
+        return Array.isArray(arr) ? arr.filter((t) => typeof t === "number" && t > cutoff) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function superWaitSeconds() {
+      const hits = getSuperHits();
+      if (hits.length < SUPER_RPM) return 0;
+      return Math.max(1, Math.ceil((hits[0] + 60000 - Date.now()) / 1000));
+    }
+
+    function recordSuperHit() {
+      const hits = getSuperHits();
+      hits.push(Date.now());
+      localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
+    }
+
+    setInterval(() => {
+      if (send.disabled) return;
+      const waitSec = superMode && !imgMode ? superWaitSeconds() : 0;
+      send.textContent = waitSec > 0 ? waitSec + "s" : "Send";
+      if (!waitSec && attachStatus.textContent.startsWith("Super cooldown:")) {
+        attachStatus.textContent = "";
+      }
+    }, 500);
+
     menuBtn.onclick = () => sidebar.classList.toggle("closed");
     tabSet.onclick = () => { showSettings = !showSettings; syncUI(); };
     imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); m.focus(); };
@@ -516,6 +563,14 @@
       const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
       if (!txt && !pendingMedia.length) return;
 
+      if (superMode && !wantImage) {
+        const waitSec = superWaitSeconds();
+        if (waitSec > 0) {
+          attachStatus.textContent = "Super cooldown: " + waitSec + "s";
+          return;
+        }
+      }
+
       m.value = "";
       send.disabled = true;
 
@@ -541,6 +596,8 @@
       const wait = add("...", "bot");
 
       try {
+        if (superMode && !wantImage) recordSuperHit();
+
         const payload = wantImage
           ? { mode: "image", prompt: txt }
           : {
