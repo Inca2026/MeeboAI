@@ -8,156 +8,166 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font: 15px/1.45 system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+      background: #131314;
+      color: #e3e3e3;
       display: flex;
-      justify-content: center;
       height: 100dvh;
+      overflow: hidden;
     }
-    .app {
-      width: 100%;
-      max-width: 720px;
+    aside {
+      width: 260px;
+      background: #1e1f20;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
-      height: 100%;
-      padding: 14px;
       gap: 10px;
+      border-right: 1px solid #2b2d30;
+      flex-shrink: 0;
+    }
+    aside.closed { display: none; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
     }
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 8px;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 12px 18px;
+      gap: 10px;
     }
-    h1 { margin: 0; font-size: 1.1rem; }
-    .tabs, form { display: flex; gap: 6px; }
-    .tabs { flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; }
+    .spark {
+      background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
     .btn {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 6px 10px;
+      background: #282a2c;
+      color: #e3e3e3;
+      border: 1px solid #3c4043;
+      border-radius: 999px;
+      padding: 7px 13px;
       cursor: pointer;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
     }
-    .btn.active, button[type="submit"] {
-      background: #2563eb;
-      border-color: #2563eb;
-      color: #fff;
-    }
+    .btn.active { background: #004a77; border-color: #7cacf8; color: #c2e7ff; }
     .hidden { display: none !important; }
-    .panel {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-right: 2px;
-    }
-    .msg {
-      max-width: 86%;
-      padding: 9px 12px;
-      border-radius: 13px;
-      word-break: break-word;
-      white-space: pre-wrap;
-    }
-    .user { align-self: flex-end; background: #2563eb; color: #fff; }
-    .bot {
-      align-self: flex-start;
-      background: #1e293b;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .cap-note { font-size: 0.75rem; color: #94a3b8; }
-    .card {
-      background: #020617;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      overflow: hidden;
-    }
-    .chead {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 9px;
-      background: #0b1220;
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-    pre {
-      margin: 0;
-      padding: 9px;
-      overflow-x: auto;
-      font: 13px/1.4 ui-monospace, monospace;
-    }
-    .row, .setting {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .row.cur { border-color: #2563eb; }
+    #saved { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .row { display: flex; align-items: center; gap: 6px; border-radius: 12px; padding: 6px 8px; }
+    .row.cur { background: #004a77; }
     .open {
       flex: 1;
       text-align: left;
       background: none;
       border: 0;
-      color: #f1f5f9;
+      color: inherit;
       cursor: pointer;
       padding: 0;
-      font-size: 0.94rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .sub { display: block; font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
-    .seg { display: flex; gap: 4px; flex-wrap: wrap; }
-    input {
+    .panel {
       flex: 1;
-      padding: 10px;
-      border-radius: 9px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero { margin: auto 0; padding: 24px 0; }
+    .hero h2 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; }
+    .hero p { margin: 0; color: #9aa0a6; }
+    .msg { max-width: 88%; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
+    .user {
+      align-self: flex-end;
+      background: #282a2c;
+      padding: 11px 16px;
+      border-radius: 20px 20px 6px 20px;
+    }
+    .bot { align-self: flex-start; display: flex; flex-direction: column; gap: 10px; }
+    .cap-note { font-size: 0.76rem; color: #9aa0a6; }
+    .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #3c4043; }
+    .card { background: #1e1f20; border: 1px solid #3c4043; border-radius: 14px; overflow: hidden; }
+    .chead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: #282a2c;
+      font-size: 0.78rem;
+      color: #9aa0a6;
+    }
+    pre { margin: 0; padding: 12px; overflow-x: auto; font: 13px/1.45 ui-monospace, monospace; }
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #1e1f20;
+      border: 1px solid #3c4043;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .sub { display: block; font-size: 0.78rem; color: #9aa0a6; margin-top: 2px; }
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
+    .composer {
+      background: #1e1f20;
+      border: 1px solid #3c4043;
+      border-radius: 26px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .composer input {
+      width: 100%;
+      background: none;
+      border: 0;
+      outline: 0;
+      color: #e3e3e3;
       font-size: 1rem;
     }
-    button[type="submit"] {
-      padding: 0 16px;
-      border: 0;
-      border-radius: 9px;
-      font-weight: 600;
-      cursor: pointer;
+    .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: 0.78rem; color: #c2e7ff; }
+    @media (max-width: 700px) {
+      aside { position: fixed; z-index: 10; inset: 0 auto 0 0; }
     }
-    button:disabled { opacity: 0.55; }
   </style>
 </head>
 <body>
-  <div class="app">
+  <aside id="sidebar">
+    <button id="clear" class="btn" type="button">+ New chat</button>
+    <div id="saved"></div>
+  </aside>
+
+  <main>
     <header>
-      <h1>Meebo</h1>
-      <div class="tabs">
-        <button id="tabChat" class="btn active" type="button">Chat</button>
-        <button id="tabSaved" class="btn" type="button">Conversations</button>
-        <button id="tabSet" class="btn" type="button">Settings</button>
-        <button id="clear" class="btn" type="button">New chat</button>
+      <div class="brand">
+        <button id="menuBtn" class="btn" type="button">Chats</button>
+        <span class="spark">✦</span>
+        <span>Meebo</span>
       </div>
+      <button id="tabSet" class="btn" type="button">Settings</button>
     </header>
 
     <div id="log" class="panel"></div>
-    <div id="saved" class="panel hidden"></div>
 
     <div id="settings" class="panel hidden">
       <div class="setting">
         <div>
           <strong>Riddle mode</strong>
-          <span class="sub">Answer in 2–4 line riddles. Hit New chat when switching.</span>
+          <span class="sub">Answer in 2–4 line riddles. Start a new chat when flipping.</span>
         </div>
         <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
       </div>
@@ -181,11 +191,22 @@
       </div>
     </div>
 
-    <form id="f">
-      <input id="m" placeholder="Message Meebo..." autocomplete="off" />
-      <button id="send" type="submit">Send</button>
-    </form>
-  </div>
+    <div class="dock" id="dock">
+      <form id="f" class="composer">
+        <input id="m" placeholder="Ask Meebo..." autocomplete="off" />
+        <div class="tools">
+          <div class="left-tools">
+            <input id="filePick" type="file" accept="image/*,video/*" class="hidden" />
+            <button id="attachBtn" class="btn" type="button">+ Media</button>
+            <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
+            <span id="attachStatus" class="chip"></span>
+          </div>
+          <button id="send" class="btn active" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
   <script>
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE = "meebo_convos_v1";
@@ -207,6 +228,10 @@
     } catch {}
 
     let activeId = null;
+    let showSettings = false;
+    let imgMode = false;
+    let pendingMedia = [];
+    let pendingKind = null;
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
@@ -214,6 +239,62 @@
     const save = () => localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 30)));
     const active = () => convos.find((c) => c.id === activeId) || null;
 
+    function shrinkImage(file, maxW = 768) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("Couldn't read that image."));
+        };
+        img.src = url;
+      });
+    }
+
+    function grabVideoFrames(file, count = 4) {
+      return new Promise((resolve, reject) => {
+        const video = document.createElement("video");
+        const url = URL.createObjectURL(file);
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.src = url;
+        video.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("Couldn't decode that video."));
+        };
+        video.onloadedmetadata = async () => {
+          const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 1;
+          const frames = [];
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 512 / (video.videoWidth || 512));
+          canvas.width = Math.max(1, Math.round((video.videoWidth || 512) * scale));
+          canvas.height = Math.max(1, Math.round((video.videoHeight || 288) * scale));
+          const ctx = canvas.getContext("2d");
+
+          for (let i = 0; i < count; i++) {
+            const t = Math.min(duration - 0.05, (duration * (i + 0.5)) / count);
+            await new Promise((r) => {
+              video.onseeked = r;
+              video.currentTime = Math.max(0, t);
+            });
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            frames.push(canvas.toDataURL("image/jpeg", 0.65));
+          }
+          URL.revokeObjectURL(url);
+          resolve(frames);
+        };
+      });
+    }
     const copy = (txt, btn) => {
       const done = () => {
         btn.textContent = "Copied";
@@ -232,7 +313,7 @@
         : fb();
     };
 
-    function renderBot(box, txt, truncated = false) {
+    function renderBot(box, txt, truncated = false, image = "") {
       box.innerHTML = "";
       const re = /```([\w+-]*)\n([\s\(\S\)]*?)```/g;
       let i = 0;
@@ -254,38 +335,38 @@
         i = re.lastIndex;
       }
       const after = txt.slice(i).trim();
-      if (after || !box.childNodes.length) box.append(el("div", "", after || txt));
+      if (after || (!box.childNodes.length && !image)) box.append(el("div", "", after || txt));
+      if (image) {
+        const pic = el("img", "gen-img");
+        pic.src = image;
+        pic.alt = "Meebo picture";
+        box.append(pic);
+      }
       if (truncated) box.append(el("div", "cap-note", CAP_TEXT));
     }
-    const add = (txt, who, truncated = false) => {
+
+    const add = (txt, who, truncated = false, image = "") => {
       const div = el("div", "msg " + who);
-      who === "bot" ? renderBot(div, txt, truncated) : (div.textContent = txt);
+      who === "bot" ? renderBot(div, txt, truncated, image) : (div.textContent = txt);
       log.append(div);
       log.scrollTop = log.scrollHeight;
       return div;
     };
 
-    const drawChat = () => {
-      log.innerHTML = "";
-      const c = active();
-      if (!c || !c.messages.length) return add("yo, i'm meebo. what's good?", "bot");
-      c.messages.forEach((x) =>
-        add(x.content, x.role === "user" ? "user" : "bot", Boolean(x.truncated))
-      );
-    };
-
     function drawSaved() {
       saved.innerHTML = "";
-      if (!convos.length) return saved.append(el("div", "", "No saved conversations yet."));
       convos.forEach((c) => {
         const row = el("div", "row" + (c.id === activeId ? " cur" : ""));
         const open = el("button", "open", c.title || "Untitled");
-        open.type = "button";
-        open.append(el("span", "sub", c.messages.length + " msgs"));
-        open.onclick = () => { activeId = c.id; show("chat"); drawChat(); };
-
-        const del = el("button", "btn", "Delete");
-        del.type = "button";
+        const del = el("button", "btn", "×");
+        open.type = del.type = "button";
+        open.onclick = () => {
+          activeId = c.id;
+          showSettings = false;
+          syncUI();
+          drawChat();
+          drawSaved();
+        };
         del.onclick = () => {
           convos = convos.filter((k) => k.id !== c.id);
           if (activeId === c.id) activeId = null;
@@ -298,7 +379,30 @@
       });
     }
 
-    function syncSettings() {
+    function drawChat() {
+      log.innerHTML = "";
+      const c = active();
+      if (!c || !c.messages.length) {
+        const hero = el("div", "hero");
+        const h2 = el("h2");
+        h2.append(el("span", "spark", "what's good"));
+        hero.append(h2, el("p", "", "ask meebo anything, drop a photo/video, or toggle Image."));
+        log.append(hero);
+        return;
+      }
+      c.messages.forEach((x) =>
+        add(x.content, x.role === "user" ? "user" : "bot", Boolean(x.truncated), x.image || "")
+      );
+    }
+
+    function syncUI() {
+      log.classList.toggle("hidden", showSettings);
+      dock.classList.toggle("hidden", showSettings);
+      settings.classList.toggle("hidden", !showSettings);
+      tabSet.classList.toggle("active", showSettings);
+      imgModeBtn.classList.toggle("active", imgMode);
+      imgModeBtn.setAttribute("aria-pressed", String(imgMode));
+      m.placeholder = imgMode ? "Describe a simple picture..." : "Ask Meebo...";
       riddleBtn.classList.toggle("active", riddleMode);
       riddleBtn.setAttribute("aria-pressed", String(riddleMode));
       riddleBtn.textContent = riddleMode ? "On" : "Off";
@@ -307,27 +411,46 @@
       });
     }
 
-    function show(name) {
-      log.classList.toggle("hidden", name !== "chat");
-      f.classList.toggle("hidden", name !== "chat");
-      saved.classList.toggle("hidden", name !== "saved");
-      settings.classList.toggle("hidden", name !== "settings");
-      tabChat.classList.toggle("active", name === "chat");
-      tabSaved.classList.toggle("active", name === "saved");
-      tabSet.classList.toggle("active", name === "settings");
-      if (name === "saved") drawSaved();
-      if (name === "settings") syncSettings();
-    }
+    menuBtn.onclick = () => sidebar.classList.toggle("closed");
+    tabSet.onclick = () => { showSettings = !showSettings; syncUI(); };
+    imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); m.focus(); };
+    attachBtn.onclick = () => filePick.click();
 
-    tabChat.onclick = () => show("chat");
-    tabSaved.onclick = () => show("saved");
-    tabSet.onclick = () => show("settings");
-    clear.onclick = () => { activeId = null; show("chat"); drawChat(); m.focus(); };
+    filePick.onchange = async () => {
+      const file = filePick.files?.[0];
+      filePick.value = "";
+      if (!file) return;
+      attachStatus.textContent = "Loading...";
+      try {
+        if (file.type.startsWith("video/")) {
+          pendingMedia = await grabVideoFrames(file, 4);
+          pendingKind = "video";
+          attachStatus.textContent = "Video (4 frames)";
+        } else {
+          pendingMedia = [await shrinkImage(file)];
+          pendingKind = "image";
+          attachStatus.textContent = "Image attached";
+        }
+      } catch (err) {
+        pendingMedia = [];
+        pendingKind = null;
+        attachStatus.textContent = err.message;
+      }
+    };
+
+    clear.onclick = () => {
+      activeId = null;
+      showSettings = false;
+      syncUI();
+      drawChat();
+      drawSaved();
+      m.focus();
+    };
 
     riddleBtn.onclick = () => {
       riddleMode = !riddleMode;
       localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
-      syncSettings();
+      syncUI();
     };
 
     tierGroup.onclick = (e) => {
@@ -335,51 +458,65 @@
       if (!TIERS.includes(tier)) return;
       tokenTier = tier;
       localStorage.setItem("meebo_tier_v1", tokenTier);
-      syncSettings();
+      syncUI();
     };
 
     wipeAll.onclick = () => {
       convos = [];
       activeId = null;
       save();
+      showSettings = false;
+      syncUI();
+      drawSaved();
       drawChat();
-      show("chat");
     };
 
     f.onsubmit = async (e) => {
       e.preventDefault();
-      const txt = m.value.trim();
-      if (!txt) return;
+      const rawText = m.value.trim();
+      const wantImage = imgMode || rawText.startsWith("/img ");
+      const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
+      if (!txt && !pendingMedia.length) return;
+
       m.value = "";
       send.disabled = true;
 
+      const media = pendingMedia;
+      const mediaKind = pendingKind;
+      pendingMedia = [];
+      pendingKind = null;
+      attachStatus.textContent = "";
+
       let c = active();
       if (!c) {
-        c = { id: String(Date.now()), title: txt.slice(0, 42), messages: [] };
+        c = { id: String(Date.now()), title: (txt || "Media chat").slice(0, 42), messages: [] };
         convos.unshift(c);
         activeId = c.id;
+        drawChat();
       }
 
-      c.messages.push({ role: "user", content: txt });
+      const shown = mediaKind ? (txt ? txt + " [" + mediaKind + "]" : "[" + mediaKind + "]") : txt;
+      c.messages.push({ role: "user", content: shown });
       save();
-      add(txt, "user");
+      drawSaved();
+      add(shown, "user");
       const wait = add("...", "bot");
 
       try {
+        const payload = wantImage
+          ? { mode: "image", prompt: txt }
+          : { messages: c.messages.slice(-8), riddleMode, tokenTier, media, mediaKind };
+
         const r = await fetch(WORKER, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            messages: c.messages.slice(-8),
-            riddleMode,
-            tokenTier,
-          }),
+          body: JSON.stringify(payload),
         });
         const d = await r.json();
         const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
-        renderBot(wait, reply, truncated);
-        if (d.reply) {
+        renderBot(wait, reply, truncated, d.image || "");
+        if (d.reply || d.image) {
           c.messages.push({ role: "assistant", content: reply, truncated });
           save();
         }
@@ -391,7 +528,8 @@
       m.focus();
     };
 
-    syncSettings();
+    syncUI();
+    drawSaved();
     drawChat();
   </script>
 </body>
