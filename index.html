@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Meebo</title>
   <style>
     * { box-sizing: border-box; }
@@ -57,6 +57,14 @@
       flex-shrink: 0;
     }
     aside.closed { display: none; }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 9;
+    }
     main {
       flex: 1;
       display: flex;
@@ -71,11 +79,13 @@
       padding: 12px 18px;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; min-width: 0; }
+    #brandName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .spark {
       background: linear-gradient(135deg, #34d399, #10b981, #a7f3d0);
       -webkit-background-clip: text;
       color: transparent;
+      flex-shrink: 0;
     }
     .btn {
       background: #1b221e;
@@ -85,10 +95,14 @@
       padding: 6px 12px;
       cursor: pointer;
       font-size: 0.84rem;
+      touch-action: manipulation;
     }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
     .hidden { display: none !important; }
+    .side-top { display: flex; gap: 6px; align-items: center; }
+    .side-top #clear { flex: 1; }
+    .side-close { display: none; }
     .side-search {
       width: 100%;
       background: #0b0e0c;
@@ -151,6 +165,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      -webkit-overflow-scrolling: touch;
     }
     .load-more { align-self: center; }
     .hero { margin: auto 0; padding: 24px 0; }
@@ -249,6 +264,7 @@
       font-size: 0.78rem;
       color: #9cb0a3;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .cactions { display: flex; gap: 6px; }
     .cactions .btn { padding: 4px 10px; font-size: 0.76rem; }
@@ -334,7 +350,7 @@
       font: inherit;
     }
     .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
-    .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; }
+    .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; gap: 8px; flex-wrap: wrap; }
     .sync-card {
       width: 100%;
       background: #0b0e0c;
@@ -426,14 +442,132 @@
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip { font-size: 0.78rem; color: #bbf7d0; }
+
+    /* Mobile interface mode (triggered manually via Settings toggle or viewport width) */
+    body.mobile-ui header {
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    }
+    body.mobile-ui .brand {
+      gap: 8px;
+      font-size: 1rem;
+    }
+    body.mobile-ui .btn {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    body.mobile-ui .filter-row .btn {
+      min-height: 32px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+    }
+    body.mobile-ui .icon-btn {
+      width: 34px;
+      height: 34px;
+    }
+    body.mobile-ui .row {
+      padding: 8px 10px;
+    }
+    body.mobile-ui .open {
+      font-size: 0.94rem;
+    }
+    body.mobile-ui aside {
+      position: fixed;
+      z-index: 12;
+      inset: 0 auto 0 0;
+      width: min(84vw, 310px);
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+    }
+    body.mobile-ui aside:not(.closed) + .drawer-backdrop {
+      display: block;
+    }
+    body.mobile-ui .side-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.mobile-ui .panel {
+      padding: 8px 12px 16px;
+      gap: 12px;
+    }
+    body.mobile-ui .hero {
+      padding: 16px 4px;
+    }
+    body.mobile-ui .hero h2 {
+      font-size: 1.75rem;
+    }
+    body.mobile-ui .msg {
+      max-width: 94%;
+    }
+    body.mobile-ui .user {
+      padding: 10px 14px;
+      border-radius: 18px 18px 5px 18px;
+    }
+    body.mobile-ui .setting {
+      padding: 14px;
+      border-radius: 14px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    body.mobile-ui .setting > .seg,
+    body.mobile-ui .setting > button.btn {
+      width: 100%;
+    }
+    body.mobile-ui .setting > .seg .btn,
+    body.mobile-ui .setting > button.btn {
+      flex: 1;
+      text-align: center;
+    }
+    body.mobile-ui .setting input {
+      width: 100%;
+      min-height: 40px;
+      font-size: 16px;
+    }
+    body.mobile-ui .setting textarea,
+    body.mobile-ui .side-search,
+    body.mobile-ui .composer textarea {
+      font-size: 16px;
+    }
+    body.mobile-ui .stat-card {
+      flex: 1 1 100%;
+    }
+    body.mobile-ui .dock {
+      padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    body.mobile-ui .composer {
+      border-radius: 22px;
+      padding: 10px 12px;
+    }
+    body.mobile-ui .tools {
+      gap: 6px;
+    }
+    body.mobile-ui .left-tools .btn {
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 0.84rem;
+    }
+    body.mobile-ui #send {
+      padding: 8px 18px;
+      min-height: 38px;
+    }
+    body.mobile-ui .live-frame {
+      height: 240px;
+    }
     @media (max-width: 700px) {
-      aside { position: fixed; z-index: 10; inset: 0 auto 0 0; }
+      aside { position: fixed; z-index: 12; inset: 0 auto 0 0; }
+      aside:not(.closed) + .drawer-backdrop { display: block; }
+      .side-close { display: inline-flex; align-items: center; justify-content: center; }
     }
   </style>
 </head>
 <body>
   <aside id="sidebar">
-    <button id="clear" class="btn" type="button">+ New chat</button>
+    <div class="side-top">
+      <button id="clear" class="btn" type="button">+ New chat</button>
+      <button id="closeSideBtn" class="btn side-close" type="button" aria-label="Close chats">✕</button>
+    </div>
     <input id="searchBox" class="side-search" placeholder="Search chats..." autocomplete="off" />
     <div class="filter-row" id="filterGroup">
       <button class="btn active" type="button" data-filter="all">All</button>
@@ -443,6 +577,7 @@
     </div>
     <div id="saved"></div>
   </aside>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <main>
     <header>
       <div class="brand">
@@ -456,6 +591,18 @@
     <div id="log" class="panel"></div>
 
     <div id="settings" class="panel hidden">
+      <div class="setting">
+        <div>
+          <strong>Mobile interface</strong>
+          <span class="sub" id="mobileSub">Compact touch-friendly layout, slide-over drawer &amp; iOS zoom prevention.</span>
+        </div>
+        <div class="seg" id="mobileGroup">
+          <button class="btn" type="button" data-mobile="auto">Auto</button>
+          <button class="btn" type="button" data-mobile="on">On</button>
+          <button class="btn" type="button" data-mobile="off">Off</button>
+        </div>
+      </div>
+
       <div class="setting">
         <div>
           <strong>Meebo Super (Gemini)</strong>
@@ -601,6 +748,7 @@
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE = "meebo_convos_v1";
     const TIERS = ["low", "medium", "high"];
+    const MOBILE_MODES = ["auto", "on", "off"];
     const SUPER_DAILY_MAX = 500;
     const SUPER_RPM = 10;
     const SUPER_GAP_MS = 4000;
@@ -608,6 +756,7 @@
     const SUPER_DAY_KEY = "meebo_super_day_v1";
     const PERSONA_KEY = "meebo_persona_v1";
     const BG_KEY = "meebo_bg_v1";
+    const MOBILE_KEY = "meebo_mobile_v1";
     const SYNC_ON_KEY = "meebo_sync_on_v1";
     const SYNC_DATA_KEY = "meebo_sync_data_v1";
     const MAX_FILE_BYTES = 12 * 1024 * 1024;
@@ -642,6 +791,18 @@
     let syncMode = localStorage.getItem(SYNC_ON_KEY) === "1";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
+    let mobilePref = localStorage.getItem(MOBILE_KEY);
+    if (!MOBILE_MODES.includes(mobilePref)) mobilePref = "auto";
+
+    function isMobileActive() {
+      if (mobilePref === "on") return true;
+      if (mobilePref === "off") return false;
+      return window.innerWidth <= 700;
+    }
+
+    if (isMobileActive()) {
+      sidebar.classList.add("closed");
+    }
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
@@ -1281,6 +1442,7 @@
           activeId = c.id;
           visibleLimit = 12;
           showSettings = false;
+          if (isMobileActive()) sidebar.classList.add("closed");
           syncUI();
           drawChat();
           drawSaved();
@@ -1540,6 +1702,19 @@
     }
 
     function syncUI() {
+      const mobileActive = isMobileActive();
+      document.body.classList.toggle("mobile-ui", mobileActive);
+
+      mobileGroup.querySelectorAll("[data-mobile]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mobile === mobilePref);
+      });
+      mobileSub.textContent =
+        mobilePref === "auto"
+          ? "Auto-detecting screen width (" + (mobileActive ? "Mobile active" : "Desktop active") + ")."
+          : mobilePref === "on"
+            ? "Forced on · touch targets, slide-over drawer & safe-area padding active."
+            : "Forced off · using standard desktop layout.";
+
       brandName.textContent = superMode
         ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
         : "Meebo";
@@ -1549,6 +1724,7 @@
       dock.classList.toggle("hidden", showSettings);
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
+      tabSet.textContent = showSettings ? "Back to chat" : "Settings";
 
       imgModeBtn.classList.toggle("active", imgMode);
       imgModeBtn.setAttribute("aria-pressed", String(imgMode));
@@ -1655,10 +1831,10 @@
     m.oninput = resizeComposer;
 
     m.onkeydown = (e) => {
-      if (e.key === "Enter" && !e.shiftKey) {
+      if (e.key === "Enter" && !e.shiftKey && !isMobileActive()) {
         e.preventDefault();
         f.requestSubmit();
-      } else if (e.key === "Enter" && e.shiftKey) {
+      } else if (e.key === "Enter") {
         setTimeout(resizeComposer, 0);
       }
     };
@@ -1685,8 +1861,28 @@
     };
 
     menuBtn.onclick = () => sidebar.classList.toggle("closed");
+    closeSideBtn.onclick = () => sidebar.classList.add("closed");
+    drawerBackdrop.onclick = () => sidebar.classList.add("closed");
+    window.addEventListener("resize", () => {
+      if (mobilePref === "auto") syncUI();
+    });
+
+    mobileGroup.onclick = (e) => {
+      const mval = e.target.dataset?.mobile;
+      if (!MOBILE_MODES.includes(mval)) return;
+      mobilePref = mval;
+      localStorage.setItem(MOBILE_KEY, mobilePref);
+      if (isMobileActive()) {
+        sidebar.classList.add("closed");
+      } else {
+        sidebar.classList.remove("closed");
+      }
+      syncUI();
+    };
+
     tabSet.onclick = () => {
       showSettings = !showSettings;
+      if (isMobileActive()) sidebar.classList.add("closed");
       syncUI();
       paintCooldown();
       if (showSettings) pollStats();
@@ -1781,6 +1977,7 @@
       activeId = null;
       visibleLimit = 12;
       showSettings = false;
+      if (isMobileActive()) sidebar.classList.add("closed");
       syncUI();
       drawChat();
       drawSaved();
