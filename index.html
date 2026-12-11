@@ -728,6 +728,12 @@
               multiple
               class="hidden"
             />
+            <input
+              id="iosScreenPick"
+              type="file"
+              accept="video/*,image/*"
+              class="hidden"
+            />
             <div class="tool-group" aria-label="Inputs">
               <button id="attachBtn" class="btn" type="button">+ Media</button>
               <button id="screenBtn" class="btn" type="button" aria-pressed="false">Screen</button>
@@ -2150,9 +2156,9 @@
       setTimeout(() => { personaStatus.textContent = ""; }, 1400);
     };
 
-    filePick.onchange = async () => {
-      const list = Array.from(filePick.files || []).slice(0, 4);
-      filePick.value = "";
+    async function handlePickedFiles(inputEl) {
+      const list = Array.from(inputEl.files || []).slice(0, 4);
+      inputEl.value = "";
       if (!list.length) return;
       attachStatus.textContent = "Loading...";
       try {
@@ -2165,7 +2171,10 @@
       } catch (err) {
         attachStatus.textContent = err.message;
       }
-    };
+    }
+
+    filePick.onchange = () => handlePickedFiles(filePick);
+    iosScreenPick.onchange = () => handlePickedFiles(iosScreenPick);
 
     clear.onclick = () => {
       activeId = null;
@@ -2225,9 +2234,14 @@
         stopScreenShare();
         return;
       }
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function") {
+        attachStatus.textContent = "Pick a screen recording or image";
+        iosScreenPick.click();
+        return;
+      }
       try {
         screenStream = await navigator.mediaDevices.getDisplayMedia({
-          video: { frameRate: 5 },
+          video: true,
           audio: false,
         });
         screenVideo = document.createElement("video");
@@ -2236,12 +2250,16 @@
         screenVideo.srcObject = screenStream;
         await screenVideo.play();
 
-        screenStream.getVideoTracks()[0].onended = stopScreenShare;
+        const track = screenStream.getVideoTracks()[0];
+        if (track) track.onended = stopScreenShare;
         screenBtn.classList.add("active");
         screenBtn.setAttribute("aria-pressed", "true");
         screenBtn.textContent = "Screen: Live";
+        attachStatus.textContent = "";
       } catch {
         stopScreenShare();
+        attachStatus.textContent = "Screen capture unavailable — pick a recording";
+        iosScreenPick.click();
       }
     };
 
