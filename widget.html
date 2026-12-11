@@ -34,7 +34,7 @@
 
     .frame-slot {
       width: 100%;
-      padding-top: 230px;
+      padding-top: 116px;
       padding-left: 14px;
       padding-right: 14px;
     }
@@ -42,10 +42,13 @@
     .widget-card {
       width: 100%;
       max-width: 360px;
+      height: 492px;
       margin: 0 auto;
+      padding: 6px 2px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .top-bar {
@@ -53,6 +56,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .pill {
@@ -89,13 +93,13 @@
     .hero {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      padding: 2px 2px;
+      gap: 6px;
+      padding: 0 2px;
     }
 
     .greeting {
       color: var(--emerald);
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -103,7 +107,7 @@
 
     .subline {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.35;
     }
 
@@ -115,6 +119,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .prompt-preview {
