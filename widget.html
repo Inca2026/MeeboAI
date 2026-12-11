@@ -29,33 +29,31 @@
       min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
 
-    .frame-slot {
-      width: 100%;
-      padding-top: 152px;
-      padding-left: 14px;
-      padding-right: 14px;
-    }
-
-    .widget-card {
-      width: 100%;
-      max-width: 360px;
-      height: 456px;
-      margin: 0 auto;
-      padding: 6px 2px;
+    .square-widget {
+      width: 240px;
+      height: 240px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
+      overflow: hidden;
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -68,8 +66,8 @@
       background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
+      padding: 4px 8px;
+      font-size: 10px;
       font-weight: 500;
       line-height: 1;
       white-space: nowrap;
@@ -78,8 +76,8 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 14px;
+      gap: 4px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -87,45 +85,51 @@
 
     .spark {
       color: var(--emerald);
-      font-size: 13px;
+      font-size: 10px;
     }
 
     .hero {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 2px;
       padding: 0 2px;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .greeting {
       color: var(--emerald);
-      font-size: 26px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .subline {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
+      font-size: 10px;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .composer {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 7px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .prompt-preview {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.3;
+      font-size: 11px;
+      line-height: 1.2;
       padding: 0 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -136,14 +140,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .chips-left {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
+      gap: 3px;
       min-width: 0;
     }
 
@@ -156,8 +159,8 @@
       background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
+      padding: 3px 6px;
+      font-size: 9px;
       font-weight: 500;
       line-height: 1.1;
       white-space: nowrap;
@@ -172,8 +175,8 @@
       background: var(--send-bg);
       border: 1px solid var(--send-border);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
+      padding: 4px 8px;
+      font-size: 10px;
       font-weight: 600;
       line-height: 1.1;
       white-space: nowrap;
@@ -182,31 +185,29 @@
   </style>
 </head>
 <body>
-  <div class="frame-slot">
-    <div class="widget-card">
-      <div class="top-bar">
-        <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="chats-link">Chats</a>
-        <div class="brand">
-          <span class="spark">✦</span>
-          <span>Meebo</span>
-        </div>
-        <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="settings-link">Settings</a>
+  <div class="square-widget">
+    <div class="top-bar">
+      <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="chats-link">Chats</a>
+      <div class="brand">
+        <span class="spark">✦</span>
+        <span>Meebo</span>
       </div>
+      <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="settings-link">Settings</a>
+    </div>
 
-      <div class="hero">
-        <div class="greeting">what's good</div>
-        <div class="subline">ask meebo anything, drop media, generate images, or share your screen.</div>
-      </div>
+    <div class="hero">
+      <div class="greeting">what's good</div>
+      <div class="subline">ask meebo anything or drop media.</div>
+    </div>
 
-      <div class="composer">
-        <div class="prompt-preview">Ask Meebo...</div>
-        <div class="chip-row">
-          <div class="chips-left">
-            <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="media-btn">+ Media</a>
-            <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="image-btn">Image</a>
-          </div>
-          <a class="send-btn" href="https://inca2026.github.io/MeeboAI/" id="send-link">Send</a>
+    <div class="composer">
+      <div class="prompt-preview">Ask Meebo...</div>
+      <div class="chip-row">
+        <div class="chips-left">
+          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="media-btn">+ Media</a>
+          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="image-btn">Image</a>
         </div>
+        <a class="send-btn" href="https://inca2026.github.io/MeeboAI/" id="send-link">Send</a>
       </div>
     </div>
   </div>
