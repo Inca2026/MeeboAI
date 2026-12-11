@@ -3,21 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0b0e0c" />
   <title>Meebo</title>
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
   <style>
     * { box-sizing: border-box; }
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
       background: #0b0e0c;
       color: #e2eae4;
-      height: 100%;
-    }
-    body {
-      font: 15px/1.5 system-ui, -apple-system, sans-serif;
       display: flex;
       height: 100dvh;
       overflow: hidden;
@@ -54,7 +48,7 @@
     aside, main { position: relative; z-index: 1; }
     aside {
       width: 280px;
-      background: rgba(18, 23, 20, 0.96);
+      background: rgba(18, 23, 20, 0.94);
       backdrop-filter: blur(8px);
       padding: 12px;
       display: flex;
@@ -85,9 +79,6 @@
       justify-content: space-between;
       padding: 12px 18px;
       gap: 10px;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 3;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; min-width: 0; }
     #brandName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -381,6 +372,53 @@
       padding: 2px 9px;
       font-size: 0.74rem;
     }
+    .dyn-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid #2c3830;
+      background: linear-gradient(135deg, #102018, #0b1310);
+      color: #e2eae4;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .dyn-card.sky-clear.day { background: linear-gradient(135deg, #0c4a6e, #0284c7 65%, #38bdf8); color: #f8fafc; border-color: rgba(255,255,255,0.25); }
+    .dyn-card.sky-clear.night { background: linear-gradient(135deg, #090d16, #1e1b4b 70%, #312e81); color: #e0e7ff; border-color: rgba(165,180,252,0.25); }
+    .dyn-card.sky-cloud { background: linear-gradient(135deg, #1e293b, #334155 70%, #475569); color: #f1f5f9; border-color: rgba(255,255,255,0.18); }
+    .dyn-card.sky-rain { background: linear-gradient(135deg, #0f172a, #1e3a5f 70%, #1d4ed8); color: #e0f2fe; border-color: rgba(125,211,252,0.25); }
+    .dyn-card.sky-snow { background: linear-gradient(135deg, #1e293b, #3b4d63 65%, #64748b); color: #f8fafc; border-color: rgba(255,255,255,0.3); }
+    .dyn-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .dyn-sun {
+      position: absolute; top: -18px; right: -18px; width: 92px; height: 92px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,224,71,0.85), rgba(253,224,71,0) 70%);
+      animation: pulseSun 4s ease-in-out infinite alternate;
+    }
+    .dyn-cloud {
+      position: absolute; top: 14px; left: -30%; width: 130px; height: 38px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); filter: blur(4px);
+      animation: driftCloud 16s linear infinite;
+    }
+    .dyn-drop {
+      position: absolute; top: -12px; width: 2px; height: 14px;
+      background: rgba(186,230,253,0.65); border-radius: 2px;
+      animation: fallDrop 0.9s linear infinite;
+    }
+    .dyn-flake {
+      position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      animation: fallSnow 3.2s linear infinite;
+    }
+    @keyframes pulseSun { from { transform: scale(0.95); opacity: 0.75; } to { transform: scale(1.15); opacity: 1; } }
+    @keyframes driftCloud { from { transform: translateX(0); } to { transform: translateX(460%); } }
+    @keyframes fallDrop { to { transform: translateY(150px); } }
+    @keyframes fallSnow { to { transform: translateY(150px) translateX(18px); } }
+    .dyn-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .dyn-temp { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+    .dyn-clock { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .dyn-meta { position: relative; z-index: 1; font-size: 0.82rem; opacity: 0.9; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .stats-grid {
       display: flex;
       flex-wrap: wrap;
@@ -424,7 +462,7 @@
     }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; flex-shrink: 0; }
+    .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
     .composer {
       background: rgba(18, 23, 20, 0.96);
       backdrop-filter: blur(8px);
@@ -452,131 +490,41 @@
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip { font-size: 0.78rem; color: #bbf7d0; }
-
-    /* Mobile interface mode: clears Safari top floating toolbar & safe-area inset */
-    body.mobile-ui header {
-      padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 8px));
-      padding-bottom: 10px;
-      padding-left: 12px;
-      padding-right: 12px;
-      background: linear-gradient(180deg, rgba(11, 14, 12, 0.96) 65%, rgba(11, 14, 12, 0));
-      border-bottom: 1px solid rgba(44, 56, 48, 0.45);
-    }
-    body.mobile-ui.in-safari-tab header {
-      /* Extra top clearance for iOS Safari's floating top domain pill & reader button */
-      padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
-    }
-    body.mobile-ui .brand {
-      gap: 8px;
-      font-size: 1rem;
-    }
-    body.mobile-ui .btn {
-      min-height: 38px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-    }
-    body.mobile-ui .filter-row .btn {
-      min-height: 32px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
-    }
-    body.mobile-ui .icon-btn {
-      width: 34px;
-      height: 34px;
-    }
-    body.mobile-ui .row {
-      padding: 8px 10px;
-    }
-    body.mobile-ui .open {
-      font-size: 0.94rem;
-    }
+    body.mobile-ui header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; }
+    body.mobile-ui .brand { gap: 8px; font-size: 1rem; }
+    body.mobile-ui .btn { min-height: 38px; padding: 8px 14px; font-size: 0.88rem; }
+    body.mobile-ui .filter-row .btn { min-height: 32px; padding: 5px 11px; font-size: 0.8rem; }
+    body.mobile-ui .icon-btn { width: 34px; height: 34px; }
+    body.mobile-ui .row { padding: 8px 10px; }
+    body.mobile-ui .open { font-size: 0.94rem; }
     body.mobile-ui aside {
       position: fixed;
       z-index: 12;
       inset: 0 auto 0 0;
       width: min(84vw, 310px);
-      padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 8px));
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
       padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
     }
-    body.mobile-ui.in-safari-tab aside {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
-    }
-    body.mobile-ui aside:not(.closed) + .drawer-backdrop {
-      display: block;
-    }
-    body.mobile-ui .side-close {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    body.mobile-ui .panel {
-      padding: 10px 14px 16px;
-      gap: 12px;
-    }
-    body.mobile-ui .hero {
-      padding: 16px 2px;
-    }
-    body.mobile-ui .hero h2 {
-      font-size: 1.75rem;
-    }
-    body.mobile-ui .msg {
-      max-width: 94%;
-    }
-    body.mobile-ui .user {
-      padding: 10px 14px;
-      border-radius: 18px 18px 5px 18px;
-    }
-    body.mobile-ui .setting {
-      padding: 14px;
-      border-radius: 14px;
-      flex-direction: column;
-      align-items: stretch;
-    }
-    body.mobile-ui .setting > .seg,
-    body.mobile-ui .setting > button.btn {
-      width: 100%;
-    }
-    body.mobile-ui .setting > .seg .btn,
-    body.mobile-ui .setting > button.btn {
-      flex: 1;
-      text-align: center;
-    }
-    body.mobile-ui .setting input {
-      width: 100%;
-      min-height: 40px;
-      font-size: 16px;
-    }
-    body.mobile-ui .setting textarea,
-    body.mobile-ui .side-search,
-    body.mobile-ui .composer textarea {
-      font-size: 16px;
-    }
-    body.mobile-ui .stat-card {
-      flex: 1 1 100%;
-    }
-    body.mobile-ui .dock {
-      padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
-    }
-    body.mobile-ui .composer {
-      border-radius: 22px;
-      padding: 10px 12px;
-    }
-    body.mobile-ui .tools {
-      gap: 6px;
-    }
-    body.mobile-ui .left-tools .btn {
-      padding: 7px 12px;
-      min-height: 36px;
-      font-size: 0.84rem;
-    }
-    body.mobile-ui #send {
-      padding: 8px 18px;
-      min-height: 38px;
-    }
-    body.mobile-ui .live-frame {
-      height: 240px;
-    }
+    body.mobile-ui aside:not(.closed) + .drawer-backdrop { display: block; }
+    body.mobile-ui .side-close { display: inline-flex; align-items: center; justify-content: center; }
+    body.mobile-ui .panel { padding: 8px 12px 16px; gap: 12px; }
+    body.mobile-ui .hero { padding: 16px 4px; }
+    body.mobile-ui .hero h2 { font-size: 1.75rem; }
+    body.mobile-ui .msg { max-width: 94%; }
+    body.mobile-ui .user { padding: 10px 14px; border-radius: 18px 18px 5px 18px; }
+    body.mobile-ui .setting { padding: 14px; border-radius: 14px; flex-direction: column; align-items: stretch; }
+    body.mobile-ui .setting > .seg, body.mobile-ui .setting > button.btn { width: 100%; }
+    body.mobile-ui .setting > .seg .btn, body.mobile-ui .setting > button.btn { flex: 1; text-align: center; }
+    body.mobile-ui .setting input { width: 100%; min-height: 40px; font-size: 16px; }
+    body.mobile-ui .setting textarea, body.mobile-ui .side-search, body.mobile-ui .composer textarea { font-size: 16px; }
+    body.mobile-ui .stat-card { flex: 1 1 100%; }
+    body.mobile-ui .dock { padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    body.mobile-ui .composer { border-radius: 22px; padding: 10px 12px; }
+    body.mobile-ui .tools { gap: 6px; }
+    body.mobile-ui .left-tools .btn { padding: 7px 12px; min-height: 36px; font-size: 0.84rem; }
+    body.mobile-ui #send { padding: 8px 18px; min-height: 38px; }
+    body.mobile-ui .live-frame { height: 240px; }
     @media (max-width: 700px) {
       aside { position: fixed; z-index: 12; inset: 0 auto 0 0; }
       aside:not(.closed) + .drawer-backdrop { display: block; }
@@ -609,14 +557,13 @@
       </div>
       <button id="tabSet" class="btn" type="button">Settings</button>
     </header>
-
     <div id="log" class="panel"></div>
 
     <div id="settings" class="panel hidden">
       <div class="setting">
         <div>
           <strong>Mobile interface</strong>
-          <span class="sub" id="mobileSub">Compact touch-friendly layout, slide-over drawer &amp; iOS top-bar clearance.</span>
+          <span class="sub" id="mobileSub">Compact touch-friendly layout, slide-over drawer &amp; iOS zoom prevention.</span>
         </div>
         <div class="seg" id="mobileGroup">
           <button class="btn" type="button" data-mobile="auto">Auto</button>
@@ -632,7 +579,7 @@
         </div>
         <div class="seg">
           <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
-          <input id="passInput" type="password" placeholder="Password" />
+          <input id="passInput" type="password" placeholder="Super access key" autocomplete="off" />
         </div>
         <div id="quotaBox" class="quota-box hidden">
           <div class="quota-head">
@@ -682,6 +629,14 @@
           <div class="quota-track"><div id="syncFill" class="quota-fill" style="width:0%"></div></div>
           <div id="syncTags" class="sync-tags"></div>
         </div>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Dynamic replies</strong>
+          <span class="sub">Displays animated weather, time &amp; themed cards inside Meebo's replies.</span>
+        </div>
+        <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
 
       <div class="setting col">
@@ -781,6 +736,7 @@
     const MOBILE_KEY = "meebo_mobile_v1";
     const SYNC_ON_KEY = "meebo_sync_on_v1";
     const SYNC_DATA_KEY = "meebo_sync_data_v1";
+    const DYN_REPLY_KEY = "meebo_dyn_reply_v1";
     const MAX_FILE_BYTES = 12 * 1024 * 1024;
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
@@ -811,6 +767,7 @@
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let dynamicBg = localStorage.getItem(BG_KEY) !== "0";
     let syncMode = localStorage.getItem(SYNC_ON_KEY) === "1";
+    let dynamicReplies = localStorage.getItem(DYN_REPLY_KEY) !== "0";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
     let mobilePref = localStorage.getItem(MOBILE_KEY);
@@ -822,19 +779,7 @@
       return window.innerWidth <= 700;
     }
 
-    function detectSafariFloatingBar() {
-      const ua = navigator.userAgent || "";
-      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-      const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
-      // When running inside a regular iOS Safari tab (not saved Home Screen Web App),
-      // iOS 26+ renders a translucent floating domain bar over the top ~48px of the viewport.
-      return isIOS && isSafari && !isStandalone;
-    }
-
-    if (isMobileActive()) {
-      sidebar.classList.add("closed");
-    }
+    if (isMobileActive()) sidebar.classList.add("closed");
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
@@ -885,7 +830,6 @@
 
       const words = clean.split(/\s+/).filter(Boolean);
       d.totalWords += words.length;
-
       for (const rawW of words) {
         const w = rawW.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
         if (w.length >= 2 && w.length <= 16 && !STOP_WORDS.has(w) && !/^\d+$/.test(w)) {
@@ -898,6 +842,7 @@
       }
       saveSyncData(d);
     }
+
     function buildSyncSummary() {
       const d = loadSyncData();
       if (!syncMode || d.count === 0) return { pct: 0, count: 0, traits: [], prompt: "" };
@@ -1316,8 +1261,65 @@
       return code;
     }
 
-    function renderBot(box, txt, truncated = false, image = "", canRegen = false) {
+    function renderWidget(w) {
+      if (!w || !dynamicReplies) return null;
+      const card = el("div", "dyn-card");
+      const fx = el("div", "dyn-fx");
+      card.append(fx);
+
+      if (w.type === "weather") {
+        const c = Number(w.code || 0);
+        const isSnow = [71, 73, 75, 77, 85, 86].includes(c);
+        const isRain = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(c);
+        const isCloud = [2, 3, 45, 48].includes(c);
+        card.classList.add(isSnow ? "sky-snow" : isRain ? "sky-rain" : isCloud ? "sky-cloud" : "sky-clear");
+        card.classList.add(w.isDay ? "day" : "night");
+
+        if (!isSnow && !isRain && !isCloud && w.isDay) fx.append(el("div", "dyn-sun"));
+        if (isCloud || isRain || isSnow) fx.append(el("div", "dyn-cloud"));
+        if (isRain || isSnow) {
+          for (let i = 0; i < 14; i++) {
+            const p = el("div", isSnow ? "dyn-flake" : "dyn-drop");
+            p.style.left = (i * 7 + 3) + "%";
+            p.style.animationDelay = (i * 0.17) + "s";
+            fx.append(p);
+          }
+        }
+
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-temp", w.temp + "°F"), el("span", "dyn-clock", ""));
+        const meta = el("div", "dyn-meta");
+        meta.append(
+          el("span", "", w.condition + " · Feels like " + w.feels + "°F · Wind " + w.wind + " mph"),
+          el("span", "", w.place || "")
+        );
+        card.append(top, meta);
+      } else if (w.type === "clock") {
+        card.classList.add("sky-clear", "night");
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-clock", ""), el("span", "sub", w.place || ""));
+        const meta = el("div", "dyn-meta");
+        meta.append(el("span", "dyn-date", ""));
+        card.append(top, meta);
+      }
+
+      const tick = () => {
+        if (!card.isConnected) return clearInterval(iv);
+        const now = new Date();
+        const clk = card.querySelector(".dyn-clock");
+        const dt = card.querySelector(".dyn-date");
+        if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
+        if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      };
+      tick();
+      const iv = setInterval(tick, 1000);
+      return card;
+    }
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
       box.innerHTML = "";
+      const wNode = renderWidget(widget);
+      if (wNode) box.append(wNode);
+
       const parts = splitFences(txt);
 
       for (const part of parts) {
@@ -1411,10 +1413,10 @@
       return box;
     }
 
-    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false) => {
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null) => {
       const div = el("div", "msg " + who);
       if (who === "bot") {
-        renderBot(div, txt, truncated, image, canRegen);
+        renderBot(div, txt, truncated, image, canRegen, widget);
       } else {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
@@ -1541,7 +1543,8 @@
           Boolean(x.truncated),
           x.image || "",
           x.previews || null,
-          isLastBot
+          isLastBot,
+          x.widget || null
         );
       });
     }
@@ -1735,18 +1738,16 @@
 
     function syncUI() {
       const mobileActive = isMobileActive();
-      const inSafariTab = detectSafariFloatingBar();
       document.body.classList.toggle("mobile-ui", mobileActive);
-      document.body.classList.toggle("in-safari-tab", mobileActive && inSafariTab);
 
       mobileGroup.querySelectorAll("[data-mobile]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.mobile === mobilePref);
       });
       mobileSub.textContent =
         mobilePref === "auto"
-          ? "Auto-detecting screen (" + (mobileActive ? (inSafariTab ? "iOS Safari tab clearance active" : "Mobile active") : "Desktop active") + ")."
+          ? "Auto-detecting screen width (" + (mobileActive ? "Mobile active" : "Desktop active") + ")."
           : mobilePref === "on"
-            ? "Forced on · touch targets, slide-over drawer & top-bar clearance active."
+            ? "Forced on · touch targets, slide-over drawer & safe-area padding active."
             : "Forced off · using standard desktop layout.";
 
       brandName.textContent = superMode
@@ -1759,7 +1760,6 @@
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
       tabSet.textContent = showSettings ? "Back to chat" : "Settings";
-
       imgModeBtn.classList.toggle("active", imgMode);
       imgModeBtn.setAttribute("aria-pressed", String(imgMode));
       m.placeholder = imgMode
@@ -1783,6 +1783,10 @@
       bgBtn.classList.toggle("active", dynamicBg);
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
       bgBtn.textContent = dynamicBg ? "On" : "Off";
+
+      dynReplyBtn.classList.toggle("active", dynamicReplies);
+      dynReplyBtn.setAttribute("aria-pressed", String(dynamicReplies));
+      dynReplyBtn.textContent = dynamicReplies ? "On" : "Off";
 
       quotaBox.classList.toggle("hidden", !superMode);
       tierSetting.classList.toggle("muted", superMode);
@@ -1842,7 +1846,6 @@
       hits.push(Date.now());
       localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
     }
-
     function paintCooldown() {
       const activeCool = superMode && !imgMode && !showSettings;
       const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
@@ -1857,6 +1860,7 @@
     }
 
     setInterval(paintCooldown, 100);
+
     function resizeComposer() {
       m.style.height = "auto";
       m.style.height = Math.min(m.scrollHeight, 150) + "px";
@@ -1897,20 +1901,14 @@
     menuBtn.onclick = () => sidebar.classList.toggle("closed");
     closeSideBtn.onclick = () => sidebar.classList.add("closed");
     drawerBackdrop.onclick = () => sidebar.classList.add("closed");
-    window.addEventListener("resize", () => {
-      if (mobilePref === "auto") syncUI();
-    });
+    window.addEventListener("resize", () => { if (mobilePref === "auto") syncUI(); });
 
     mobileGroup.onclick = (e) => {
       const mval = e.target.dataset?.mobile;
       if (!MOBILE_MODES.includes(mval)) return;
       mobilePref = mval;
       localStorage.setItem(MOBILE_KEY, mobilePref);
-      if (isMobileActive()) {
-        sidebar.classList.add("closed");
-      } else {
-        sidebar.classList.remove("closed");
-      }
+      sidebar.classList.toggle("closed", isMobileActive());
       syncUI();
     };
 
@@ -1939,7 +1937,6 @@
       statBucket = bval;
       syncUI();
     };
-
     passInput.oninput = () => {
       sessionStorage.setItem("meebo_super_pass", passInput.value);
       if (showSettings) pollStats();
@@ -1967,6 +1964,12 @@
       syncUI();
     };
 
+    dynReplyBtn.onclick = () => {
+      dynamicReplies = !dynamicReplies;
+      localStorage.setItem(DYN_REPLY_KEY, dynamicReplies ? "1" : "0");
+      syncUI();
+    };
+
     syncBtn.onclick = () => {
       syncMode = !syncMode;
       localStorage.setItem(SYNC_ON_KEY, syncMode ? "1" : "0");
@@ -1977,6 +1980,7 @@
       localStorage.removeItem(SYNC_DATA_KEY);
       paintSyncUI();
     };
+
     savePersona.onclick = () => {
       localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
       personaStatus.textContent = "Saved";
@@ -2032,7 +2036,6 @@
       localStorage.setItem("meebo_tier_v1", tokenTier);
       syncUI();
     };
-
     wipeAll.onclick = () => {
       convos = [];
       activeId = null;
@@ -2071,7 +2074,9 @@
               deepThink: superMode && deepThink,
               persona: localStorage.getItem(PERSONA_KEY) || "",
               syncProfile: buildSyncSummary().prompt,
+              dynamicReplies,
             };
+
         const r = await fetch(WORKER, {
           method: "POST",
           headers: {
@@ -2084,18 +2089,19 @@
         if (d.rateLimited) bumpDailySuper(true);
         const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
-        renderBot(waitBox, reply, truncated, d.image || "", true);
+        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null);
         if (d.reply || d.image) {
           c.messages.push({
             role: "assistant",
             content: reply,
             truncated,
             wasImage: Boolean(d.image),
+            widget: d.widget || null,
           });
           save();
         }
       } catch (err) {
-        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true);
+        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true, null);
       }
 
       send.disabled = false;
