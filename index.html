@@ -890,7 +890,7 @@
         const trimmed = line.trim();
         if (!inCode && trimmed.startsWith("```")) {
           if (buf.length) out.push({ type: "text", text: buf.join("\n").trim() });
-          buf =;
+          buf = [];
           inCode = true;
           lang = trimmed.slice(3).trim() || "code";
         } else if (inCode && trimmed.startsWith("```")) {
