@@ -769,7 +769,6 @@
     const SYNC_ON_KEY = "meebo_sync_on_v1";
     const SYNC_DATA_KEY = "meebo_sync_data_v1";
     const DYN_REPLY_KEY = "meebo_dyn_reply_v1";
-    const MAX_FILE_BYTES = 12 * 1024 * 1024;
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
     const el = (tag, cls, txt) => {
@@ -1039,9 +1038,6 @@
     }
 
     async function prepareFile(file) {
-      if (file.size > MAX_FILE_BYTES) {
-        throw new Error("Keep files under 12 MB so inline upload works.");
-      }
       const isText =
         file.type.startsWith("text/") ||
         /\.(js|ts|py|json|md|csv|html|css|txt|xml|yml|yaml)$/i.test(file.name);
