@@ -167,6 +167,17 @@
       gap: 8px;
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .bot-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .regen-btn {
+      background: none;
+      border: 1px solid #2c3830;
+      color: #9cb0a3;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .regen-btn:hover { color: #e2eae4; border-color: #34d399; }
     .cap-note { font-size: 0.76rem; color: #9cb0a3; }
     .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #2c3830; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -241,6 +252,14 @@
     }
     .cactions { display: flex; gap: 6px; }
     .cactions .btn { padding: 4px 10px; font-size: 0.76rem; }
+    .live-frame {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-top: 1px solid #2c3830;
+      background: #ffffff;
+      display: block;
+    }
     pre {
       margin: 0;
       padding: 12px 14px;
@@ -316,7 +335,7 @@
     }
     .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
     .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; }
-       .stats-grid {
+    .stats-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -342,22 +361,20 @@
     }
     .stat-title { color: #9cb0a3; font-weight: 600; }
     .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
-       .line-chart {
+    .line-chart {
       width: 100%;
       height: 64px;
       flex: 0 0 64px;
       display: block;
       overflow: hidden;
     }
-        .stat-foot {
+    .stat-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       font-size: 0.72rem;
       color: #9cb0a3;
-    }
-
     }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -753,21 +770,97 @@
       ts: "ts", typescript: "ts", py: "py", python: "py", json: "json",
       md: "md", markdown: "md", sh: "sh", bash: "sh", sql: "sql",
       xml: "xml", yaml: "yml", yml: "yml", java: "java", cpp: "cpp", c: "c",
+      csv: "csv", svg: "svg", txt: "txt", text: "txt", pdf: "pdf",
+      docx: "docx", doc: "docx", xlsx: "xlsx", xls: "xlsx", bat: "bat",
     };
 
-    function downloadCode(code, lang) {
-      const ext = EXT_MAP[String(lang || "").toLowerCase()] || "txt";
-      const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+    const CDN_LIBS = {
+      pdf: "https://" + "cdn.jsdelivr.net" + "/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+      xlsx: "https://" + "cdn.jsdelivr.net" + "/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      docx: "https://" + "cdn.jsdelivr.net" + "/npm/docx@8.5.0/build/index.umd.js",
+    };
+
+    function parseFileMeta(header) {
+      const raw = String(header || "code").trim();
+      const cleaned = raw.replace(/^file:/i, "").trim();
+      if (cleaned.includes(".")) {
+        const safeName = cleaned.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const ext = safeName.split(".").pop().toLowerCase();
+        return { label: safeName, filename: safeName, ext };
+      }
+      const ext = EXT_MAP[cleaned.toLowerCase()] || cleaned.toLowerCase().replace(/[^a-z0-9]/g, "") || "txt";
+      return { label: cleaned || ext, filename: "meebo-" + Date.now() + "." + ext, ext };
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector('script[src="' + src + '"]')) return resolve();
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Couldn't load file generator library."));
+        document.head.append(s);
+      });
+    }
+
+    function triggerBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "meebo-" + Date.now() + "." + ext;
+      a.download = filename;
       document.body.append(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    async function downloadCode(code, header, btn) {
+      const { filename, ext } = parseFileMeta(header);
+      const prevLabel = btn ? btn.textContent : "Download";
+      if (btn) { btn.disabled = true; btn.textContent = "Building..."; }
+
+      try {
+        if (ext === "pdf") {
+          await loadScript(CDN_LIBS.pdf);
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: "pt", format: "letter" });
+          const lines = doc.splitTextToSize(code, 515);
+          let y = 48;
+          for (const line of lines) {
+            if (y > 740) { doc.addPage(); y = 48; }
+            doc.text(line, 48, y);
+            y += 16;
+          }
+          doc.save(filename);
+        } else if (ext === "xlsx" || ext === "xls") {
+          await loadScript(CDN_LIBS.xlsx);
+          const rows = code
+            .trim()
+            .split("\n")
+            .map((r) => r.split(",").map((c) => c.trim().replace(/^"|"$/g, "")));
+          const wb = window.XLSX.utils.book_new();
+          const ws = window.XLSX.utils.aoa_to_sheet(rows);
+          window.XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+          window.XLSX.writeFile(wb, filename);
+        } else if (ext === "docx" || ext === "doc") {
+          await loadScript(CDN_LIBS.docx);
+          const { Document, Packer, Paragraph, TextRun } = window.docx;
+          const paras = code.split("\n").map(
+            (line) => new Paragraph({ children: [new TextRun(line)] })
+          );
+          const doc = new Document({ sections: [{ children: paras }] });
+          const blob = await Packer.toBlob(doc);
+          triggerBlobDownload(blob, filename);
+        } else {
+          const mime = ext === "svg" ? "image/svg+xml;charset=utf-8" : "text/plain;charset=utf-8";
+          triggerBlobDownload(new Blob([code], { type: mime }), filename);
+        }
+      } catch (err) {
+        alert("File build failed: " + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = prevLabel; }
+      }
+    }
     const copy = (txt, btn) => {
       const done = () => {
         btn.textContent = "Copied";
@@ -797,7 +890,7 @@
         const trimmed = line.trim();
         if (!inCode && trimmed.startsWith("```")) {
           if (buf.length) out.push({ type: "text", text: buf.join("\n").trim() });
-          buf = [];
+          buf =;
           inCode = true;
           lang = trimmed.slice(3).trim() || "code";
         } else if (inCode && trimmed.startsWith("```")) {
@@ -820,7 +913,28 @@
       return out;
     }
 
-    function renderBot(box, txt, truncated = false, image = "") {
+    function buildPreviewDoc(code, ext) {
+      if (ext === "css") {
+        return (
+          "<!doctype html><html><head><style>" +
+          code +
+          "</style></head><body style='font-family:system-ui;padding:16px'>" +
+          "<h1>Heading 1</h1><p>Sample paragraph showing your CSS styles.</p>" +
+          "<button class='btn'>Sample Button</button><div class='card box container'>Sample Box</div>" +
+          "</body></html>"
+        );
+      }
+      if (ext === "svg") {
+        return (
+          "<!doctype html><html><body style='margin:0;display:grid;place-items:center;min-height:100vh;background:#111'>" +
+          code +
+          "</body></html>"
+        );
+      }
+      return code;
+    }
+
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false) {
       box.innerHTML = "";
       const parts = splitFences(txt);
 
@@ -828,9 +942,38 @@
         if (part.type === "text" && part.text) {
           box.append(el("div", "", part.text));
         } else if (part.type === "code") {
+          const meta = parseFileMeta(part.lang);
           const card = el("div", "card");
           const head = el("div", "chead");
           const actions = el("div", "cactions");
+
+          const pre = el("pre");
+          pre.append(el("code", "", part.text));
+
+          let frame = null;
+          if (["html", "htm", "css", "svg"].includes(meta.ext)) {
+            const prevBtn = el("button", "btn", "Preview");
+            prevBtn.type = "button";
+            prevBtn.onclick = () => {
+              if (!frame) {
+                frame = document.createElement("iframe");
+                frame.className = "live-frame";
+                frame.setAttribute("sandbox", "allow-scripts");
+                frame.srcdoc = buildPreviewDoc(part.text, meta.ext);
+                card.append(frame);
+                pre.classList.add("hidden");
+                prevBtn.classList.add("active");
+                prevBtn.textContent = "Code";
+              } else {
+                const showing = !frame.classList.contains("hidden");
+                frame.classList.toggle("hidden", showing);
+                pre.classList.toggle("hidden", !showing);
+                prevBtn.classList.toggle("active", !showing);
+                prevBtn.textContent = showing ? "Preview" : "Code";
+              }
+            };
+            actions.append(prevBtn);
+          }
 
           const copyBtn = el("button", "btn", "Copy code");
           copyBtn.type = "button";
@@ -838,13 +981,10 @@
 
           const dlBtn = el("button", "btn", "Download");
           dlBtn.type = "button";
-          dlBtn.onclick = () => downloadCode(part.text, part.lang);
+          dlBtn.onclick = () => downloadCode(part.text, part.lang, dlBtn);
 
           actions.append(copyBtn, dlBtn);
-          head.append(el("span", "", part.lang), actions);
-
-          const pre = el("pre");
-          pre.append(el("code", "", part.text));
+          head.append(el("span", "", meta.label), actions);
           card.append(head, pre);
           box.append(card);
         }
@@ -857,11 +997,22 @@
         pic.alt = "Meebo picture";
         box.append(pic);
       }
-      if (truncated) box.append(el("div", "cap-note", CAP_TEXT));
+
+      if (truncated || canRegen) {
+        const foot = el("div", "bot-foot");
+        if (canRegen) {
+          const rBtn = el("button", "regen-btn", "↻ Regenerate");
+          rBtn.type = "button";
+          rBtn.onclick = () => regenerateLast(box);
+          foot.append(rBtn);
+        }
+        if (truncated) foot.append(el("span", "cap-note", CAP_TEXT));
+        box.append(foot);
+      }
     }
 
-    function addThinking() {
-      const box = el("div", "msg bot");
+    function setThinking(box) {
+      box.innerHTML = "";
       const wrap = el("div", "thinking");
       wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
       const label = superMode
@@ -869,15 +1020,20 @@
         : "Meebo is thinking";
       wrap.append(el("span", "", label));
       box.append(wrap);
-      log.append(box);
       log.scrollTop = log.scrollHeight;
+    }
+
+    function addThinking() {
+      const box = el("div", "msg bot");
+      setThinking(box);
+      log.append(box);
       return box;
     }
 
-    const add = (txt, who, truncated = false, image = "", previews = null) => {
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false) => {
       const div = el("div", "msg " + who);
       if (who === "bot") {
-        renderBot(div, txt, truncated, image);
+        renderBot(div, txt, truncated, image, canRegen);
       } else {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
@@ -994,15 +1150,18 @@
         log.append(more);
       }
 
-      c.messages.slice(start).forEach((x) =>
+      const visible = c.messages.slice(start);
+      visible.forEach((x, i) => {
+        const isLastBot = x.role !== "user" && i === visible.length - 1;
         add(
           x.content,
           x.role === "user" ? "user" : "bot",
           Boolean(x.truncated),
           x.image || "",
-          x.previews || null
-        )
-      );
+          x.previews || null,
+          isLastBot
+        );
+      });
     }
     const BUCKET_META = {
       super: { label: "Meebo Super", rpmCap: 10, tpmCap: 250000, rpdCap: 500, reset: "3:00 AM EST" },
@@ -1390,7 +1549,6 @@
       localStorage.setItem(BG_KEY, dynamicBg ? "1" : "0");
       syncUI();
     };
-
     savePersona.onclick = () => {
       localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
       personaStatus.textContent = "Saved";
@@ -1456,6 +1614,85 @@
       drawChat();
     };
 
+    async function requestReply(c, waitBox, promptForAI, files = [], wantImage = false) {
+      send.disabled = true;
+      setThinking(waitBox);
+
+      const sliceForAI = c.messages.slice(superMode ? -12 : -8).map((msg, idx, arr) =>
+        idx === arr.length - 1
+          ? { role: "user", content: promptForAI }
+          : { role: msg.role, content: msg.content }
+      );
+
+      try {
+        if (superMode && !wantImage) {
+          recordSuperHit();
+          if (!deepThink) bumpDailySuper(false);
+          paintCooldown();
+        }
+
+        const payload = wantImage
+          ? { mode: "image", prompt: promptForAI }
+          : {
+              messages: sliceForAI,
+              riddleMode,
+              tokenTier,
+              files,
+              superMode,
+              deepThink: superMode && deepThink,
+              persona: localStorage.getItem(PERSONA_KEY) || "",
+            };
+
+        const r = await fetch(WORKER, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Meebo-Pass": passInput.value,
+          },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json();
+        if (d.rateLimited) bumpDailySuper(true);
+        const reply = d.reply || d.error || "No reply.";
+        const truncated = Boolean(d.truncated);
+        renderBot(waitBox, reply, truncated, d.image || "", true);
+        if (d.reply || d.image) {
+          c.messages.push({
+            role: "assistant",
+            content: reply,
+            truncated,
+            wasImage: Boolean(d.image),
+          });
+          save();
+        }
+      } catch (err) {
+        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true);
+      }
+
+      send.disabled = false;
+      paintCooldown();
+      m.focus();
+    }
+
+    async function regenerateLast(waitBox) {
+      const c = active();
+      if (!c || send.disabled) return;
+      const last = c.messages[c.messages.length - 1];
+      const wasImage = Boolean(last && last.role !== "user" && last.wasImage);
+      if (last && last.role !== "user") c.messages.pop();
+
+      const lastUser = [...c.messages].reverse().find((msg) => msg.role === "user");
+      if (!lastUser) return;
+
+      if (superMode && !wasImage && getSuperCooldown().ms > 0) {
+        paintCooldown();
+        return;
+      }
+
+      save();
+      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], wasImage);
+    }
+
     f.onsubmit = async (e) => {
       e.preventDefault();
       const rawText = m.value.trim();
@@ -1470,7 +1707,6 @@
 
       m.value = "";
       resizeComposer();
-      send.disabled = true;
 
       const items = pendingItems;
       pendingItems = [];
@@ -1500,64 +1736,18 @@
       if (superMode && !wantImage) c.hasSuper = true;
       if (items.length || wantImage) c.hasMedia = true;
 
-      const shown = txt || (items.length ? "" : "Sent");
-      const promptForAI = (txt || "What's in this?") + textNote;
+      document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
 
-      c.messages.push({ role: "user", content: shown, previews });
+      const shown = txt || (items.length ? "" : "Sent");
+      const promptForAI = wantImage ? txt : (txt || "What's in this?") + textNote;
+
+      c.messages.push({ role: "user", content: shown, fullPrompt: promptForAI, previews });
       save();
       drawSaved();
       add(shown, "user", false, "", previews);
       const wait = addThinking();
 
-      const sliceForAI = c.messages.slice(superMode ? -12 : -8).map((msg, idx, arr) =>
-        idx === arr.length - 1
-          ? { role: "user", content: promptForAI }
-          : { role: msg.role, content: msg.content }
-      );
-
-      try {
-        if (superMode && !wantImage) {
-          recordSuperHit();
-          if (!deepThink) bumpDailySuper(false);
-          paintCooldown();
-        }
-
-        const payload = wantImage
-          ? { mode: "image", prompt: txt }
-          : {
-              messages: sliceForAI,
-              riddleMode,
-              tokenTier,
-              files,
-              superMode,
-              deepThink: superMode && deepThink,
-              persona: localStorage.getItem(PERSONA_KEY) || "",
-            };
-
-        const r = await fetch(WORKER, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Meebo-Pass": passInput.value,
-          },
-          body: JSON.stringify(payload),
-        });
-        const d = await r.json();
-        if (d.rateLimited) bumpDailySuper(true);
-        const reply = d.reply || d.error || "No reply.";
-        const truncated = Boolean(d.truncated);
-        renderBot(wait, reply, truncated, d.image || "");
-        if (d.reply || d.image) {
-          c.messages.push({ role: "assistant", content: reply, truncated });
-          save();
-        }
-      } catch (err) {
-        renderBot(wait, "Couldn't reach Meebo (" + err.message + ").");
-      }
-
-      send.disabled = false;
-      paintCooldown();
-      m.focus();
+      await requestReply(c, wait, promptForAI, files, wantImage);
     };
 
     syncUI();
