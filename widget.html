@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chatbot JS-Widget</title>
+  <title>MeeboAI</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --user-bubble: #2563eb;
-      --bot-bubble: #334155;
+      --bg: #07140d;
+      --surface: #0e2217;
+      --surface-pill: #12281c;
+      --border: #203b2b;
+      --text: #eef6f1;
+      --muted: #7f9689;
+      --emerald: #2fd474;
+      --send-bg: #178a49;
+      --send-border: #27b865;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
     }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -30,136 +34,206 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .header {
+
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
       font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .spark {
+      color: var(--emerald);
+      font-size: 13px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 2px;
+    }
+
+    .greeting {
+      color: var(--emerald);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subline {
       color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
     }
-    .status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      margin-right: 6px;
-    }
-    .chat-box {
+
+    .composer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex: 1;
-      justify-content: center;
     }
-    .bubble {
-      padding: 8px 11px;
-      border-radius: 12px;
+
+    .prompt-preview {
+      color: var(--muted);
       font-size: 13px;
-      line-height: 1.35;
-      max-width: 95%;
-      word-wrap: break-word;
+      line-height: 1.3;
+      padding: 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .user {
-      align-self: flex-end;
-      background: var(--user-bubble);
-      color: #fff;
-    }
-    .bot {
-      align-self: flex-start;
-      background: var(--bot-bubble);
-      color: var(--text);
-    }
-    .actions {
+
+    .chip-row {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
-    a.btn {
-      flex: 1;
-      text-align: center;
+
+    .chips-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
-      padding: 8px 10px;
-      border-radius: 10px;
+      color: #cfe0d6;
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .send-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #e9fff2;
+      background: var(--send-bg);
+      border: 1px solid var(--send-border);
+      border-radius: 999px;
+      padding: 6px 14px;
       font-size: 12px;
       font-weight: 600;
-      background: var(--card);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    a.btn.primary {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <span><span class="status-dot"></span>Chatbot Widget</span>
-    <span id="preset-label">Prompt #1</span>
+  <div class="top-bar">
+    <a class="pill" href="https://inca2026.github.io/" id="chats-link">Chats</a>
+    <div class="brand">
+      <span class="spark">✦</span>
+      <span>Meebo</span>
+    </div>
+    <a class="pill" href="https://inca2026.github.io/" id="settings-link">Settings</a>
   </div>
 
-  <div class="chat-box">
-    <div class="bubble user" id="user-msg">Status check?</div>
-    <div class="bubble bot" id="bot-msg">Ready. Tap Next or Open Full Chat.</div>
+  <div class="hero">
+    <div class="greeting" id="greeting-text">what's good</div>
+    <div class="subline" id="subline-text">ask meebo anything, drop media, generate images, or share your screen.</div>
   </div>
 
-  <div class="actions">
-    <!-- Replace FULL_CHAT_URL with your actual chatbot page URL -->
-    <a class="btn primary" id="open-chat-link" href="https://example.com/chatbot">Open Chat</a>
-    <a class="btn" id="next-preset-link" href="#next">Next Prompt</a>
+  <div class="composer">
+    <div class="prompt-preview" id="prompt-preview">Ask Meebo...</div>
+    <div class="chip-row">
+      <div class="chips-left">
+        <a class="action-chip" href="#cycle" id="cycle-prompt-btn">Prompt</a>
+        <a class="action-chip" href="https://inca2026.github.io/" id="image-mode-btn">Image</a>
+      </div>
+      <a class="send-btn" href="https://inca2026.github.io/" id="send-link">Send</a>
+    </div>
   </div>
 
   <script>
-    // Replace these items or load live JSON from your own backend/GitHub Pages endpoint
-    const presets = [
+    const BASE_URL = "https://inca2026.github.io/";
+
+    const quickPrompts = [
       {
-        label: "Prompt #1",
-        user: "Status check?",
-        bot: "Backend is online and ready for your next prompt."
+        placeholder: "Ask Meebo...",
+        greeting: "what's good",
+        query: ""
       },
       {
-        label: "Prompt #2",
-        user: "Quick idea for today",
-        bot: "Ship a small feature, test on device, and log feedback."
+        placeholder: "Ask Meebo: Summarize today's notes",
+        greeting: "what's good",
+        query: "Summarize today's notes"
       },
       {
-        label: "Prompt #3",
-        user: "Need full conversation?",
-        bot: "Tap Open Chat to type in the full web interface."
+        placeholder: "Ask Meebo: Give me a quick code idea",
+        greeting: "what's good",
+        query: "Give me a quick code idea"
+      },
+      {
+        placeholder: "Ask Meebo: Generate an image idea",
+        greeting: "what's good",
+        query: "Generate an image idea"
       }
     ];
 
-    const STORAGE_KEY = "wweb_chat_preset_index";
+    const STORAGE_KEY = "meebo_widget_prompt_idx";
     let idx = Number(localStorage.getItem(STORAGE_KEY) || "0");
-    if (Number.isNaN(idx) || idx < 0 || idx >= presets.length) {
+    if (Number.isNaN(idx) || idx < 0 || idx >= quickPrompts.length) {
       idx = 0;
     }
 
-    function render() {
-      const item = presets[idx];
-      document.getElementById("preset-label").textContent = item.label;
-      document.getElementById("user-msg").textContent = item.user;
-      document.getElementById("bot-msg").textContent = item.bot;
-
-      // Optional: pass the active prompt in the URL query string if your chat page reads ?prompt=
-      const baseChatUrl = "https://example.com/chatbot";
-      const urlWithPrompt = `${baseChatUrl}?prompt=${encodeURIComponent(item.user)}`;
-      document.getElementById("open-chat-link").setAttribute("href", urlWithPrompt);
-
-      if (typeof window.__wweb2Log === "function") {
-        window.__wweb2Log("Rendered preset index: " + idx);
-      }
+    function buildTargetUrl(promptText) {
+      if (!promptText) return BASE_URL;
+      const sep = BASE_URL.includes("?") ? "&" : "?";
+      return `${BASE_URL}${sep}q=${encodeURIComponent(promptText)}`;
     }
 
-    document.getElementById("next-preset-link").addEventListener("click", function (e) {
-      e.preventDefault();
-      idx = (idx + 1) % presets.length;
+    function renderWidget() {
+      const current = quickPrompts[idx];
+      document.getElementById("greeting-text").textContent = current.greeting;
+      document.getElementById("prompt-preview").textContent = current.placeholder;
+      document.getElementById("send-link").setAttribute("href", buildTargetUrl(current.query));
+    }
+
+    document.getElementById("cycle-prompt-btn").addEventListener("click", function (event) {
+      event.preventDefault();
+      idx = (idx + 1) % quickPrompts.length;
       localStorage.setItem(STORAGE_KEY, String(idx));
-      render();
+      renderWidget();
     });
 
-    render();
+    renderWidget();
   </script>
 </body>
 </html>
