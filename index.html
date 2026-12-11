@@ -1303,8 +1303,9 @@
         card.append(top, meta);
       }
 
+         let iv = null;
       const tick = () => {
-        if (!card.isConnected) return clearInterval(iv);
+        if (!card.isConnected && iv) return clearInterval(iv);
         const now = new Date();
         const clk = card.querySelector(".dyn-clock");
         const dt = card.querySelector(".dyn-date");
@@ -1312,7 +1313,7 @@
         if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
       };
       tick();
-      const iv = setInterval(tick, 1000);
+      iv = setInterval(tick, 1000);
       return card;
     }
     function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
