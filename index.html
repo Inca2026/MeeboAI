@@ -335,6 +335,26 @@
     }
     .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
     .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; }
+    .sync-card {
+      width: 100%;
+      background: #0b0e0c;
+      border: 1px solid #2c3830;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .sync-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sync-tag {
+      background: #14532d;
+      border: 1px solid #2c3830;
+      color: #bbf7d0;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+    }
     .stats-grid {
       display: flex;
       flex-wrap: wrap;
@@ -423,7 +443,6 @@
     </div>
     <div id="saved"></div>
   </aside>
-
   <main>
     <header>
       <div class="brand">
@@ -478,6 +497,27 @@
       <div class="setting col">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
+            <strong>Personality sync</strong>
+            <span class="sub">Records your messages locally and gradually adapts Meebo to match your style &amp; habits.</span>
+          </div>
+          <div class="seg">
+            <button id="syncBtn" class="btn" type="button" aria-pressed="false">Off</button>
+            <button id="resetSyncBtn" class="btn" type="button">Reset memory</button>
+          </div>
+        </div>
+        <div id="syncBox" class="sync-card hidden">
+          <div class="quota-head">
+            <span id="syncLevelText">Sync strength: 0% (0 messages analyzed)</span>
+            <span id="syncHabitSummary">Keep chatting to build profile</span>
+          </div>
+          <div class="quota-track"><div id="syncFill" class="quota-fill" style="width:0%"></div></div>
+          <div id="syncTags" class="sync-tags"></div>
+        </div>
+      </div>
+
+      <div class="setting col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
             <strong>Live cross-device telemetry</strong>
             <span class="sub" id="statsSub">Enter Super password above to sync RPM, TPM &amp; RPD across all devices.</span>
           </div>
@@ -491,7 +531,6 @@
         </div>
         <div class="stats-grid" id="statsGrid"></div>
       </div>
-
       <div class="setting">
         <div>
           <strong>Riddle mode</strong>
@@ -569,10 +608,11 @@
     const SUPER_DAY_KEY = "meebo_super_day_v1";
     const PERSONA_KEY = "meebo_persona_v1";
     const BG_KEY = "meebo_bg_v1";
+    const SYNC_ON_KEY = "meebo_sync_on_v1";
+    const SYNC_DATA_KEY = "meebo_sync_data_v1";
     const MAX_FILE_BYTES = 12 * 1024 * 1024;
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
-
     const el = (tag, cls, txt) => {
       const node = document.createElement(tag);
       if (cls) node.className = cls;
@@ -599,12 +639,161 @@
     let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let dynamicBg = localStorage.getItem(BG_KEY) !== "0";
+    let syncMode = localStorage.getItem(SYNC_ON_KEY) === "1";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
 
+    const STOP_WORDS = new Set([
+      "the","and","for","that","this","with","you","your","are","was","were","have","has","had",
+      "but","not","what","all","can","out","use","how","why","when","who","get","got","just",
+      "like","make","know","take","into","year","them","see","other","than","then","now","look",
+      "only","come","its","over","think","also","back","after","two","way","our","work","first",
+      "well","even","new","want","because","any","these","give","day","most","hey","hi","hello",
+      "please","thanks","thank","meebo","code","write","create","tell","explain","help","need"
+    ]);
+
+    function loadSyncData() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SYNC_DATA_KEY) || "null");
+        if (raw && typeof raw === "object" && typeof raw.count === "number") return raw;
+      } catch {}
+      return {
+        count: 0,
+        lowerMsgs: 0,
+        noEndPunct: 0,
+        exclaimMsgs: 0,
+        emojiMsgs: 0,
+        totalWords: 0,
+        vocab: {},
+        samples: [],
+      };
+    }
+
+    function saveSyncData(data) {
+      localStorage.setItem(SYNC_DATA_KEY, JSON.stringify(data));
+    }
+
+    function recordUserHabit(text) {
+      if (!syncMode) return;
+      const clean = String(text || "").trim();
+      if (!clean || clean.startsWith("http")) return;
+
+      const d = loadSyncData();
+      d.count += 1;
+
+      const letters = clean.replace(/[^a-zA-Z]/g, "");
+      if (letters.length > 0 && clean[0] === clean[0].toLowerCase()) d.lowerMsgs += 1;
+      if (!/[.!?]$/.test(clean)) d.noEndPunct += 1;
+      if (clean.includes("!")) d.exclaimMsgs += 1;
+      if (/[\u{1F300}-\u{1FAFF}]/u.test(clean)) d.emojiMsgs += 1;
+
+      const words = clean.split(/\s+/).filter(Boolean);
+      d.totalWords += words.length;
+
+      for (const rawW of words) {
+        const w = rawW.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+        if (w.length >= 2 && w.length <= 16 && !STOP_WORDS.has(w) && !/^\d+$/.test(w)) {
+          d.vocab[w] = (d.vocab[w] || 0) + 1;
+        }
+      }
+
+      if (clean.length <= 140) {
+        d.samples = [...(d.samples || []).slice(-5), clean];
+      }
+      saveSyncData(d);
+    }
+    function buildSyncSummary() {
+      const d = loadSyncData();
+      if (!syncMode || d.count === 0) return { pct: 0, count: 0, traits: [], prompt: "" };
+
+      const pct = Math.min(100, Math.round((d.count / 30) * 100));
+      const traits = [];
+      const rules = [];
+
+      const lowerRate = d.lowerMsgs / d.count;
+      if (lowerRate >= 0.65) {
+        traits.push("lowercase casual");
+        rules.push("write mostly in lowercase");
+      } else if (lowerRate <= 0.25) {
+        traits.push("standard capitalization");
+        rules.push("use proper sentence capitalization");
+      }
+
+      const avgWords = d.totalWords / d.count;
+      if (avgWords <= 8) {
+        traits.push("short punchy texts");
+        rules.push("keep replies extra brief and punchy like quick texts");
+      } else if (avgWords >= 22) {
+        traits.push("detailed phrasing");
+        rules.push("give fuller, descriptive responses");
+      }
+
+      if (d.noEndPunct / d.count >= 0.65) {
+        traits.push("minimal punctuation");
+        rules.push("skip trailing periods on casual sentences");
+      }
+      if (d.exclaimMsgs / d.count >= 0.35) {
+        traits.push("high energy (!)");
+        rules.push("match upbeat energy with occasional exclamation marks");
+      }
+      if (d.emojiMsgs / d.count >= 0.25) {
+        traits.push("uses emojis");
+        rules.push("sprinkle in fitting emojis naturally");
+      }
+
+      const topWords = Object.entries(d.vocab || {})
+        .filter(([, c]) => c >= 2)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([w]) => w);
+
+      if (topWords.length) {
+        traits.push("vocab: " + topWords.slice(0, 3).join(", "));
+        rules.push("naturally echo user vocabulary like: " + topWords.join(", "));
+      }
+
+      const intensity =
+        pct < 35
+          ? "Subtly start adopting"
+          : pct < 75
+            ? "Moderately mirror"
+            : "Strongly mirror";
+
+      const samplePart =
+        d.samples && d.samples.length
+          ? ' Recent user message style examples: "' + d.samples.slice(-3).join('" | "') + '".'
+          : "";
+
+      const prompt = rules.length
+        ? intensity + " the user's texting habits (" + pct + "% synced): " + rules.join("; ") + "." + samplePart
+        : samplePart.trim();
+
+      return { pct, count: d.count, traits, prompt };
+    }
+
+    function paintSyncUI() {
+      const d = loadSyncData();
+      const info = buildSyncSummary();
+      syncBtn.classList.toggle("active", syncMode);
+      syncBtn.setAttribute("aria-pressed", String(syncMode));
+      syncBtn.textContent = syncMode ? "On" : "Off";
+      syncBox.classList.toggle("hidden", !syncMode && d.count === 0);
+
+      syncLevelText.textContent =
+        "Sync strength: " + info.pct + "% (" + info.count + " message" + (info.count === 1 ? "" : "s") + " analyzed)";
+      syncFill.style.width = info.pct + "%";
+      syncHabitSummary.textContent = syncMode ? "Actively learning" : "Paused";
+
+      syncTags.innerHTML = "";
+      if (!info.traits.length) {
+        syncTags.append(el("span", "sub", "Send a few messages to detect casing, length & vocabulary habits."));
+      } else {
+        info.traits.forEach((t) => syncTags.append(el("span", "sync-tag", t)));
+      }
+    }
     const save = () => {
       try {
         localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 40)));
@@ -813,7 +1002,6 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-
     async function downloadCode(code, header, btn) {
       const { filename, ext } = parseFileMeta(header);
       const prevLabel = btn ? btn.textContent : "Download";
@@ -861,6 +1049,7 @@
         if (btn) { btn.disabled = false; btn.textContent = prevLabel; }
       }
     }
+
     const copy = (txt, btn) => {
       const done = () => {
         btn.textContent = "Copied";
@@ -885,15 +1074,16 @@
       let buf = [];
       let inCode = false;
       let lang = "code";
+      const fence = "`".repeat(3);
 
       for (const line of lines) {
         const trimmed = line.trim();
-        if (!inCode && trimmed.startsWith("```")) {
+        if (!inCode && trimmed.startsWith(fence)) {
           if (buf.length) out.push({ type: "text", text: buf.join("\n").trim() });
           buf = [];
           inCode = true;
           lang = trimmed.slice(3).trim() || "code";
-        } else if (inCode && trimmed.startsWith("```")) {
+        } else if (inCode && trimmed.startsWith(fence)) {
           out.push({ type: "code", lang, text: buf.join("\n") });
           buf = [];
           inCode = false;
@@ -912,7 +1102,6 @@
       }
       return out;
     }
-
     function buildPreviewDoc(code, ext) {
       if (ext === "css") {
         return (
@@ -1010,7 +1199,6 @@
         box.append(foot);
       }
     }
-
     function setThinking(box) {
       box.innerHTML = "";
       const wrap = el("div", "thinking");
@@ -1046,6 +1234,7 @@
       log.scrollTop = log.scrollHeight;
       return div;
     };
+
     function pencilIcon() {
       const ns = "http://" + "www.w3.org" + "/2000/svg";
       const svg = document.createElementNS(ns, "svg");
@@ -1096,7 +1285,6 @@
           drawChat();
           drawSaved();
         };
-
         const ren = el("button", "icon-btn");
         ren.type = "button";
         ren.title = "Rename";
@@ -1163,6 +1351,7 @@
         );
       });
     }
+
     const BUCKET_META = {
       super: { label: "Meebo Super", rpmCap: 10, tpmCap: 250000, rpdCap: 500, reset: "3:00 AM EST" },
       deep: { label: "Deep Think", rpmCap: 10, tpmCap: 250000, rpdCap: 50, reset: "3:00 AM EST" },
@@ -1182,7 +1371,6 @@
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       svg.setAttribute("preserveAspectRatio", "none");
       svg.setAttribute("class", "line-chart");
-
       const gradId = "g_" + (++chartSeq);
       const defs = document.createElementNS(ns, "defs");
       const grad = document.createElementNS(ns, "linearGradient");
@@ -1283,7 +1471,6 @@
         makeStatCard("RPD (today)", rpdUsed, rpdBins, b.tpd.toLocaleString() + " tok today", meta.reset)
       );
     }
-
     async function pollStats() {
       if (!showSettings) return;
       if (!passInput.value) {
@@ -1374,7 +1561,6 @@
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
       superBtn.textContent = superMode ? "On" : "Off";
-
       deepSetting.classList.toggle("muted", !superMode);
       deepBtn.disabled = !superMode;
       deepBtn.classList.toggle("active", superMode && deepThink);
@@ -1410,9 +1596,11 @@
         btn.classList.toggle("active", btn.dataset.sbucket === statBucket);
       });
 
+      paintSyncUI();
       paintQuota();
       drawStats();
     }
+
     function getSuperHits() {
       const cutoff = Date.now() - 60000;
       try {
@@ -1459,7 +1647,6 @@
     }
 
     setInterval(paintCooldown, 100);
-
     function resizeComposer() {
       m.style.height = "auto";
       m.style.height = Math.min(m.scrollHeight, 150) + "px";
@@ -1548,6 +1735,17 @@
       dynamicBg = !dynamicBg;
       localStorage.setItem(BG_KEY, dynamicBg ? "1" : "0");
       syncUI();
+    };
+
+    syncBtn.onclick = () => {
+      syncMode = !syncMode;
+      localStorage.setItem(SYNC_ON_KEY, syncMode ? "1" : "0");
+      syncUI();
+    };
+
+    resetSyncBtn.onclick = () => {
+      localStorage.removeItem(SYNC_DATA_KEY);
+      paintSyncUI();
     };
     savePersona.onclick = () => {
       localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
@@ -1641,8 +1839,8 @@
               superMode,
               deepThink: superMode && deepThink,
               persona: localStorage.getItem(PERSONA_KEY) || "",
+              syncProfile: buildSyncSummary().prompt,
             };
-
         const r = await fetch(WORKER, {
           method: "POST",
           headers: {
@@ -1740,6 +1938,8 @@
 
       const shown = txt || (items.length ? "" : "Sent");
       const promptForAI = wantImage ? txt : (txt || "What's in this?") + textNote;
+
+      if (txt && !wantImage) recordUserHabit(txt);
 
       c.messages.push({ role: "user", content: shown, fullPrompt: promptForAI, previews });
       save();
