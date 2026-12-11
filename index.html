@@ -183,9 +183,18 @@
       gap: 8px;
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
-        .md-body { display: flex; flex-direction: column; gap: 6px; white-space: normal; }
+    .md-body { display: flex; flex-direction: column; gap: 8px; white-space: normal; }
     .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
     .md-body p { margin: 0; }
+    .md-body mark.ai-hl {
+      background: rgba(52, 211, 153, 0.24);
+      color: #ecfdf5;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
     .md-body ul, .md-body ol { margin: 2px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
     .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: #a7f3d0; }
     .overline { text-decoration: overline; }
@@ -201,7 +210,7 @@
     }
     .regen-btn:hover { color: #e2eae4; border-color: #34d399; }
     .cap-note { font-size: 0.76rem; color: #9cb0a3; }
-    .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #2c3830; }
+    .gen-img { max-width: min(420px, 100%); border-radius: 16px; border: 1px solid #2c3830; background: #0b0e0c; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; }
     .thumb-box {
       position: relative;
@@ -425,12 +434,7 @@
     .dyn-temp { font-size: 2rem; font-weight: 700; line-height: 1.1; }
     .dyn-clock { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .dyn-meta { position: relative; z-index: 1; font-size: 0.82rem; opacity: 0.9; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-    .stats-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .stats-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .stat-card {
       flex: 1 1 200px;
       min-width: 0;
@@ -442,30 +446,11 @@
       flex-direction: column;
       gap: 8px;
     }
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 0.8rem;
-    }
+    .stat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.8rem; }
     .stat-title { color: #9cb0a3; font-weight: 600; }
     .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .line-chart {
-      width: 100%;
-      height: 64px;
-      flex: 0 0 64px;
-      display: block;
-      overflow: hidden;
-    }
-    .stat-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      color: #9cb0a3;
-    }
+    .line-chart { width: 100%; height: 64px; flex: 0 0 64px; display: block; overflow: hidden; }
+    .stat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; color: #9cb0a3; }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
@@ -495,7 +480,31 @@
     }
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tool-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tool-sep { width: 1px; height: 20px; background: #2c3830; margin: 0 2px; }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #bbf7d0;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .mode-pill button {
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
     .chip { font-size: 0.78rem; color: #bbf7d0; }
+    body.mobile-ui .tool-sep { display: none; }
     body.mobile-ui header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; }
     body.mobile-ui .brand { gap: 8px; font-size: 1rem; }
     body.mobile-ui .btn { min-height: 38px; padding: 8px 14px; font-size: 0.88rem; }
@@ -599,7 +608,7 @@
       <div class="setting muted" id="deepSetting">
         <div>
           <strong>Deep Think (Super only)</strong>
-          <span class="sub" id="deepSub">Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.</span>
+          <span class="sub" id="deepSub">Turn on Meebo Super to unlock deeper reasoning.</span>
         </div>
         <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
       </div>
@@ -640,7 +649,7 @@
       <div class="setting">
         <div>
           <strong>Dynamic replies</strong>
-          <span class="sub">Displays animated weather, time &amp; themed cards inside Meebo's replies.</span>
+          <span class="sub">Shows live weather, clock, timer, coin &amp; dice cards only when explicitly requested.</span>
         </div>
         <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
@@ -661,6 +670,7 @@
         </div>
         <div class="stats-grid" id="statsGrid"></div>
       </div>
+
       <div class="setting">
         <div>
           <strong>Riddle mode</strong>
@@ -718,8 +728,24 @@
               multiple
               class="hidden"
             />
-            <button id="attachBtn" class="btn" type="button">+ Media</button>
-            <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
+            <input
+              id="iosScreenPick"
+              type="file"
+              accept="video/*,image/*"
+              class="hidden"
+            />
+            <div class="tool-group" aria-label="Inputs">
+              <button id="attachBtn" class="btn" type="button">+ Media</button>
+              <button id="screenBtn" class="btn" type="button" aria-pressed="false">Screen</button>
+            </div>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <div class="tool-group" aria-label="Generate">
+              <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
+            </div>
+            <span id="modeBadge" class="mode-pill hidden">
+              <span id="modeBadgeLabel"></span>
+              <button id="clearModeBtn" type="button" title="Exit generator mode" aria-label="Exit generator mode">×</button>
+            </span>
             <span id="attachStatus" class="chip"></span>
           </div>
           <button id="send" class="btn active" type="submit">Send</button>
@@ -766,7 +792,7 @@
     let statBucket = "super";
     let liveStats = null;
     let showSettings = false;
-    let imgMode = false;
+    let mediaMode = null; // null | "image"
     let pendingItems = [];
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
@@ -805,14 +831,8 @@
         if (raw && typeof raw === "object" && typeof raw.count === "number") return raw;
       } catch {}
       return {
-        count: 0,
-        lowerMsgs: 0,
-        noEndPunct: 0,
-        exclaimMsgs: 0,
-        emojiMsgs: 0,
-        totalWords: 0,
-        vocab: {},
-        samples: [],
+        count: 0, lowerMsgs: 0, noEndPunct: 0, exclaimMsgs: 0,
+        emojiMsgs: 0, totalWords: 0, vocab: {}, samples: [],
       };
     }
 
@@ -899,17 +919,10 @@
         rules.push("naturally echo user vocabulary like: " + topWords.join(", "));
       }
 
-      const intensity =
-        pct < 35
-          ? "Subtly start adopting"
-          : pct < 75
-            ? "Moderately mirror"
-            : "Strongly mirror";
-
-      const samplePart =
-        d.samples && d.samples.length
-          ? ' Recent user message style examples: "' + d.samples.slice(-3).join('" | "') + '".'
-          : "";
+      const intensity = pct < 35 ? "Subtly start adopting" : pct < 75 ? "Moderately mirror" : "Strongly mirror";
+      const samplePart = d.samples && d.samples.length
+        ? ' Recent user message style examples: "' + d.samples.slice(-3).join('" | "') + '".'
+        : "";
 
       const prompt = rules.length
         ? intensity + " the user's texting habits (" + pct + "% synced): " + rules.join("; ") + "." + samplePart
@@ -938,6 +951,7 @@
         info.traits.forEach((t) => syncTags.append(el("span", "sync-tag", t)));
       }
     }
+
     const save = () => {
       try {
         localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 40)));
@@ -1049,6 +1063,7 @@
         : { type: "file", src: "", name: file.name };
       return { kind: "bin", file: bin, preview };
     }
+
     function renderPreviewStrip(container, previews, onRemove) {
       container.innerHTML = "";
       if (!previews || !previews.length) {
@@ -1063,9 +1078,7 @@
           img.src = p.src;
           img.alt = p.name || "attachment";
           box.append(img);
-          if (p.type === "video") {
-            box.append(el("span", "thumb-badge", "▶ Video"));
-          }
+          if (p.type === "video") box.append(el("span", "thumb-badge", "▶ Video"));
           if (onRemove) {
             const x = el("button", "thumb-x", "×");
             x.type = "button";
@@ -1146,6 +1159,7 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
     async function downloadCode(code, header, btn) {
       const { filename, ext } = parseFileMeta(header);
       const prevLabel = btn ? btn.textContent : "Download";
@@ -1246,6 +1260,7 @@
       }
       return out;
     }
+
     function buildPreviewDoc(code, ext) {
       if (ext === "css") {
         return (
@@ -1273,6 +1288,7 @@
       const fx = el("div", "dyn-fx");
       card.append(fx);
 
+      let iv = null;
       if (w.type === "weather") {
         const c = Number(w.code || 0);
         const isSnow = [71, 73, 75, 77, 85, 86].includes(c);
@@ -1300,6 +1316,14 @@
           el("span", "", w.place || "")
         );
         card.append(top, meta);
+        const tick = () => {
+          if (!card.isConnected && iv) return clearInterval(iv);
+          const now = new Date();
+          const clk = card.querySelector(".dyn-clock");
+          if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
+        };
+        tick();
+        iv = setInterval(tick, 1000);
       } else if (w.type === "clock") {
         card.classList.add("sky-clear", "night");
         const top = el("div", "dyn-top");
@@ -1307,22 +1331,53 @@
         const meta = el("div", "dyn-meta");
         meta.append(el("span", "dyn-date", ""));
         card.append(top, meta);
+        const tick = () => {
+          if (!card.isConnected && iv) return clearInterval(iv);
+          const now = new Date();
+          const clk = card.querySelector(".dyn-clock");
+          const dt = card.querySelector(".dyn-date");
+          if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
+          if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
+        };
+        tick();
+        iv = setInterval(tick, 1000);
+      } else if (w.type === "timer") {
+        let rem = Math.max(1, Number(w.seconds || 60));
+        let running = true;
+        const top = el("div", "dyn-top");
+        const disp = el("span", "dyn-clock", "");
+        const ctrl = el("div", "cactions");
+        const tog = el("button", "btn", "Pause");
+        tog.type = "button";
+        const rst = el("button", "btn", "Reset");
+        rst.type = "button";
+        tog.onclick = () => { running = !running; tog.textContent = running ? "Pause" : "Resume"; };
+        rst.onclick = () => { rem = Math.max(1, Number(w.seconds || 60)); running = true; tog.textContent = "Pause"; paint(); };
+        ctrl.append(tog, rst);
+        top.append(disp, ctrl);
+        card.append(top, el("div", "dyn-meta", "Countdown Timer"));
+        const fmt = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+        const paint = () => { disp.textContent = rem > 0 ? fmt(rem) : "Time's up!"; };
+        paint();
+        iv = setInterval(() => {
+          if (!card.isConnected) return clearInterval(iv);
+          if (running && rem > 0) { rem -= 1; paint(); }
+        }, 1000);
+      } else if (w.type === "coin") {
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-temp", w.result === "Heads" ? "🪙 Heads" : "🪙 Tails"), el("span", "sub", "Coin Flip"));
+        card.append(top);
+      } else if (w.type === "dice") {
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-temp", "🎲 " + w.total), el("span", "sub", w.notation || "Dice Roll"));
+        const meta = el("div", "dyn-meta");
+        meta.append(el("span", "", "Rolls: " + (w.rolls || []).join(", ")));
+        card.append(top, meta);
       }
-
-         let iv = null;
-      const tick = () => {
-        if (!card.isConnected && iv) return clearInterval(iv);
-        const now = new Date();
-        const clk = card.querySelector(".dyn-clock");
-        const dt = card.querySelector(".dyn-date");
-        if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
-        if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
-      };
-      tick();
-      iv = setInterval(tick, 1000);
       return card;
     }
-        function cleanLatex(s) {
+
+    function cleanLatex(s) {
       return s
         .replace(/\$\$([\s\S]+?)\$\$/g, "$1")
         .replace(/\$([^$\n]+?)\$/g, "$1")
@@ -1356,6 +1411,7 @@
     function formatInline(s) {
       let out = cleanLatex(escapeHtml(s));
       out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/==([^=\n]+)==/g, '<mark class="ai-hl">$1</mark>');
       out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
       return out;
@@ -1400,6 +1456,7 @@
       flushList();
       return wrap;
     }
+
     function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
       box.innerHTML = "";
       const wNode = renderWidget(widget);
@@ -1409,9 +1466,8 @@
 
       for (const part of parts) {
         if (part.type === "text" && part.text) {
-        box.append(renderFormattedBlock(part.text));
-        } 
-        else if (part.type === "code") {
+          box.append(renderFormattedBlock(part.text));
+        } else if (part.type === "code") {
           const meta = parseFileMeta(part.lang);
           const card = el("div", "card");
           const head = el("div", "chead");
@@ -1480,13 +1536,17 @@
         box.append(foot);
       }
     }
+
     function setThinking(box) {
       box.innerHTML = "";
       const wrap = el("div", "thinking");
       wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
-      const label = superMode
-        ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
-        : "Meebo is thinking";
+      const label =
+        mediaMode === "image"
+          ? "Meebo is drawing"
+          : superMode
+            ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
+            : "Meebo is thinking";
       wrap.append(el("span", "", label));
       box.append(wrap);
       log.scrollTop = log.scrollHeight;
@@ -1567,6 +1627,7 @@
           drawChat();
           drawSaved();
         };
+
         const ren = el("button", "icon-btn");
         ren.type = "button";
         ren.title = "Rename";
@@ -1603,7 +1664,7 @@
         const hero = el("div", "hero");
         const h2 = el("h2");
         h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop media, or toggle Image."));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, generate images, or share your screen."));
         log.append(hero);
         return;
       }
@@ -1733,20 +1794,14 @@
       statsGrid.innerHTML = "";
       const meta = BUCKET_META[statBucket] || BUCKET_META.super;
       const b = liveStats?.[statBucket] || {
-        rpm: 0,
-        tpm: 0,
-        rpd: 0,
-        tpd: 0,
-        bins: Array(12).fill(0),
-        tokBins: Array(12).fill(0),
+        rpm: 0, tpm: 0, rpd: 0, tpd: 0,
+        bins: Array(12).fill(0), tokBins: Array(12).fill(0),
       };
 
       const rpmUsed = b.rpm + " / " + meta.rpmCap + " used";
       const tpmUsed = b.tpm.toLocaleString() + " used";
       const rpdUsed = b.rpd + " / " + meta.rpdCap + " used";
-      const rpdBins = Array.from({ length: 12 }, (_, i) =>
-        Math.round((b.rpd * (i + 1)) / 12)
-      );
+      const rpdBins = Array.from({ length: 12 }, (_, i) => Math.round((b.rpd * (i + 1)) / 12));
 
       statsGrid.append(
         makeStatCard("RPM (last 60s)", rpmUsed, b.bins, "60s ago", "Now"),
@@ -1754,6 +1809,7 @@
         makeStatCard("RPD (today)", rpdUsed, rpdBins, b.tpd.toLocaleString() + " tok today", meta.reset)
       );
     }
+
     async function pollStats() {
       if (!showSettings) return;
       if (!passInput.value) {
@@ -1769,9 +1825,7 @@
         if (d.ok && d.stats) {
           liveStats = d.stats;
           const nowStr = new Date().toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit",
           });
           statsSub.textContent = "Live across all devices · updates every 5s (" + nowStr + ")";
           if (typeof d.stats.super?.rpd === "number") {
@@ -1793,9 +1847,7 @@
     function pacificDateKey() {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/Los_Angeles",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
+        year: "numeric", month: "2-digit", day: "2-digit",
       }).format(new Date());
     }
 
@@ -1846,13 +1898,22 @@
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
       tabSet.textContent = showSettings ? "Back to chat" : "Settings";
-      imgModeBtn.classList.toggle("active", imgMode);
-      imgModeBtn.setAttribute("aria-pressed", String(imgMode));
-      m.placeholder = imgMode
-        ? "Describe a simple picture..."
-        : superMode
-          ? "Ask Meebo Super..."
-          : "Ask Meebo...";
+
+      imgModeBtn.classList.toggle("active", mediaMode === "image");
+      imgModeBtn.setAttribute("aria-pressed", String(mediaMode === "image"));
+
+      const modeLabels = {
+        image: "Image mode",
+      };
+      modeBadge.classList.toggle("hidden", !mediaMode);
+      if (mediaMode) modeBadgeLabel.textContent = modeLabels[mediaMode] || "";
+
+      m.placeholder =
+        mediaMode === "image"
+          ? "Describe a picture to generate..."
+          : superMode
+            ? "Ask Meebo Super..."
+            : "Ask Meebo...";
 
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
@@ -1863,8 +1924,8 @@
       deepBtn.setAttribute("aria-pressed", String(superMode && deepThink));
       deepBtn.textContent = superMode && deepThink ? "On" : "Off";
       deepSub.textContent = superMode
-        ? "Uses Gemini 3.5 Flash for deeper reasoning and code (separate daily cap)."
-        : "Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.";
+        ? "Uses deeper reasoning for complex prompts and code (separate daily cap)."
+        : "Turn on Meebo Super to unlock deeper reasoning.";
 
       bgBtn.classList.toggle("active", dynamicBg);
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
@@ -1932,8 +1993,9 @@
       hits.push(Date.now());
       localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
     }
+
     function paintCooldown() {
-      const activeCool = superMode && !imgMode && !showSettings;
+      const activeCool = superMode && !mediaMode && !showSettings;
       const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
       coolWrap.classList.toggle("hidden", ms <= 0);
       if (ms > 0) {
@@ -2005,7 +2067,20 @@
       paintCooldown();
       if (showSettings) pollStats();
     };
-    imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); paintCooldown(); m.focus(); };
+
+    const toggleMediaMode = (mode) => {
+      mediaMode = mediaMode === mode ? null : mode;
+      syncUI();
+      paintCooldown();
+      m.focus();
+    };
+    imgModeBtn.onclick = () => toggleMediaMode("image");
+    clearModeBtn.onclick = () => {
+      mediaMode = null;
+      syncUI();
+      paintCooldown();
+      m.focus();
+    };
     attachBtn.onclick = () => filePick.click();
 
     searchBox.oninput = () => { searchQuery = searchBox.value; drawSaved(); };
@@ -2016,13 +2091,13 @@
       syncUI();
       drawSaved();
     };
-
     statTabGroup.onclick = (e) => {
       const bval = e.target.dataset?.sbucket;
       if (!bval) return;
       statBucket = bval;
       syncUI();
     };
+
     passInput.oninput = () => {
       sessionStorage.setItem("meebo_super_pass", passInput.value);
       if (showSettings) pollStats();
@@ -2054,6 +2129,7 @@
       dynamicReplies = !dynamicReplies;
       localStorage.setItem(DYN_REPLY_KEY, dynamicReplies ? "1" : "0");
       syncUI();
+      drawChat();
     };
 
     syncBtn.onclick = () => {
@@ -2080,9 +2156,9 @@
       setTimeout(() => { personaStatus.textContent = ""; }, 1400);
     };
 
-    filePick.onchange = async () => {
-      const list = Array.from(filePick.files || []).slice(0, 4);
-      filePick.value = "";
+    async function handlePickedFiles(inputEl) {
+      const list = Array.from(inputEl.files || []).slice(0, 4);
+      inputEl.value = "";
       if (!list.length) return;
       attachStatus.textContent = "Loading...";
       try {
@@ -2095,7 +2171,10 @@
       } catch (err) {
         attachStatus.textContent = err.message;
       }
-    };
+    }
+
+    filePick.onchange = () => handlePickedFiles(filePick);
+    iosScreenPick.onchange = () => handlePickedFiles(iosScreenPick);
 
     clear.onclick = () => {
       activeId = null;
@@ -2122,6 +2201,7 @@
       localStorage.setItem("meebo_tier_v1", tokenTier);
       syncUI();
     };
+
     wipeAll.onclick = () => {
       convos = [];
       activeId = null;
@@ -2132,7 +2212,68 @@
       drawChat();
     };
 
-    async function requestReply(c, waitBox, promptForAI, files = [], wantImage = false) {
+    let screenStream = null;
+    let screenVideo = null;
+
+    function stopScreenShare() {
+      if (screenStream) {
+        screenStream.getTracks().forEach((t) => t.stop());
+        screenStream = null;
+      }
+      if (screenVideo) {
+        screenVideo.srcObject = null;
+        screenVideo = null;
+      }
+      screenBtn.classList.remove("active");
+      screenBtn.setAttribute("aria-pressed", "false");
+      screenBtn.textContent = "Screen";
+    }
+
+    screenBtn.onclick = async () => {
+      if (screenStream) {
+        stopScreenShare();
+        return;
+      }
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function") {
+        attachStatus.textContent = "Pick a screen recording or image";
+        iosScreenPick.click();
+        return;
+      }
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: true,
+          audio: false,
+        });
+        screenVideo = document.createElement("video");
+        screenVideo.muted = true;
+        screenVideo.playsInline = true;
+        screenVideo.srcObject = screenStream;
+        await screenVideo.play();
+
+        const track = screenStream.getVideoTracks()[0];
+        if (track) track.onended = stopScreenShare;
+        screenBtn.classList.add("active");
+        screenBtn.setAttribute("aria-pressed", "true");
+        screenBtn.textContent = "Screen: Live";
+        attachStatus.textContent = "";
+      } catch {
+        stopScreenShare();
+        attachStatus.textContent = "Screen capture unavailable — pick a recording";
+        iosScreenPick.click();
+      }
+    };
+
+    function snapScreenFrame() {
+      if (!screenStream || !screenVideo || screenVideo.readyState < 2) return null;
+      const fullUrl = canvasThumb(screenVideo, screenVideo.videoWidth, screenVideo.videoHeight, 1280, 0.78);
+      const thumbUrl = canvasThumb(screenVideo, screenVideo.videoWidth, screenVideo.videoHeight, 320, 0.65);
+      return {
+        file: { mimeType: "image/jpeg", data: fullUrl.split(",")[1], name: "screen.jpg" },
+        preview: { type: "image", src: thumbUrl, name: "Screen snapshot" },
+      };
+    }
+
+    async function requestReply(c, waitBox, promptForAI, files = [], specialMode = null) {
       send.disabled = true;
       setThinking(waitBox);
 
@@ -2143,14 +2284,14 @@
       );
 
       try {
-        if (superMode && !wantImage) {
+        if (superMode && !specialMode) {
           recordSuperHit();
           if (!deepThink) bumpDailySuper(false);
           paintCooldown();
         }
 
-        const payload = wantImage
-          ? { mode: "image", prompt: promptForAI }
+        const payload = specialMode
+          ? { mode: specialMode, prompt: promptForAI }
           : {
               messages: sliceForAI,
               riddleMode,
@@ -2173,6 +2314,7 @@
         });
         const d = await r.json();
         if (d.rateLimited) bumpDailySuper(true);
+
         const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
         renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null);
@@ -2181,7 +2323,7 @@
             role: "assistant",
             content: reply,
             truncated,
-            wasImage: Boolean(d.image),
+            wasMode: specialMode || null,
             widget: d.widget || null,
           });
           save();
@@ -2199,29 +2341,32 @@
       const c = active();
       if (!c || send.disabled) return;
       const last = c.messages[c.messages.length - 1];
-      const wasImage = Boolean(last && last.role !== "user" && last.wasImage);
+      const prevMode = last && last.role !== "user" ? (last.wasMode || null) : null;
       if (last && last.role !== "user") c.messages.pop();
 
       const lastUser = [...c.messages].reverse().find((msg) => msg.role === "user");
       if (!lastUser) return;
 
-      if (superMode && !wasImage && getSuperCooldown().ms > 0) {
+      if (superMode && !prevMode && getSuperCooldown().ms > 0) {
         paintCooldown();
         return;
       }
 
       save();
-      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], wasImage);
+      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], prevMode);
     }
 
     f.onsubmit = async (e) => {
       e.preventDefault();
       const rawText = m.value.trim();
-      const wantImage = imgMode || rawText.startsWith("/img ");
-      const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
-      if (!txt && !pendingItems.length) return;
+      let specialMode = mediaMode;
+      let txt = rawText;
 
-      if (superMode && !wantImage && getSuperCooldown().ms > 0) {
+      if (rawText.startsWith("/img ")) { specialMode = "image"; txt = rawText.slice(5).trim(); }
+
+      if (!txt && !pendingItems.length && !screenStream) return;
+
+      if (superMode && !specialMode && getSuperCooldown().ms > 0) {
         paintCooldown();
         return;
       }
@@ -2241,11 +2386,16 @@
         .join("");
       const previews = items.map((it) => it.preview);
 
+      if (!specialMode && screenStream) {
+        const snap = snapScreenFrame();
+        if (snap) files.push(snap.file);
+      }
+
       let c = active();
       if (!c) {
         c = {
           id: String(Date.now()),
-          title: (txt || items[0]?.preview?.name || "Media chat").slice(0, 42),
+          title: (txt || previews[0]?.name || "Media chat").slice(0, 42),
           messages: [],
         };
         convos.unshift(c);
@@ -2254,15 +2404,15 @@
         drawChat();
       }
 
-      if (superMode && !wantImage) c.hasSuper = true;
-      if (items.length || wantImage) c.hasMedia = true;
+      if (superMode && !specialMode) c.hasSuper = true;
+      if (previews.length || specialMode) c.hasMedia = true;
 
       document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
 
-      const shown = txt || (items.length ? "" : "Sent");
-      const promptForAI = wantImage ? txt : (txt || "What's in this?") + textNote;
+      const shown = txt || (previews.length ? "" : "Sent");
+      const promptForAI = specialMode ? txt : (txt || "What's on my screen?") + textNote;
 
-      if (txt && !wantImage) recordUserHabit(txt);
+      if (txt && !specialMode) recordUserHabit(txt);
 
       c.messages.push({ role: "user", content: shown, fullPrompt: promptForAI, previews });
       save();
@@ -2270,7 +2420,7 @@
       add(shown, "user", false, "", previews);
       const wait = addThinking();
 
-      await requestReply(c, wait, promptForAI, files, wantImage);
+      await requestReply(c, wait, promptForAI, files, specialMode);
     };
 
     syncUI();
