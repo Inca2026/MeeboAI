@@ -9,20 +9,20 @@
     body {
       margin: 0;
       font: 15px/1.5 system-ui, -apple-system, sans-serif;
-      background: #131314;
-      color: #e3e3e3;
+      background: #111512;
+      color: #e2eae4;
       display: flex;
       height: 100dvh;
       overflow: hidden;
     }
     aside {
-      width: 260px;
-      background: #1e1f20;
-      padding: 14px 12px;
+      width: 280px;
+      background: #181e1a;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      border-right: 1px solid #2b2d30;
+      gap: 8px;
+      border-right: 1px solid #26312a;
       flex-shrink: 0;
     }
     aside.closed { display: none; }
@@ -42,24 +42,37 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; }
     .spark {
-      background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+      background: linear-gradient(135deg, #34d399, #10b981, #a7f3d0);
       -webkit-background-clip: text;
       color: transparent;
     }
     .btn {
-      background: #282a2c;
-      color: #e3e3e3;
-      border: 1px solid #3c4043;
+      background: #212a24;
+      color: #e2eae4;
+      border: 1px solid #324037;
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 6px 12px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    .btn.active { background: #004a77; border-color: #7cacf8; color: #c2e7ff; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
     .hidden { display: none !important; }
-    #saved { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-    .row { display: flex; align-items: center; gap: 6px; border-radius: 12px; padding: 6px 8px; }
-    .row.cur { background: #004a77; }
+    .side-search {
+      width: 100%;
+      background: #111512;
+      color: #e2eae4;
+      border: 1px solid #324037;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      outline: 0;
+    }
+    .filter-row { display: flex; gap: 4px; flex-wrap: wrap; }
+    .filter-row .btn { padding: 4px 9px; font-size: 0.76rem; }
+    #saved { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .row { display: flex; align-items: center; gap: 4px; border-radius: 12px; padding: 6px 8px; }
+    .row.cur { background: #14532d; }
     .open {
       flex: 1;
       text-align: left;
@@ -71,7 +84,18 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      font-size: 0.88rem;
     }
+    .icon-btn {
+      background: none;
+      border: 0;
+      color: #9cb0a3;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .icon-btn:hover { background: #26312a; color: #e2eae4; }
     .panel {
       flex: 1;
       overflow-y: auto;
@@ -81,25 +105,26 @@
       padding: 8px 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
+    .load-more { align-self: center; }
     .hero { margin: auto 0; padding: 24px 0; }
     .hero h2 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; }
-    .hero p { margin: 0; color: #9aa0a6; }
+    .hero p { margin: 0; color: #9cb0a3; }
     .msg { max-width: 88%; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
     .user {
       align-self: flex-end;
-      background: #282a2c;
+      background: #212a24;
       padding: 11px 16px;
       border-radius: 20px 20px 6px 20px;
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    .cap-note { font-size: 0.76rem; color: #9aa0a6; }
-    .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #3c4043; }
+    .cap-note { font-size: 0.76rem; color: #9cb0a3; }
+    .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #324037; }
     .card {
       width: 100%;
-      background: #1e1f20;
-      border: 1px solid #3c4043;
+      background: #181e1a;
+      border: 1px solid #324037;
       border-radius: 14px;
       overflow: hidden;
     }
@@ -107,11 +132,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
-      background: #282a2c;
+      padding: 7px 12px;
+      background: #212a24;
       font-size: 0.78rem;
-      color: #9aa0a6;
+      color: #9cb0a3;
+      gap: 8px;
     }
+    .cactions { display: flex; gap: 6px; }
+    .cactions .btn { padding: 4px 10px; font-size: 0.76rem; }
     pre {
       margin: 0;
       padding: 12px 14px;
@@ -126,14 +154,14 @@
       align-items: center;
       gap: 6px;
       padding: 6px 2px;
-      color: #9aa0a6;
+      color: #9cb0a3;
       font-size: 0.88rem;
     }
     .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #7cacf8;
+      background: #34d399;
       animation: bounce 1.1s infinite ease-in-out;
     }
     .dot:nth-child(2) { animation-delay: 0.16s; }
@@ -143,35 +171,55 @@
       40% { transform: translateY(-5px); opacity: 1; }
     }
     .cool-wrap { margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px; }
-    .cool-text { font-size: 0.78rem; color: #c2e7ff; }
-    .cool-track { height: 5px; border-radius: 999px; background: #282a2c; overflow: hidden; }
-    .cool-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4285f4, #9b72cb); }
+    .cool-text { font-size: 0.78rem; color: #bbf7d0; }
+    .cool-track, .quota-track { height: 6px; border-radius: 999px; background: #212a24; overflow: hidden; }
+    .cool-fill, .quota-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.15s linear;
+    }
     .setting {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: #1e1f20;
-      border: 1px solid #3c4043;
+      background: #181e1a;
+      border: 1px solid #324037;
       border-radius: 16px;
       padding: 14px 16px;
       flex-wrap: wrap;
     }
+    .setting.col { flex-direction: column; align-items: stretch; }
+    .setting.muted { opacity: 0.48; }
     .setting input {
-      background: #131314;
-      color: #e3e3e3;
-      border: 1px solid #3c4043;
+      background: #111512;
+      color: #e2eae4;
+      border: 1px solid #324037;
       border-radius: 999px;
       padding: 7px 12px;
       font-size: 0.85rem;
       width: 170px;
     }
-    .sub { display: block; font-size: 0.78rem; color: #9aa0a6; margin-top: 2px; }
+    .setting textarea {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      background: #111512;
+      color: #e2eae4;
+      border: 1px solid #324037;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+    .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; }
+    .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
     .composer {
-      background: #1e1f20;
-      border: 1px solid #3c4043;
+      background: #181e1a;
+      border: 1px solid #324037;
       border-radius: 26px;
       padding: 10px 14px;
       display: flex;
@@ -183,12 +231,12 @@
       background: none;
       border: 0;
       outline: 0;
-      color: #e3e3e3;
+      color: #e2eae4;
       font-size: 1rem;
     }
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .chip { font-size: 0.78rem; color: #c2e7ff; }
+    .chip { font-size: 0.78rem; color: #bbf7d0; }
     @media (max-width: 700px) {
       aside { position: fixed; z-index: 10; inset: 0 auto 0 0; }
     }
@@ -197,6 +245,13 @@
 <body>
   <aside id="sidebar">
     <button id="clear" class="btn" type="button">+ New chat</button>
+    <input id="searchBox" class="side-search" placeholder="Search chats..." autocomplete="off" />
+    <div class="filter-row" id="filterGroup">
+      <button class="btn active" type="button" data-filter="all">All</button>
+      <button class="btn" type="button" data-filter="pinned">Pinned</button>
+      <button class="btn" type="button" data-filter="super">Super</button>
+      <button class="btn" type="button" data-filter="media">Media</button>
+    </div>
     <div id="saved"></div>
   </aside>
 
@@ -222,18 +277,19 @@
           <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
           <input id="passInput" type="password" placeholder="Password" />
         </div>
-      </div>
-      <div class="setting">
-        <div>
-          <strong>Riddle mode</strong>
-          <span class="sub">Answer in 2–4 line riddles. Start a new chat when flipping.</span>
+        <div id="quotaBox" class="quota-box hidden">
+          <div class="quota-head">
+            <span id="quotaText">500 / 500 Super requests left today</span>
+            <span>Resets 12:00 AM PT</span>
+          </div>
+          <div class="quota-track"><div id="quotaFill" class="quota-fill"></div></div>
         </div>
-        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
       </div>
-      <div class="setting">
+
+      <div class="setting" id="tierSetting">
         <div>
           <strong>Reply cap</strong>
-          <span class="sub">Regular Meebo only: Low (220) · Medium (500) · High (900)</span>
+          <span class="sub" id="tierSub">Low (220) · Medium (500) · High (900) tokens</span>
         </div>
         <div class="seg" id="tierGroup">
           <button class="btn" type="button" data-tier="low">Meebo Low</button>
@@ -241,6 +297,30 @@
           <button class="btn" type="button" data-tier="high">Meebo High</button>
         </div>
       </div>
+
+      <div class="setting">
+        <div>
+          <strong>Riddle mode</strong>
+          <span class="sub">Answer in 2–4 line riddles. Start a new chat when flipping.</span>
+        </div>
+        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
+      </div>
+
+      <div class="setting col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>Meebo personality</strong>
+            <span class="sub">Leave blank for default casual Meebo, or write custom instructions.</span>
+          </div>
+          <span id="personaStatus" class="chip"></span>
+        </div>
+        <textarea id="personaInput" placeholder="e.g. Talk like a chill skate shop clerk, keep answers under 3 sentences..."></textarea>
+        <div class="seg">
+          <button id="savePersona" class="btn active" type="button">Save personality</button>
+          <button id="resetPersona" class="btn" type="button">Reset to default</button>
+        </div>
+      </div>
+
       <div class="setting">
         <div>
           <strong>Saved chats</strong>
@@ -259,7 +339,12 @@
         <input id="m" placeholder="Ask Meebo..." autocomplete="off" />
         <div class="tools">
           <div class="left-tools">
-            <input id="filePick" type="file" accept="image/*,video/*" class="hidden" />
+            <input
+              id="filePick"
+              type="file"
+              accept="image/*,audio/*,video/*,application/pdf,text/*,.js,.ts,.py,.json,.md,.csv,.html,.css"
+              class="hidden"
+            />
             <button id="attachBtn" class="btn" type="button">+ Media</button>
             <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
             <span id="attachStatus" class="chip"></span>
@@ -274,9 +359,13 @@
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE = "meebo_convos_v1";
     const TIERS = ["low", "medium", "high"];
+    const SUPER_DAILY_MAX = 500;
     const SUPER_RPM = 10;
     const SUPER_GAP_MS = 4000;
     const SUPER_LOG_KEY = "meebo_super_rpm_v1";
+    const SUPER_DAY_KEY = "meebo_super_day_v1";
+    const PERSONA_KEY = "meebo_persona_v1";
+    const MAX_FILE_BYTES = 12 * 1024 * 1024;
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
 
@@ -294,21 +383,24 @@
     } catch {}
 
     let activeId = null;
+    let visibleLimit = 12;
+    let searchQuery = "";
+    let listFilter = "all";
     let showSettings = false;
     let imgMode = false;
-    let pendingMedia = [];
-    let pendingKind = null;
+    let pendingFiles = [];
+    let pendingTextNote = "";
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
+    personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
 
-    const save = () => localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 30)));
+    const save = () => localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 40)));
     const active = () => convos.find((c) => c.id === activeId) || null;
-
-    function shrinkImage(file, maxW = 768) {
+    function shrinkImage(file, maxW = 1024) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
@@ -319,7 +411,8 @@
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL("image/jpeg", 0.72));
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          resolve({ mimeType: "image/jpeg", data: dataUrl.split(",")[1], name: file.name });
         };
         img.onerror = () => {
           URL.revokeObjectURL(url);
@@ -329,41 +422,59 @@
       });
     }
 
-    function grabVideoFrames(file, count = 4) {
+    function fileToBase64(file) {
       return new Promise((resolve, reject) => {
-        const video = document.createElement("video");
-        const url = URL.createObjectURL(file);
-        video.muted = true;
-        video.playsInline = true;
-        video.preload = "auto";
-        video.src = url;
-        video.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error("Couldn't decode that video."));
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          resolve({
+            mimeType: file.type || "application/octet-stream",
+            data: res.slice(res.indexOf(",") + 1),
+            name: file.name,
+          });
         };
-        video.onloadedmetadata = async () => {
-          const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 1;
-          const frames = [];
-          const canvas = document.createElement("canvas");
-          const scale = Math.min(1, 512 / (video.videoWidth || 512));
-          canvas.width = Math.max(1, Math.round((video.videoWidth || 512) * scale));
-          canvas.height = Math.max(1, Math.round((video.videoHeight || 288) * scale));
-          const ctx = canvas.getContext("2d");
-
-          for (let i = 0; i < count; i++) {
-            const t = Math.min(duration - 0.05, (duration * (i + 0.5)) / count);
-            await new Promise((r) => {
-              video.onseeked = r;
-              video.currentTime = Math.max(0, t);
-            });
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            frames.push(canvas.toDataURL("image/jpeg", 0.65));
-          }
-          URL.revokeObjectURL(url);
-          resolve(frames);
-        };
+        reader.onerror = () => reject(new Error("Couldn't read " + file.name));
+        reader.readAsDataURL(file);
       });
     }
+
+    async function prepareFile(file) {
+      if (file.size > MAX_FILE_BYTES) {
+        throw new Error("Keep files under 12 MB so inline upload works.");
+      }
+      const isText =
+        file.type.startsWith("text/") ||
+        /\.(js|ts|py|json|md|csv|html|css|txt|xml|yml|yaml)$/i.test(file.name);
+      if (isText) {
+        const raw = await file.text();
+        return { kind: "text", name: file.name, text: raw.slice(0, 24000) };
+      }
+      if (file.type.startsWith("image/")) {
+        return { kind: "bin", file: await shrinkImage(file) };
+      }
+      return { kind: "bin", file: await fileToBase64(file) };
+    }
+
+    const EXT_MAP = {
+      html: "html", htm: "html", css: "css", js: "js", javascript: "js",
+      ts: "ts", typescript: "ts", py: "py", python: "py", json: "json",
+      md: "md", markdown: "md", sh: "sh", bash: "sh", sql: "sql",
+      xml: "xml", yaml: "yml", yml: "yml", java: "java", cpp: "cpp", c: "c",
+    };
+
+    function downloadCode(code, lang) {
+      const ext = EXT_MAP[String(lang || "").toLowerCase()] || "txt";
+      const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "meebo-" + Date.now() + "." + ext;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     const copy = (txt, btn) => {
       const done = () => {
         btn.textContent = "Copied";
@@ -426,10 +537,19 @@
         } else if (part.type === "code") {
           const card = el("div", "card");
           const head = el("div", "chead");
-          const btn = el("button", "btn", "Copy code");
-          btn.type = "button";
-          btn.onclick = () => copy(part.text, btn);
-          head.append(el("span", "", part.lang), btn);
+          const actions = el("div", "cactions");
+
+          const copyBtn = el("button", "btn", "Copy code");
+          copyBtn.type = "button";
+          copyBtn.onclick = () => copy(part.text, copyBtn);
+
+          const dlBtn = el("button", "btn", "Download");
+          dlBtn.type = "button";
+          dlBtn.onclick = () => downloadCode(part.text, part.lang);
+
+          actions.append(copyBtn, dlBtn);
+          head.append(el("span", "", part.lang), actions);
+
           const pre = el("pre");
           pre.append(el("code", "", part.text));
           card.append(head, pre);
@@ -468,18 +588,60 @@
 
     function drawSaved() {
       saved.innerHTML = "";
-      convos.forEach((c) => {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = convos.filter((c) => {
+        if (listFilter === "pinned" && !c.pinned) return false;
+        if (listFilter === "super" && !c.hasSuper) return false;
+        if (listFilter === "media" && !c.hasMedia) return false;
+        if (!q) return true;
+        const inTitle = (c.title || "").toLowerCase().includes(q);
+        const inMsgs = c.messages.some((m) => String(m.content || "").toLowerCase().includes(q));
+        return inTitle || inMsgs;
+      });
+
+      if (!filtered.length) {
+        saved.append(el("div", "sub", convos.length ? "No matching chats." : "No saved chats yet."));
+        return;
+      }
+
+      filtered.forEach((c) => {
         const row = el("div", "row" + (c.id === activeId ? " cur" : ""));
+        const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
+        pin.type = "button";
+        pin.title = "Pin chat";
+        pin.onclick = () => {
+          c.pinned = !c.pinned;
+          convos.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+          save();
+          drawSaved();
+        };
+
         const open = el("button", "open", c.title || "Untitled");
-        const del = el("button", "btn", "×");
-        open.type = del.type = "button";
+        open.type = "button";
         open.onclick = () => {
           activeId = c.id;
+          visibleLimit = 12;
           showSettings = false;
           syncUI();
           drawChat();
           drawSaved();
         };
+
+        const ren = el("button", "icon-btn", "✎");
+        ren.type = "button";
+        ren.title = "Rename";
+        ren.onclick = () => {
+          const next = prompt("Rename chat:", c.title || "");
+          if (next && next.trim()) {
+            c.title = next.trim().slice(0, 60);
+            save();
+            drawSaved();
+          }
+        };
+
+        const del = el("button", "icon-btn", "×");
+        del.type = "button";
+        del.title = "Delete";
         del.onclick = () => {
           convos = convos.filter((k) => k.id !== c.id);
           if (activeId === c.id) activeId = null;
@@ -487,7 +649,8 @@
           drawSaved();
           drawChat();
         };
-        row.append(open, del);
+
+        row.append(pin, open, ren, del);
         saved.append(row);
       });
     }
@@ -499,13 +662,57 @@
         const hero = el("div", "hero");
         const h2 = el("h2");
         h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop a photo/video, or toggle Image."));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, or toggle Image."));
         log.append(hero);
         return;
       }
-      c.messages.forEach((x) =>
+
+      const total = c.messages.length;
+      const start = Math.max(0, total - visibleLimit);
+      if (start > 0) {
+        const more = el("button", "btn load-more", "Load older messages (" + start + " hidden)");
+        more.type = "button";
+        more.onclick = () => {
+          visibleLimit += 20;
+          drawChat();
+        };
+        log.append(more);
+      }
+
+      c.messages.slice(start).forEach((x) =>
         add(x.content, x.role === "user" ? "user" : "bot", Boolean(x.truncated), x.image || "")
       );
+    }
+    function pacificDateKey() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Los_Angeles",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+    }
+
+    function getDailySuperUsed() {
+      const today = pacificDateKey();
+      try {
+        const raw = JSON.parse(localStorage.getItem(SUPER_DAY_KEY) || "{}");
+        if (raw.day === today && typeof raw.used === "number") return raw.used;
+      } catch {}
+      return 0;
+    }
+
+    function bumpDailySuper(exhausted = false) {
+      const today = pacificDateKey();
+      const next = exhausted ? SUPER_DAILY_MAX : Math.min(SUPER_DAILY_MAX, getDailySuperUsed() + 1);
+      localStorage.setItem(SUPER_DAY_KEY, JSON.stringify({ day: today, used: next }));
+      paintQuota();
+    }
+
+    function paintQuota() {
+      const used = getDailySuperUsed();
+      const left = Math.max(0, SUPER_DAILY_MAX - used);
+      quotaText.textContent = left + " / " + SUPER_DAILY_MAX + " Super requests left today";
+      quotaFill.style.width = ((left / SUPER_DAILY_MAX) * 100) + "%";
     }
 
     function syncUI() {
@@ -514,6 +721,7 @@
       dock.classList.toggle("hidden", showSettings);
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
+
       imgModeBtn.classList.toggle("active", imgMode);
       imgModeBtn.setAttribute("aria-pressed", String(imgMode));
       m.placeholder = imgMode
@@ -521,16 +729,32 @@
         : superMode
           ? "Ask Meebo Super..."
           : "Ask Meebo...";
+
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
       superBtn.textContent = superMode ? "On" : "Off";
+
+      quotaBox.classList.toggle("hidden", !superMode);
+      tierSetting.classList.toggle("muted", superMode);
+      tierSub.textContent = superMode
+        ? "Disabled while Meebo Super is on (Super has no reply cap)"
+        : "Low (220) · Medium (500) · High (900) tokens";
+      tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
+        btn.disabled = superMode;
+        btn.classList.toggle("active", !superMode && btn.dataset.tier === tokenTier);
+      });
+
       riddleBtn.classList.toggle("active", riddleMode);
       riddleBtn.setAttribute("aria-pressed", String(riddleMode));
       riddleBtn.textContent = riddleMode ? "On" : "Off";
-      tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tier === tokenTier);
+
+      filterGroup.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === listFilter);
       });
+
+      paintQuota();
     }
+
     function getSuperHits() {
       const cutoff = Date.now() - 60000;
       try {
@@ -568,8 +792,7 @@
       const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
       coolWrap.classList.toggle("hidden", ms <= 0);
       if (ms > 0) {
-        const sec = (ms / 1000).toFixed(1);
-        coolText.textContent = "Meebo Super cooldown · " + sec + "s";
+        coolText.textContent = "Meebo Super cooldown · " + (ms / 1000).toFixed(1) + "s";
         coolFill.style.width = Math.min(100, (ms / total) * 100) + "%";
         if (!send.disabled) send.textContent = Math.ceil(ms / 1000) + "s";
       } else if (!send.disabled) {
@@ -584,6 +807,15 @@
     imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); paintCooldown(); m.focus(); };
     attachBtn.onclick = () => filePick.click();
 
+    searchBox.oninput = () => { searchQuery = searchBox.value; drawSaved(); };
+    filterGroup.onclick = (e) => {
+      const fval = e.target.dataset?.filter;
+      if (!fval) return;
+      listFilter = fval;
+      syncUI();
+      drawSaved();
+    };
+
     passInput.oninput = () => sessionStorage.setItem("meebo_super_pass", passInput.value);
     superBtn.onclick = () => {
       superMode = !superMode;
@@ -592,30 +824,46 @@
       paintCooldown();
     };
 
+    savePersona.onclick = () => {
+      localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
+      personaStatus.textContent = "Saved";
+      setTimeout(() => { personaStatus.textContent = ""; }, 1400);
+    };
+
+    resetPersona.onclick = () => {
+      personaInput.value = "";
+      localStorage.removeItem(PERSONA_KEY);
+      personaStatus.textContent = "Reset to default";
+      setTimeout(() => { personaStatus.textContent = ""; }, 1400);
+    };
     filePick.onchange = async () => {
-      const file = filePick.files?.[0];
+      const list = Array.from(filePick.files || []).slice(0, 4);
       filePick.value = "";
-      if (!file) return;
+      if (!list.length) return;
       attachStatus.textContent = "Loading...";
+      pendingFiles = [];
+      pendingTextNote = "";
       try {
-        if (file.type.startsWith("video/")) {
-          pendingMedia = await grabVideoFrames(file, 4);
-          pendingKind = "video";
-          attachStatus.textContent = "Video (4 frames)";
-        } else {
-          pendingMedia = [await shrinkImage(file)];
-          pendingKind = "image";
-          attachStatus.textContent = "Image attached";
+        for (const file of list) {
+          const item = await prepareFile(file);
+          if (item.kind === "text") {
+            pendingTextNote += "\n\n[File: " + item.name + "]\n" + item.text;
+          } else {
+            pendingFiles.push(item.file);
+          }
         }
+        const totalAttached = pendingFiles.length + (pendingTextNote ? 1 : 0);
+        attachStatus.textContent = totalAttached + " file(s) ready";
       } catch (err) {
-        pendingMedia = [];
-        pendingKind = null;
+        pendingFiles = [];
+        pendingTextNote = "";
         attachStatus.textContent = err.message;
       }
     };
 
     clear.onclick = () => {
       activeId = null;
+      visibleLimit = 12;
       showSettings = false;
       syncUI();
       drawChat();
@@ -630,6 +878,7 @@
     };
 
     tierGroup.onclick = (e) => {
+      if (superMode) return;
       const tier = e.target.dataset?.tier;
       if (!TIERS.includes(tier)) return;
       tokenTier = tier;
@@ -652,7 +901,7 @@
       const rawText = m.value.trim();
       const wantImage = imgMode || rawText.startsWith("/img ");
       const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
-      if (!txt && !pendingMedia.length) return;
+      if (!txt && !pendingFiles.length && !pendingTextNote) return;
 
       if (superMode && !wantImage && getSuperCooldown().ms > 0) {
         paintCooldown();
@@ -662,42 +911,58 @@
       m.value = "";
       send.disabled = true;
 
-      const media = pendingMedia;
-      const mediaKind = pendingKind;
-      pendingMedia = [];
-      pendingKind = null;
+      const files = pendingFiles;
+      const textNote = pendingTextNote;
+      pendingFiles = [];
+      pendingTextNote = "";
       attachStatus.textContent = "";
 
       let c = active();
       if (!c) {
-        c = { id: String(Date.now()), title: (txt || "Media chat").slice(0, 42), messages: [] };
+        c = {
+          id: String(Date.now()),
+          title: (txt || files[0]?.name || "Media chat").slice(0, 42),
+          messages: [],
+        };
         convos.unshift(c);
         activeId = c.id;
+        visibleLimit = 12;
         drawChat();
       }
 
-      const shown = mediaKind ? (txt ? txt + " [" + mediaKind + "]" : "[" + mediaKind + "]") : txt;
+      if (superMode && !wantImage) c.hasSuper = true;
+      if (files.length || textNote || wantImage) c.hasMedia = true;
+
+      const label = files.length ? " [" + files.map((f) => f.name).join(", ") + "]" : "";
+      const shown = (txt || "Sent attachment") + label;
+      const promptForAI = (txt || "What's in this?") + textNote;
+
       c.messages.push({ role: "user", content: shown });
       save();
       drawSaved();
       add(shown, "user");
       const wait = addThinking();
 
+      const sliceForAI = c.messages.slice(superMode ? -12 : -8).map((msg, idx, arr) =>
+        idx === arr.length - 1 ? { role: "user", content: promptForAI } : msg
+      );
+
       try {
         if (superMode && !wantImage) {
           recordSuperHit();
+          bumpDailySuper(false);
           paintCooldown();
         }
 
         const payload = wantImage
           ? { mode: "image", prompt: txt }
           : {
-              messages: c.messages.slice(superMode ? -12 : -8),
+              messages: sliceForAI,
               riddleMode,
               tokenTier,
-              media,
-              mediaKind,
+              files,
               superMode,
+              persona: localStorage.getItem(PERSONA_KEY) || "",
             };
 
         const r = await fetch(WORKER, {
@@ -709,6 +974,7 @@
           body: JSON.stringify(payload),
         });
         const d = await r.json();
+        if (d.rateLimited) bumpDailySuper(true);
         const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
         renderBot(wait, reply, truncated, d.image || "");
