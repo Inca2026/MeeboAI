@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeeboAI Widget</title>
+  <title>Meebo Widget</title>
   <style>
     :root {
       --bg: #07140d;
@@ -26,21 +26,20 @@
 
     html, body {
       width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
+      overflow-x: hidden;
     }
 
-    .widget-frame {
+    .widget-box {
       width: 100%;
-      height: 100%;
+      max-width: 360px;
+      margin: 0 auto;
       padding: 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 8px;
-      overflow: hidden;
     }
 
     .top-bar {
@@ -48,7 +47,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      flex-shrink: 0;
     }
 
     .pill {
@@ -60,7 +58,7 @@
       background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 4px 9px;
       font-size: 11px;
       font-weight: 500;
       line-height: 1;
@@ -70,7 +68,7 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 13px;
       font-weight: 600;
       color: var(--text);
@@ -79,23 +77,19 @@
 
     .spark {
       color: var(--emerald);
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .hero {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 3px;
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow: hidden;
-      padding: 0 2px;
+      gap: 2px;
+      padding: 2px 1px;
     }
 
     .greeting {
       color: var(--emerald);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -105,10 +99,6 @@
       color: var(--muted);
       font-size: 11px;
       line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .composer {
@@ -118,8 +108,7 @@
       padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 7px;
     }
 
     .prompt-preview {
@@ -136,13 +125,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .chips-left {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      flex-wrap: nowrap;
       min-width: 0;
     }
 
@@ -155,7 +145,7 @@
       background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       font-size: 10px;
       font-weight: 500;
       line-height: 1.1;
@@ -171,7 +161,7 @@
       background: var(--send-bg);
       border: 1px solid var(--send-border);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       font-size: 11px;
       font-weight: 600;
       line-height: 1.1;
@@ -181,7 +171,7 @@
   </style>
 </head>
 <body>
-  <div class="widget-frame">
+  <div class="widget-box">
     <div class="top-bar">
       <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="chats-link">Chats</a>
       <div class="brand">
@@ -193,7 +183,7 @@
 
     <div class="hero">
       <div class="greeting" id="greeting-text">what's good</div>
-      <div class="subline" id="subline-text">ask meebo anything, drop media, generate images, or share your screen.</div>
+      <div class="subline" id="subline-text">ask meebo anything or drop media.</div>
     </div>
 
     <div class="composer">
@@ -201,7 +191,8 @@
       <div class="chip-row">
         <div class="chips-left">
           <a class="action-chip" href="#cycle" id="cycle-prompt-btn">Prompt</a>
-          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="image-mode-btn">Image</a>
+          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="media-btn">+ Media</a>
+          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="image-btn">Image</a>
         </div>
         <a class="send-btn" href="https://inca2026.github.io/MeeboAI/" id="send-link">Send</a>
       </div>
@@ -223,9 +214,9 @@
         query: "Summarize today's notes"
       },
       {
-        placeholder: "Ask Meebo: Give me a quick code idea",
+        placeholder: "Ask Meebo: Quick code idea",
         greeting: "what's good",
-        query: "Give me a quick code idea"
+        query: "Quick code idea"
       },
       {
         placeholder: "Ask Meebo: Generate an image idea",
