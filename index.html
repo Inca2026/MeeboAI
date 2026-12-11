@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Meebo</title>
-   <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -183,6 +183,12 @@
       gap: 8px;
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .md-body { display: flex; flex-direction: column; gap: 6px; white-space: normal; }
+    .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
+    .md-body p { margin: 0; }
+    .md-body ul, .md-body ol { margin: 2px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+    .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: #a7f3d0; }
+    .overline { text-decoration: overline; }
     .bot-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .regen-btn {
       background: none;
@@ -372,6 +378,53 @@
       padding: 2px 9px;
       font-size: 0.74rem;
     }
+    .dyn-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid #2c3830;
+      background: linear-gradient(135deg, #102018, #0b1310);
+      color: #e2eae4;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .dyn-card.sky-clear.day { background: linear-gradient(135deg, #0c4a6e, #0284c7 65%, #38bdf8); color: #f8fafc; border-color: rgba(255,255,255,0.25); }
+    .dyn-card.sky-clear.night { background: linear-gradient(135deg, #090d16, #1e1b4b 70%, #312e81); color: #e0e7ff; border-color: rgba(165,180,252,0.25); }
+    .dyn-card.sky-cloud { background: linear-gradient(135deg, #1e293b, #334155 70%, #475569); color: #f1f5f9; border-color: rgba(255,255,255,0.18); }
+    .dyn-card.sky-rain { background: linear-gradient(135deg, #0f172a, #1e3a5f 70%, #1d4ed8); color: #e0f2fe; border-color: rgba(125,211,252,0.25); }
+    .dyn-card.sky-snow { background: linear-gradient(135deg, #1e293b, #3b4d63 65%, #64748b); color: #f8fafc; border-color: rgba(255,255,255,0.3); }
+    .dyn-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .dyn-sun {
+      position: absolute; top: -18px; right: -18px; width: 92px; height: 92px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,224,71,0.85), rgba(253,224,71,0) 70%);
+      animation: pulseSun 4s ease-in-out infinite alternate;
+    }
+    .dyn-cloud {
+      position: absolute; top: 14px; left: -30%; width: 130px; height: 38px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); filter: blur(4px);
+      animation: driftCloud 16s linear infinite;
+    }
+    .dyn-drop {
+      position: absolute; top: -12px; width: 2px; height: 14px;
+      background: rgba(186,230,253,0.65); border-radius: 2px;
+      animation: fallDrop 0.9s linear infinite;
+    }
+    .dyn-flake {
+      position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      animation: fallSnow 3.2s linear infinite;
+    }
+    @keyframes pulseSun { from { transform: scale(0.95); opacity: 0.75; } to { transform: scale(1.15); opacity: 1; } }
+    @keyframes driftCloud { from { transform: translateX(0); } to { transform: translateX(460%); } }
+    @keyframes fallDrop { to { transform: translateY(150px); } }
+    @keyframes fallSnow { to { transform: translateY(150px) translateX(18px); } }
+    .dyn-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .dyn-temp { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+    .dyn-clock { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .dyn-meta { position: relative; z-index: 1; font-size: 0.82rem; opacity: 0.9; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .stats-grid {
       display: flex;
       flex-wrap: wrap;
@@ -532,7 +585,7 @@
         </div>
         <div class="seg">
           <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
-          <input id="passInput" type="password" placeholder="Password" />
+          <input id="passInput" type="password" placeholder="Super access key" autocomplete="off" />
         </div>
         <div id="quotaBox" class="quota-box hidden">
           <div class="quota-head">
@@ -582,6 +635,14 @@
           <div class="quota-track"><div id="syncFill" class="quota-fill" style="width:0%"></div></div>
           <div id="syncTags" class="sync-tags"></div>
         </div>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Dynamic replies</strong>
+          <span class="sub">Displays animated weather, time &amp; themed cards inside Meebo's replies.</span>
+        </div>
+        <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
 
       <div class="setting col">
@@ -658,6 +719,7 @@
               class="hidden"
             />
             <button id="attachBtn" class="btn" type="button">+ Media</button>
+            <button id="screenBtn" class="btn" type="button" aria-pressed="false">Screen</button>
             <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
             <span id="attachStatus" class="chip"></span>
           </div>
@@ -681,6 +743,7 @@
     const MOBILE_KEY = "meebo_mobile_v1";
     const SYNC_ON_KEY = "meebo_sync_on_v1";
     const SYNC_DATA_KEY = "meebo_sync_data_v1";
+    const DYN_REPLY_KEY = "meebo_dyn_reply_v1";
     const MAX_FILE_BYTES = 12 * 1024 * 1024;
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
@@ -711,6 +774,7 @@
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let dynamicBg = localStorage.getItem(BG_KEY) !== "0";
     let syncMode = localStorage.getItem(SYNC_ON_KEY) === "1";
+    let dynamicReplies = localStorage.getItem(DYN_REPLY_KEY) !== "0";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
     if (!TIERS.includes(tokenTier)) tokenTier = "medium";
     let mobilePref = localStorage.getItem(MOBILE_KEY);
@@ -773,7 +837,6 @@
 
       const words = clean.split(/\s+/).filter(Boolean);
       d.totalWords += words.length;
-
       for (const rawW of words) {
         const w = rawW.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
         if (w.length >= 2 && w.length <= 16 && !STOP_WORDS.has(w) && !/^\d+$/.test(w)) {
@@ -786,6 +849,7 @@
       }
       saveSyncData(d);
     }
+
     function buildSyncSummary() {
       const d = loadSyncData();
       if (!syncMode || d.count === 0) return { pct: 0, count: 0, traits: [], prompt: "" };
@@ -1204,13 +1268,149 @@
       return code;
     }
 
-    function renderBot(box, txt, truncated = false, image = "", canRegen = false) {
+    function renderWidget(w) {
+      if (!w || !dynamicReplies) return null;
+      const card = el("div", "dyn-card");
+      const fx = el("div", "dyn-fx");
+      card.append(fx);
+
+      if (w.type === "weather") {
+        const c = Number(w.code || 0);
+        const isSnow = [71, 73, 75, 77, 85, 86].includes(c);
+        const isRain = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(c);
+        const isCloud = [2, 3, 45, 48].includes(c);
+        card.classList.add(isSnow ? "sky-snow" : isRain ? "sky-rain" : isCloud ? "sky-cloud" : "sky-clear");
+        card.classList.add(w.isDay ? "day" : "night");
+
+        if (!isSnow && !isRain && !isCloud && w.isDay) fx.append(el("div", "dyn-sun"));
+        if (isCloud || isRain || isSnow) fx.append(el("div", "dyn-cloud"));
+        if (isRain || isSnow) {
+          for (let i = 0; i < 14; i++) {
+            const p = el("div", isSnow ? "dyn-flake" : "dyn-drop");
+            p.style.left = (i * 7 + 3) + "%";
+            p.style.animationDelay = (i * 0.17) + "s";
+            fx.append(p);
+          }
+        }
+
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-temp", w.temp + "°F"), el("span", "dyn-clock", ""));
+        const meta = el("div", "dyn-meta");
+        meta.append(
+          el("span", "", w.condition + " · Feels like " + w.feels + "°F · Wind " + w.wind + " mph"),
+          el("span", "", w.place || "")
+        );
+        card.append(top, meta);
+      } else if (w.type === "clock") {
+        card.classList.add("sky-clear", "night");
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-clock", ""), el("span", "sub", w.place || ""));
+        const meta = el("div", "dyn-meta");
+        meta.append(el("span", "dyn-date", ""));
+        card.append(top, meta);
+      }
+
+      let iv = null;
+      const tick = () => {
+        if (!card.isConnected && iv) return clearInterval(iv);
+        const now = new Date();
+        const clk = card.querySelector(".dyn-clock");
+        const dt = card.querySelector(".dyn-date");
+        if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
+        if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      };
+      tick();
+      iv = setInterval(tick, 1000);
+      return card;
+    }
+    function cleanLatex(s) {
+      return s
+        .replace(/\$\$([\s\S]+?)\$\$/g, "$1")
+        .replace(/\$([^$\n]+?)\$/g, "$1")
+        .replace(/\\overline\{([^}]+)\}/g, "<span class='overline'>$1</span>")
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)")
+        .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
+        .replace(/\\triangle/g, "△")
+        .replace(/\\angle/g, "∠")
+        .replace(/\\cong/g, "≅")
+        .replace(/\\sim/g, "∼")
+        .replace(/\\perp/g, "⊥")
+        .replace(/\\parallel/g, "∥")
+        .replace(/\\circ/g, "°")
+        .replace(/\\pi/g, "π")
+        .replace(/\\theta/g, "θ")
+        .replace(/\\leq/g, "≤")
+        .replace(/\\geq/g, "≥")
+        .replace(/\\neq/g, "≠")
+        .replace(/\\approx/g, "≈")
+        .replace(/\\times/g, "×")
+        .replace(/\\div/g, "÷")
+        .replace(/\\pm/g, "±")
+        .replace(/\\cdot/g, "·")
+        .replace(/\\text\{([^}]+)\}/g, "$1");
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatInline(s) {
+      let out = cleanLatex(escapeHtml(s));
+      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return out;
+    }
+
+    function renderFormattedBlock(rawText) {
+      const wrap = el("div", "md-body");
+      const lines = String(rawText || "").split("\n");
+      let listEl = null;
+      let listTag = "";
+
+      const flushList = () => {
+        if (listEl) { wrap.append(listEl); listEl = null; listTag = ""; }
+      };
+
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { flushList(); continue; }
+
+        if (/^#{1,3}\s+/.test(t)) {
+          flushList();
+          const h = el("h3");
+          h.innerHTML = formatInline(t.replace(/^#{1,3}\s+/, ""));
+          wrap.append(h);
+        } else if (/^[-*•]\s+/.test(t)) {
+          if (listTag !== "ul") { flushList(); listTag = "ul"; listEl = el("ul"); }
+          const li = el("li");
+          li.innerHTML = formatInline(t.replace(/^[-*•]\s+/, ""));
+          listEl.append(li);
+        } else if (/^\d+\.\s+/.test(t)) {
+          if (listTag !== "ol") { flushList(); listTag = "ol"; listEl = el("ol"); }
+          const li = el("li");
+          li.innerHTML = formatInline(t.replace(/^\d+\.\s+/, ""));
+          listEl.append(li);
+        } else {
+          flushList();
+          const p = el("p");
+          p.innerHTML = formatInline(t);
+          wrap.append(p);
+        }
+      }
+      flushList();
+      return wrap;
+    }
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
       box.innerHTML = "";
+      const wNode = renderWidget(widget);
+      if (wNode) box.append(wNode);
+
       const parts = splitFences(txt);
 
       for (const part of parts) {
         if (part.type === "text" && part.text) {
-          box.append(el("div", "", part.text));
+          box.append(renderFormattedBlock(part.text));
         } else if (part.type === "code") {
           const meta = parseFileMeta(part.lang);
           const card = el("div", "card");
@@ -1299,10 +1499,10 @@
       return box;
     }
 
-    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false) => {
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null) => {
       const div = el("div", "msg " + who);
       if (who === "bot") {
-        renderBot(div, txt, truncated, image, canRegen);
+        renderBot(div, txt, truncated, image, canRegen, widget);
       } else {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
@@ -1403,7 +1603,7 @@
         const hero = el("div", "hero");
         const h2 = el("h2");
         h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop media, or toggle Image."));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, or share your screen."));
         log.append(hero);
         return;
       }
@@ -1429,7 +1629,8 @@
           Boolean(x.truncated),
           x.image || "",
           x.previews || null,
-          isLastBot
+          isLastBot,
+          x.widget || null
         );
       });
     }
@@ -1669,6 +1870,10 @@
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
       bgBtn.textContent = dynamicBg ? "On" : "Off";
 
+      dynReplyBtn.classList.toggle("active", dynamicReplies);
+      dynReplyBtn.setAttribute("aria-pressed", String(dynamicReplies));
+      dynReplyBtn.textContent = dynamicReplies ? "On" : "Off";
+
       quotaBox.classList.toggle("hidden", !superMode);
       tierSetting.classList.toggle("muted", superMode);
       tierSub.textContent = superMode
@@ -1727,7 +1932,6 @@
       hits.push(Date.now());
       localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
     }
-
     function paintCooldown() {
       const activeCool = superMode && !imgMode && !showSettings;
       const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
@@ -1742,6 +1946,7 @@
     }
 
     setInterval(paintCooldown, 100);
+
     function resizeComposer() {
       m.style.height = "auto";
       m.style.height = Math.min(m.scrollHeight, 150) + "px";
@@ -1811,7 +2016,6 @@
       syncUI();
       drawSaved();
     };
-
     statTabGroup.onclick = (e) => {
       const bval = e.target.dataset?.sbucket;
       if (!bval) return;
@@ -1846,6 +2050,12 @@
       syncUI();
     };
 
+    dynReplyBtn.onclick = () => {
+      dynamicReplies = !dynamicReplies;
+      localStorage.setItem(DYN_REPLY_KEY, dynamicReplies ? "1" : "0");
+      syncUI();
+    };
+
     syncBtn.onclick = () => {
       syncMode = !syncMode;
       localStorage.setItem(SYNC_ON_KEY, syncMode ? "1" : "0");
@@ -1856,6 +2066,7 @@
       localStorage.removeItem(SYNC_DATA_KEY);
       paintSyncUI();
     };
+
     savePersona.onclick = () => {
       localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
       personaStatus.textContent = "Saved";
@@ -1896,7 +2107,6 @@
       drawSaved();
       m.focus();
     };
-
     riddleBtn.onclick = () => {
       riddleMode = !riddleMode;
       localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
@@ -1922,6 +2132,57 @@
       drawChat();
     };
 
+    let screenStream = null;
+    let screenVideo = null;
+
+    function stopScreenShare() {
+      if (screenStream) {
+        screenStream.getTracks().forEach((t) => t.stop());
+        screenStream = null;
+      }
+      if (screenVideo) {
+        screenVideo.srcObject = null;
+        screenVideo = null;
+      }
+      screenBtn.classList.remove("active");
+      screenBtn.setAttribute("aria-pressed", "false");
+      screenBtn.textContent = "Screen";
+    }
+
+    screenBtn.onclick = async () => {
+      if (screenStream) {
+        stopScreenShare();
+        return;
+      }
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 5 },
+          audio: false,
+        });
+        screenVideo = document.createElement("video");
+        screenVideo.muted = true;
+        screenVideo.playsInline = true;
+        screenVideo.srcObject = screenStream;
+        await screenVideo.play();
+
+        screenStream.getVideoTracks()[0].onended = stopScreenShare;
+        screenBtn.classList.add("active");
+        screenBtn.setAttribute("aria-pressed", "true");
+        screenBtn.textContent = "Screen: Live";
+      } catch {
+        stopScreenShare();
+      }
+    };
+
+    function snapScreenFrame() {
+      if (!screenStream || !screenVideo || screenVideo.readyState < 2) return null;
+      const fullUrl = canvasThumb(screenVideo, screenVideo.videoWidth, screenVideo.videoHeight, 1280, 0.78);
+      const thumbUrl = canvasThumb(screenVideo, screenVideo.videoWidth, screenVideo.videoHeight, 320, 0.65);
+      return {
+        file: { mimeType: "image/jpeg", data: fullUrl.split(",")[1], name: "screen.jpg" },
+        preview: { type: "image", src: thumbUrl, name: "Screen snapshot" },
+      };
+    }
     async function requestReply(c, waitBox, promptForAI, files = [], wantImage = false) {
       send.disabled = true;
       setThinking(waitBox);
@@ -1938,6 +2199,7 @@
           if (!deepThink) bumpDailySuper(false);
           paintCooldown();
         }
+
         const payload = wantImage
           ? { mode: "image", prompt: promptForAI }
           : {
@@ -1949,6 +2211,7 @@
               deepThink: superMode && deepThink,
               persona: localStorage.getItem(PERSONA_KEY) || "",
               syncProfile: buildSyncSummary().prompt,
+              dynamicReplies,
             };
 
         const r = await fetch(WORKER, {
@@ -1963,18 +2226,19 @@
         if (d.rateLimited) bumpDailySuper(true);
         const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
-        renderBot(waitBox, reply, truncated, d.image || "", true);
+        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null);
         if (d.reply || d.image) {
           c.messages.push({
             role: "assistant",
             content: reply,
             truncated,
             wasImage: Boolean(d.image),
+            widget: d.widget || null,
           });
           save();
         }
       } catch (err) {
-        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true);
+        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true, null);
       }
 
       send.disabled = false;
@@ -2006,7 +2270,7 @@
       const rawText = m.value.trim();
       const wantImage = imgMode || rawText.startsWith("/img ");
       const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
-      if (!txt && !pendingItems.length) return;
+      if (!txt && !pendingItems.length && !screenStream) return;
 
       if (superMode && !wantImage && getSuperCooldown().ms > 0) {
         paintCooldown();
@@ -2028,11 +2292,19 @@
         .join("");
       const previews = items.map((it) => it.preview);
 
+      if (!wantImage && screenStream) {
+        const snap = snapScreenFrame();
+        if (snap) {
+          files.push(snap.file);
+          previews.push(snap.preview);
+        }
+      }
+
       let c = active();
       if (!c) {
         c = {
           id: String(Date.now()),
-          title: (txt || items[0]?.preview?.name || "Media chat").slice(0, 42),
+          title: (txt || previews[0]?.name || "Media chat").slice(0, 42),
           messages: [],
         };
         convos.unshift(c);
@@ -2042,12 +2314,12 @@
       }
 
       if (superMode && !wantImage) c.hasSuper = true;
-      if (items.length || wantImage) c.hasMedia = true;
+      if (previews.length || wantImage) c.hasMedia = true;
 
       document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
 
-      const shown = txt || (items.length ? "" : "Sent");
-      const promptForAI = wantImage ? txt : (txt || "What's in this?") + textNote;
+      const shown = txt || (previews.length ? "" : "Sent");
+      const promptForAI = wantImage ? txt : (txt || "What's on my screen?") + textNote;
 
       if (txt && !wantImage) recordUserHabit(txt);
 
