@@ -394,6 +394,14 @@
         </div>
       </div>
 
+      <div class="setting muted" id="deepSetting">
+        <div>
+          <strong>Deep Think (Super only)</strong>
+          <span class="sub" id="deepSub">Turn on Meebo Super to unlock Gemini 3.5 Pro reasoning.</span>
+        </div>
+        <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
+      </div>
+
       <div class="setting" id="tierSetting">
         <div>
           <strong>Reply cap</strong>
@@ -508,6 +516,7 @@
     let imgMode = false;
     let pendingItems = [];
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
+    let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
     let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
     let dynamicBg = localStorage.getItem(BG_KEY) !== "0";
     let tokenTier = localStorage.getItem("meebo_tier_v1");
@@ -792,7 +801,10 @@
       const box = el("div", "msg bot");
       const wrap = el("div", "thinking");
       wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
-      wrap.append(el("span", "", superMode ? "Meebo Super is thinking" : "Meebo is thinking"));
+      const label = superMode
+        ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
+        : "Meebo is thinking";
+      wrap.append(el("span", "", label));
       box.append(wrap);
       log.append(box);
       log.scrollTop = log.scrollHeight;
@@ -963,7 +975,9 @@
     }
 
     function syncUI() {
-      brandName.textContent = superMode ? "Meebo Super" : "Meebo";
+      brandName.textContent = superMode
+        ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
+        : "Meebo";
       document.body.classList.toggle("super-bg", superMode && dynamicBg);
       document.body.classList.toggle("no-bg", !dynamicBg);
       log.classList.toggle("hidden", showSettings);
@@ -982,6 +996,15 @@
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
       superBtn.textContent = superMode ? "On" : "Off";
+
+      deepSetting.classList.toggle("muted", !superMode);
+      deepBtn.disabled = !superMode;
+      deepBtn.classList.toggle("active", superMode && deepThink);
+      deepBtn.setAttribute("aria-pressed", String(superMode && deepThink));
+      deepBtn.textContent = superMode && deepThink ? "On" : "Off";
+      deepSub.textContent = superMode
+        ? "Uses Gemini 3.5 Pro for complex reasoning and code (stricter daily cap)."
+        : "Turn on Meebo Super to unlock Gemini 3.5 Pro reasoning.";
 
       bgBtn.classList.toggle("active", dynamicBg);
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
@@ -1111,6 +1134,13 @@
       sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
       syncUI();
       paintCooldown();
+    };
+
+    deepBtn.onclick = () => {
+      if (!superMode) return;
+      deepThink = !deepThink;
+      sessionStorage.setItem("meebo_deep_on", deepThink ? "1" : "0");
+      syncUI();
     };
 
     bgBtn.onclick = () => {
@@ -1246,7 +1276,7 @@
       try {
         if (superMode && !wantImage) {
           recordSuperHit();
-          bumpDailySuper(false);
+          if (!deepThink) bumpDailySuper(false);
           paintCooldown();
         }
 
@@ -1258,6 +1288,7 @@
               tokenTier,
               files,
               superMode,
+              deepThink: superMode && deepThink,
               persona: localStorage.getItem(PERSONA_KEY) || "",
             };
 
