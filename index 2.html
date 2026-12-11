@@ -1,0 +1,2190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0e0c" />
+  <title>Meebo</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0b0e0c;
+      color: #e2eae4;
+      height: 100%;
+    }
+    body {
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+      display: flex;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -25%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.08), transparent 44%),
+        radial-gradient(circle at 78% 72%, rgba(52, 211, 153, 0.06), transparent 46%),
+        radial-gradient(circle at 55% 18%, rgba(20, 83, 45, 0.14), transparent 50%);
+      animation: drift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    body.super-bg::before {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(52, 211, 153, 0.13), transparent 45%),
+        radial-gradient(circle at 78% 72%, rgba(167, 243, 208, 0.08), transparent 46%),
+        radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14), transparent 52%);
+    }
+    body.no-bg::before { display: none; }
+    @keyframes drift {
+      0% { transform: translate3d(-4%, -3%, 0) scale(1); }
+      50% { transform: translate3d(3%, 4%, 0) scale(1.06); }
+      100% { transform: translate3d(-2%, 5%, 0) scale(1.02); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none; }
+    }
+    aside, main { position: relative; z-index: 1; }
+    aside {
+      width: 280px;
+      background: rgba(18, 23, 20, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-right: 1px solid #222b25;
+      flex-shrink: 0;
+    }
+    aside.closed { display: none; }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(2px);
+      z-index: 9;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      gap: 10px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 3;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; min-width: 0; }
+    #brandName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .spark {
+      background: linear-gradient(135deg, #34d399, #10b981, #a7f3d0);
+      -webkit-background-clip: text;
+      color: transparent;
+      flex-shrink: 0;
+    }
+    .btn {
+      background: #1b221e;
+      color: #e2eae4;
+      border: 1px solid #2c3830;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      touch-action: manipulation;
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
+    .hidden { display: none !important; }
+    .side-top { display: flex; gap: 6px; align-items: center; }
+    .side-top #clear { flex: 1; }
+    .side-close { display: none; }
+    .side-search {
+      width: 100%;
+      background: #0b0e0c;
+      color: #e2eae4;
+      border: 1px solid #2c3830;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      outline: 0;
+    }
+    .filter-row { display: flex; gap: 4px; flex-wrap: wrap; }
+    .filter-row .btn { padding: 4px 9px; font-size: 0.76rem; }
+    #saved { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .row { display: flex; align-items: center; gap: 4px; border-radius: 12px; padding: 6px 8px; }
+    .row.cur { background: #14532d; }
+    .open {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+    .icon-btn {
+      background: none;
+      border: 0;
+      color: #9cb0a3;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: #222b25; color: #e2eae4; }
+    .icon-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .panel {
+      flex: 1;
+      overflow-y: auto;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .load-more { align-self: center; }
+    .hero { margin: auto 0; padding: 24px 0; }
+    .hero h2 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; }
+    .hero p { margin: 0; color: #9cb0a3; }
+    .msg { max-width: 88%; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
+    .user {
+      align-self: flex-end;
+      background: #1b221e;
+      padding: 11px 16px;
+      border-radius: 20px 20px 6px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .bot-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .regen-btn {
+      background: none;
+      border: 1px solid #2c3830;
+      color: #9cb0a3;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .regen-btn:hover { color: #e2eae4; border-color: #34d399; }
+    .cap-note { font-size: 0.76rem; color: #9cb0a3; }
+    .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #2c3830; }
+    .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+    .thumb-box {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2c3830;
+      background: #0b0e0c;
+      flex-shrink: 0;
+    }
+    .msg .thumb-box { width: 128px; height: 96px; border-radius: 12px; }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-x {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(11, 14, 12, 0.85);
+      color: #e2eae4;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      padding: 0;
+    }
+    .thumb-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(11, 14, 12, 0.85);
+      color: #bbf7d0;
+      font-size: 0.68rem;
+      max-width: calc(100% - 8px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #0b0e0c;
+      border: 1px solid #2c3830;
+      font-size: 0.78rem;
+      color: #bbf7d0;
+    }
+    .card {
+      width: 100%;
+      background: #121714;
+      border: 1px solid #2c3830;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .chead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: #1b221e;
+      font-size: 0.78rem;
+      color: #9cb0a3;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cactions { display: flex; gap: 6px; }
+    .cactions .btn { padding: 4px 10px; font-size: 0.76rem; }
+    .live-frame {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-top: 1px solid #2c3830;
+      background: #ffffff;
+      display: block;
+    }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      overflow-y: visible;
+      max-height: none;
+      white-space: pre;
+      font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .thinking {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 2px;
+      color: #9cb0a3;
+      font-size: 0.88rem;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .dot:nth-child(2) { animation-delay: 0.16s; }
+    .dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+    .cool-wrap { margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .cool-text { font-size: 0.78rem; color: #bbf7d0; }
+    .cool-track, .quota-track { height: 6px; border-radius: 999px; background: #1b221e; overflow: hidden; }
+    .cool-fill, .quota-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.15s linear;
+    }
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(18, 23, 20, 0.94);
+      border: 1px solid #2c3830;
+      border-radius: 16px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+    }
+    .setting.col { flex-direction: column; align-items: stretch; }
+    .setting.muted { opacity: 0.48; }
+    .setting input {
+      background: #0b0e0c;
+      color: #e2eae4;
+      border: 1px solid #2c3830;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      width: 170px;
+    }
+    .setting textarea {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      background: #0b0e0c;
+      color: #e2eae4;
+      border: 1px solid #2c3830;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+    .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; gap: 8px; flex-wrap: wrap; }
+    .sync-card {
+      width: 100%;
+      background: #0b0e0c;
+      border: 1px solid #2c3830;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .sync-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sync-tag {
+      background: #14532d;
+      border: 1px solid #2c3830;
+      color: #bbf7d0;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+    }
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .stat-card {
+      flex: 1 1 200px;
+      min-width: 0;
+      background: #0b0e0c;
+      border: 1px solid #2c3830;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .stat-title { color: #9cb0a3; font-weight: 600; }
+    .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .line-chart {
+      width: 100%;
+      height: 64px;
+      flex: 0 0 64px;
+      display: block;
+      overflow: hidden;
+    }
+    .stat-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: #9cb0a3;
+    }
+    .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; flex-shrink: 0; }
+    .composer {
+      background: rgba(18, 23, 20, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #2c3830;
+      border-radius: 26px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .composer textarea {
+      width: 100%;
+      background: none;
+      border: 0;
+      outline: 0;
+      color: #e2eae4;
+      font: inherit;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      resize: none;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 2px 0;
+    }
+    .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip { font-size: 0.78rem; color: #bbf7d0; }
+
+    /* Mobile interface mode: clears Safari top floating toolbar & safe-area inset */
+    body.mobile-ui header {
+      padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 8px));
+      padding-bottom: 10px;
+      padding-left: 12px;
+      padding-right: 12px;
+      background: linear-gradient(180deg, rgba(11, 14, 12, 0.96) 65%, rgba(11, 14, 12, 0));
+      border-bottom: 1px solid rgba(44, 56, 48, 0.45);
+    }
+    body.mobile-ui.in-safari-tab header {
+      /* Extra top clearance for iOS Safari's floating top domain pill & reader button */
+      padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    }
+    body.mobile-ui .brand {
+      gap: 8px;
+      font-size: 1rem;
+    }
+    body.mobile-ui .btn {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    body.mobile-ui .filter-row .btn {
+      min-height: 32px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+    }
+    body.mobile-ui .icon-btn {
+      width: 34px;
+      height: 34px;
+    }
+    body.mobile-ui .row {
+      padding: 8px 10px;
+    }
+    body.mobile-ui .open {
+      font-size: 0.94rem;
+    }
+    body.mobile-ui aside {
+      position: fixed;
+      z-index: 12;
+      inset: 0 auto 0 0;
+      width: min(84vw, 310px);
+      padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 8px));
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+    }
+    body.mobile-ui.in-safari-tab aside {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
+    }
+    body.mobile-ui aside:not(.closed) + .drawer-backdrop {
+      display: block;
+    }
+    body.mobile-ui .side-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.mobile-ui .panel {
+      padding: 10px 14px 16px;
+      gap: 12px;
+    }
+    body.mobile-ui .hero {
+      padding: 16px 2px;
+    }
+    body.mobile-ui .hero h2 {
+      font-size: 1.75rem;
+    }
+    body.mobile-ui .msg {
+      max-width: 94%;
+    }
+    body.mobile-ui .user {
+      padding: 10px 14px;
+      border-radius: 18px 18px 5px 18px;
+    }
+    body.mobile-ui .setting {
+      padding: 14px;
+      border-radius: 14px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    body.mobile-ui .setting > .seg,
+    body.mobile-ui .setting > button.btn {
+      width: 100%;
+    }
+    body.mobile-ui .setting > .seg .btn,
+    body.mobile-ui .setting > button.btn {
+      flex: 1;
+      text-align: center;
+    }
+    body.mobile-ui .setting input {
+      width: 100%;
+      min-height: 40px;
+      font-size: 16px;
+    }
+    body.mobile-ui .setting textarea,
+    body.mobile-ui .side-search,
+    body.mobile-ui .composer textarea {
+      font-size: 16px;
+    }
+    body.mobile-ui .stat-card {
+      flex: 1 1 100%;
+    }
+    body.mobile-ui .dock {
+      padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    body.mobile-ui .composer {
+      border-radius: 22px;
+      padding: 10px 12px;
+    }
+    body.mobile-ui .tools {
+      gap: 6px;
+    }
+    body.mobile-ui .left-tools .btn {
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 0.84rem;
+    }
+    body.mobile-ui #send {
+      padding: 8px 18px;
+      min-height: 38px;
+    }
+    body.mobile-ui .live-frame {
+      height: 240px;
+    }
+    @media (max-width: 700px) {
+      aside { position: fixed; z-index: 12; inset: 0 auto 0 0; }
+      aside:not(.closed) + .drawer-backdrop { display: block; }
+      .side-close { display: inline-flex; align-items: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="side-top">
+      <button id="clear" class="btn" type="button">+ New chat</button>
+      <button id="closeSideBtn" class="btn side-close" type="button" aria-label="Close chats">✕</button>
+    </div>
+    <input id="searchBox" class="side-search" placeholder="Search chats..." autocomplete="off" />
+    <div class="filter-row" id="filterGroup">
+      <button class="btn active" type="button" data-filter="all">All</button>
+      <button class="btn" type="button" data-filter="pinned">Pinned</button>
+      <button class="btn" type="button" data-filter="super">Super</button>
+      <button class="btn" type="button" data-filter="media">Media</button>
+    </div>
+    <div id="saved"></div>
+  </aside>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <main>
+    <header>
+      <div class="brand">
+        <button id="menuBtn" class="btn" type="button">Chats</button>
+        <span class="spark">✦</span>
+        <span id="brandName">Meebo</span>
+      </div>
+      <button id="tabSet" class="btn" type="button">Settings</button>
+    </header>
+
+    <div id="log" class="panel"></div>
+
+    <div id="settings" class="panel hidden">
+      <div class="setting">
+        <div>
+          <strong>Mobile interface</strong>
+          <span class="sub" id="mobileSub">Compact touch-friendly layout, slide-over drawer &amp; iOS top-bar clearance.</span>
+        </div>
+        <div class="seg" id="mobileGroup">
+          <button class="btn" type="button" data-mobile="auto">Auto</button>
+          <button class="btn" type="button" data-mobile="on">On</button>
+          <button class="btn" type="button" data-mobile="off">Off</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Meebo Super (Gemini)</strong>
+          <span class="sub">Uses your Gemini key. Password stays in this tab only.</span>
+        </div>
+        <div class="seg">
+          <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
+          <input id="passInput" type="password" placeholder="Password" />
+        </div>
+        <div id="quotaBox" class="quota-box hidden">
+          <div class="quota-head">
+            <span id="quotaText">500 / 500 Super requests left today</span>
+            <span>Resets 3:00 AM EST</span>
+          </div>
+          <div class="quota-track"><div id="quotaFill" class="quota-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="setting muted" id="deepSetting">
+        <div>
+          <strong>Deep Think (Super only)</strong>
+          <span class="sub" id="deepSub">Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.</span>
+        </div>
+        <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
+      </div>
+
+      <div class="setting" id="tierSetting">
+        <div>
+          <strong>Reply cap</strong>
+          <span class="sub" id="tierSub">Low (220) · Medium (500) · High (900) tokens</span>
+        </div>
+        <div class="seg" id="tierGroup">
+          <button class="btn" type="button" data-tier="low">Meebo Low</button>
+          <button class="btn" type="button" data-tier="medium">Meebo Medium</button>
+          <button class="btn" type="button" data-tier="high">Meebo High</button>
+        </div>
+      </div>
+
+      <div class="setting col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>Personality sync</strong>
+            <span class="sub">Records your messages locally and gradually adapts Meebo to match your style &amp; habits.</span>
+          </div>
+          <div class="seg">
+            <button id="syncBtn" class="btn" type="button" aria-pressed="false">Off</button>
+            <button id="resetSyncBtn" class="btn" type="button">Reset memory</button>
+          </div>
+        </div>
+        <div id="syncBox" class="sync-card hidden">
+          <div class="quota-head">
+            <span id="syncLevelText">Sync strength: 0% (0 messages analyzed)</span>
+            <span id="syncHabitSummary">Keep chatting to build profile</span>
+          </div>
+          <div class="quota-track"><div id="syncFill" class="quota-fill" style="width:0%"></div></div>
+          <div id="syncTags" class="sync-tags"></div>
+        </div>
+      </div>
+
+      <div class="setting col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>Live cross-device telemetry</strong>
+            <span class="sub" id="statsSub">Enter Super password above to sync RPM, TPM &amp; RPD across all devices.</span>
+          </div>
+          <div class="seg" id="statTabGroup">
+            <button class="btn active" type="button" data-sbucket="super">Super</button>
+            <button class="btn" type="button" data-sbucket="deep">Deep</button>
+            <button class="btn" type="button" data-sbucket="low">Low</button>
+            <button class="btn" type="button" data-sbucket="medium">Medium</button>
+            <button class="btn" type="button" data-sbucket="high">High</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+      <div class="setting">
+        <div>
+          <strong>Riddle mode</strong>
+          <span class="sub">Answer in 2–4 line riddles. Start a new chat when flipping.</span>
+        </div>
+        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Dynamic background</strong>
+          <span class="sub">Subtle drifting emerald glow behind the chat.</span>
+        </div>
+        <button id="bgBtn" class="btn active" type="button" aria-pressed="true">On</button>
+      </div>
+
+      <div class="setting col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>Meebo personality</strong>
+            <span class="sub">Leave blank for default casual Meebo, or write custom instructions.</span>
+          </div>
+          <span id="personaStatus" class="chip"></span>
+        </div>
+        <textarea id="personaInput" placeholder="e.g. Talk like a chill skate shop clerk, keep answers under 3 sentences..."></textarea>
+        <div class="seg">
+          <button id="savePersona" class="btn active" type="button">Save personality</button>
+          <button id="resetPersona" class="btn" type="button">Reset to default</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <div>
+          <strong>Saved chats</strong>
+          <span class="sub">Stored only in this browser.</span>
+        </div>
+        <button id="wipeAll" class="btn" type="button">Clear all</button>
+      </div>
+    </div>
+
+    <div class="dock" id="dock">
+      <div id="coolWrap" class="cool-wrap hidden">
+        <div id="coolText" class="cool-text"></div>
+        <div class="cool-track"><div id="coolFill" class="cool-fill"></div></div>
+      </div>
+      <form id="f" class="composer">
+        <div id="previewTray" class="preview-strip hidden"></div>
+        <textarea id="m" rows="1" placeholder="Ask Meebo..." autocomplete="off"></textarea>
+        <div class="tools">
+          <div class="left-tools">
+            <input
+              id="filePick"
+              type="file"
+              accept="image/*,audio/*,video/*,application/pdf,text/*,.js,.ts,.py,.json,.md,.csv,.html,.css"
+              multiple
+              class="hidden"
+            />
+            <button id="attachBtn" class="btn" type="button">+ Media</button>
+            <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
+            <span id="attachStatus" class="chip"></span>
+          </div>
+          <button id="send" class="btn active" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script>
+    const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
+    const STORE = "meebo_convos_v1";
+    const TIERS = ["low", "medium", "high"];
+    const MOBILE_MODES = ["auto", "on", "off"];
+    const SUPER_DAILY_MAX = 500;
+    const SUPER_RPM = 10;
+    const SUPER_GAP_MS = 4000;
+    const SUPER_LOG_KEY = "meebo_super_rpm_v1";
+    const SUPER_DAY_KEY = "meebo_super_day_v1";
+    const PERSONA_KEY = "meebo_persona_v1";
+    const BG_KEY = "meebo_bg_v1";
+    const MOBILE_KEY = "meebo_mobile_v1";
+    const SYNC_ON_KEY = "meebo_sync_on_v1";
+    const SYNC_DATA_KEY = "meebo_sync_data_v1";
+    const MAX_FILE_BYTES = 12 * 1024 * 1024;
+    const CAP_TEXT =
+      "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
+    const el = (tag, cls, txt) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (txt != null) node.textContent = txt;
+      return node;
+    };
+
+    let convos = [];
+    try {
+      convos = JSON.parse(localStorage.getItem(STORE) || "[]");
+      if (!Array.isArray(convos)) convos = [];
+    } catch {}
+
+    let activeId = null;
+    let visibleLimit = 12;
+    let searchQuery = "";
+    let listFilter = "all";
+    let statBucket = "super";
+    let liveStats = null;
+    let showSettings = false;
+    let imgMode = false;
+    let pendingItems = [];
+    let superMode = sessionStorage.getItem("meebo_super_on") === "1";
+    let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
+    let riddleMode = localStorage.getItem("meebo_riddle_v1") === "1";
+    let dynamicBg = localStorage.getItem(BG_KEY) !== "0";
+    let syncMode = localStorage.getItem(SYNC_ON_KEY) === "1";
+    let tokenTier = localStorage.getItem("meebo_tier_v1");
+    if (!TIERS.includes(tokenTier)) tokenTier = "medium";
+    let mobilePref = localStorage.getItem(MOBILE_KEY);
+    if (!MOBILE_MODES.includes(mobilePref)) mobilePref = "auto";
+
+    function isMobileActive() {
+      if (mobilePref === "on") return true;
+      if (mobilePref === "off") return false;
+      return window.innerWidth <= 700;
+    }
+
+    function detectSafariFloatingBar() {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+      const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+      // When running inside a regular iOS Safari tab (not saved Home Screen Web App),
+      // iOS 26+ renders a translucent floating domain bar over the top ~48px of the viewport.
+      return isIOS && isSafari && !isStandalone;
+    }
+
+    if (isMobileActive()) {
+      sidebar.classList.add("closed");
+    }
+
+    passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
+    personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
+
+    const STOP_WORDS = new Set([
+      "the","and","for","that","this","with","you","your","are","was","were","have","has","had",
+      "but","not","what","all","can","out","use","how","why","when","who","get","got","just",
+      "like","make","know","take","into","year","them","see","other","than","then","now","look",
+      "only","come","its","over","think","also","back","after","two","way","our","work","first",
+      "well","even","new","want","because","any","these","give","day","most","hey","hi","hello",
+      "please","thanks","thank","meebo","code","write","create","tell","explain","help","need"
+    ]);
+
+    function loadSyncData() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SYNC_DATA_KEY) || "null");
+        if (raw && typeof raw === "object" && typeof raw.count === "number") return raw;
+      } catch {}
+      return {
+        count: 0,
+        lowerMsgs: 0,
+        noEndPunct: 0,
+        exclaimMsgs: 0,
+        emojiMsgs: 0,
+        totalWords: 0,
+        vocab: {},
+        samples: [],
+      };
+    }
+
+    function saveSyncData(data) {
+      localStorage.setItem(SYNC_DATA_KEY, JSON.stringify(data));
+    }
+
+    function recordUserHabit(text) {
+      if (!syncMode) return;
+      const clean = String(text || "").trim();
+      if (!clean || clean.startsWith("http")) return;
+
+      const d = loadSyncData();
+      d.count += 1;
+
+      const letters = clean.replace(/[^a-zA-Z]/g, "");
+      if (letters.length > 0 && clean[0] === clean[0].toLowerCase()) d.lowerMsgs += 1;
+      if (!/[.!?]$/.test(clean)) d.noEndPunct += 1;
+      if (clean.includes("!")) d.exclaimMsgs += 1;
+      if (/[\u{1F300}-\u{1FAFF}]/u.test(clean)) d.emojiMsgs += 1;
+
+      const words = clean.split(/\s+/).filter(Boolean);
+      d.totalWords += words.length;
+
+      for (const rawW of words) {
+        const w = rawW.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+        if (w.length >= 2 && w.length <= 16 && !STOP_WORDS.has(w) && !/^\d+$/.test(w)) {
+          d.vocab[w] = (d.vocab[w] || 0) + 1;
+        }
+      }
+
+      if (clean.length <= 140) {
+        d.samples = [...(d.samples || []).slice(-5), clean];
+      }
+      saveSyncData(d);
+    }
+    function buildSyncSummary() {
+      const d = loadSyncData();
+      if (!syncMode || d.count === 0) return { pct: 0, count: 0, traits: [], prompt: "" };
+
+      const pct = Math.min(100, Math.round((d.count / 30) * 100));
+      const traits = [];
+      const rules = [];
+
+      const lowerRate = d.lowerMsgs / d.count;
+      if (lowerRate >= 0.65) {
+        traits.push("lowercase casual");
+        rules.push("write mostly in lowercase");
+      } else if (lowerRate <= 0.25) {
+        traits.push("standard capitalization");
+        rules.push("use proper sentence capitalization");
+      }
+
+      const avgWords = d.totalWords / d.count;
+      if (avgWords <= 8) {
+        traits.push("short punchy texts");
+        rules.push("keep replies extra brief and punchy like quick texts");
+      } else if (avgWords >= 22) {
+        traits.push("detailed phrasing");
+        rules.push("give fuller, descriptive responses");
+      }
+
+      if (d.noEndPunct / d.count >= 0.65) {
+        traits.push("minimal punctuation");
+        rules.push("skip trailing periods on casual sentences");
+      }
+      if (d.exclaimMsgs / d.count >= 0.35) {
+        traits.push("high energy (!)");
+        rules.push("match upbeat energy with occasional exclamation marks");
+      }
+      if (d.emojiMsgs / d.count >= 0.25) {
+        traits.push("uses emojis");
+        rules.push("sprinkle in fitting emojis naturally");
+      }
+
+      const topWords = Object.entries(d.vocab || {})
+        .filter(([, c]) => c >= 2)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([w]) => w);
+
+      if (topWords.length) {
+        traits.push("vocab: " + topWords.slice(0, 3).join(", "));
+        rules.push("naturally echo user vocabulary like: " + topWords.join(", "));
+      }
+
+      const intensity =
+        pct < 35
+          ? "Subtly start adopting"
+          : pct < 75
+            ? "Moderately mirror"
+            : "Strongly mirror";
+
+      const samplePart =
+        d.samples && d.samples.length
+          ? ' Recent user message style examples: "' + d.samples.slice(-3).join('" | "') + '".'
+          : "";
+
+      const prompt = rules.length
+        ? intensity + " the user's texting habits (" + pct + "% synced): " + rules.join("; ") + "." + samplePart
+        : samplePart.trim();
+
+      return { pct, count: d.count, traits, prompt };
+    }
+
+    function paintSyncUI() {
+      const d = loadSyncData();
+      const info = buildSyncSummary();
+      syncBtn.classList.toggle("active", syncMode);
+      syncBtn.setAttribute("aria-pressed", String(syncMode));
+      syncBtn.textContent = syncMode ? "On" : "Off";
+      syncBox.classList.toggle("hidden", !syncMode && d.count === 0);
+
+      syncLevelText.textContent =
+        "Sync strength: " + info.pct + "% (" + info.count + " message" + (info.count === 1 ? "" : "s") + " analyzed)";
+      syncFill.style.width = info.pct + "%";
+      syncHabitSummary.textContent = syncMode ? "Actively learning" : "Paused";
+
+      syncTags.innerHTML = "";
+      if (!info.traits.length) {
+        syncTags.append(el("span", "sub", "Send a few messages to detect casing, length & vocabulary habits."));
+      } else {
+        info.traits.forEach((t) => syncTags.append(el("span", "sync-tag", t)));
+      }
+    }
+    const save = () => {
+      try {
+        localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 40)));
+      } catch {
+        const trimmed = convos.slice(0, 20).map((c) => ({
+          ...c,
+          messages: c.messages.map(({ previews, ...rest }) => rest),
+        }));
+        localStorage.setItem(STORE, JSON.stringify(trimmed));
+      }
+    };
+    const active = () => convos.find((c) => c.id === activeId) || null;
+
+    function canvasThumb(source, w, h, maxW = 320, q = 0.68) {
+      const scale = Math.min(1, maxW / (w || maxW));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round((w || maxW) * scale));
+      canvas.height = Math.max(1, Math.round((h || 180) * scale));
+      canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", q);
+    }
+
+    function shrinkImage(file, maxW = 1024) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const fullUrl = canvasThumb(img, img.width, img.height, maxW, 0.78);
+          const thumbUrl = canvasThumb(img, img.width, img.height, 320, 0.65);
+          resolve({
+            kind: "bin",
+            file: { mimeType: "image/jpeg", data: fullUrl.split(",")[1], name: file.name },
+            preview: { type: "image", src: thumbUrl, name: file.name },
+          });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("Couldn't read that image."));
+        };
+        img.src = url;
+      });
+    }
+
+    function grabVideoThumb(file) {
+      return new Promise((resolve) => {
+        const video = document.createElement("video");
+        const url = URL.createObjectURL(file);
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.src = url;
+        const finish = (src) => {
+          URL.revokeObjectURL(url);
+          resolve({ type: "video", src, name: file.name });
+        };
+        video.onerror = () => finish("");
+        video.onloadedmetadata = () => {
+          video.currentTime = Math.min(0.5, (video.duration || 0) * 0.2);
+        };
+        video.onseeked = () => {
+          try {
+            finish(canvasThumb(video, video.videoWidth, video.videoHeight, 320, 0.65));
+          } catch {
+            finish("");
+          }
+        };
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          resolve({
+            mimeType: file.type || "application/octet-stream",
+            data: res.slice(res.indexOf(",") + 1),
+            name: file.name,
+          });
+        };
+        reader.onerror = () => reject(new Error("Couldn't read " + file.name));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function prepareFile(file) {
+      if (file.size > MAX_FILE_BYTES) {
+        throw new Error("Keep files under 12 MB so inline upload works.");
+      }
+      const isText =
+        file.type.startsWith("text/") ||
+        /\.(js|ts|py|json|md|csv|html|css|txt|xml|yml|yaml)$/i.test(file.name);
+      if (isText) {
+        const raw = await file.text();
+        return {
+          kind: "text",
+          name: file.name,
+          text: raw.slice(0, 24000),
+          preview: { type: "file", src: "", name: file.name },
+        };
+      }
+      if (file.type.startsWith("image/")) {
+        return shrinkImage(file);
+      }
+      const bin = await fileToBase64(file);
+      const preview = file.type.startsWith("video/")
+        ? await grabVideoThumb(file)
+        : { type: "file", src: "", name: file.name };
+      return { kind: "bin", file: bin, preview };
+    }
+    function renderPreviewStrip(container, previews, onRemove) {
+      container.innerHTML = "";
+      if (!previews || !previews.length) {
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+      previews.forEach((p, idx) => {
+        if ((p.type === "image" || p.type === "video") && p.src) {
+          const box = el("div", "thumb-box");
+          const img = el("img");
+          img.src = p.src;
+          img.alt = p.name || "attachment";
+          box.append(img);
+          if (p.type === "video") {
+            box.append(el("span", "thumb-badge", "▶ Video"));
+          }
+          if (onRemove) {
+            const x = el("button", "thumb-x", "×");
+            x.type = "button";
+            x.onclick = () => onRemove(idx);
+            box.append(x);
+          }
+          container.append(box);
+        } else {
+          const pill = el("span", "file-pill", (p.type === "video" ? "▶ " : "📄 ") + (p.name || "File"));
+          if (onRemove) {
+            const x = el("button", "icon-btn", "×");
+            x.type = "button";
+            x.onclick = () => onRemove(idx);
+            pill.append(x);
+          }
+          container.append(pill);
+        }
+      });
+    }
+
+    function drawPendingTray() {
+      renderPreviewStrip(
+        previewTray,
+        pendingItems.map((it) => it.preview),
+        (idx) => {
+          pendingItems.splice(idx, 1);
+          drawPendingTray();
+          attachStatus.textContent = pendingItems.length ? pendingItems.length + " ready" : "";
+        }
+      );
+    }
+
+    const EXT_MAP = {
+      html: "html", htm: "html", css: "css", js: "js", javascript: "js",
+      ts: "ts", typescript: "ts", py: "py", python: "py", json: "json",
+      md: "md", markdown: "md", sh: "sh", bash: "sh", sql: "sql",
+      xml: "xml", yaml: "yml", yml: "yml", java: "java", cpp: "cpp", c: "c",
+      csv: "csv", svg: "svg", txt: "txt", text: "txt", pdf: "pdf",
+      docx: "docx", doc: "docx", xlsx: "xlsx", xls: "xlsx", bat: "bat",
+    };
+
+    const CDN_LIBS = {
+      pdf: "https://" + "cdn.jsdelivr.net" + "/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+      xlsx: "https://" + "cdn.jsdelivr.net" + "/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      docx: "https://" + "cdn.jsdelivr.net" + "/npm/docx@8.5.0/build/index.umd.js",
+    };
+
+    function parseFileMeta(header) {
+      const raw = String(header || "code").trim();
+      const cleaned = raw.replace(/^file:/i, "").trim();
+      if (cleaned.includes(".")) {
+        const safeName = cleaned.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const ext = safeName.split(".").pop().toLowerCase();
+        return { label: safeName, filename: safeName, ext };
+      }
+      const ext = EXT_MAP[cleaned.toLowerCase()] || cleaned.toLowerCase().replace(/[^a-z0-9]/g, "") || "txt";
+      return { label: cleaned || ext, filename: "meebo-" + Date.now() + "." + ext, ext };
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector('script[src="' + src + '"]')) return resolve();
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Couldn't load file generator library."));
+        document.head.append(s);
+      });
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    async function downloadCode(code, header, btn) {
+      const { filename, ext } = parseFileMeta(header);
+      const prevLabel = btn ? btn.textContent : "Download";
+      if (btn) { btn.disabled = true; btn.textContent = "Building..."; }
+
+      try {
+        if (ext === "pdf") {
+          await loadScript(CDN_LIBS.pdf);
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: "pt", format: "letter" });
+          const lines = doc.splitTextToSize(code, 515);
+          let y = 48;
+          for (const line of lines) {
+            if (y > 740) { doc.addPage(); y = 48; }
+            doc.text(line, 48, y);
+            y += 16;
+          }
+          doc.save(filename);
+        } else if (ext === "xlsx" || ext === "xls") {
+          await loadScript(CDN_LIBS.xlsx);
+          const rows = code
+            .trim()
+            .split("\n")
+            .map((r) => r.split(",").map((c) => c.trim().replace(/^"|"$/g, "")));
+          const wb = window.XLSX.utils.book_new();
+          const ws = window.XLSX.utils.aoa_to_sheet(rows);
+          window.XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+          window.XLSX.writeFile(wb, filename);
+        } else if (ext === "docx" || ext === "doc") {
+          await loadScript(CDN_LIBS.docx);
+          const { Document, Packer, Paragraph, TextRun } = window.docx;
+          const paras = code.split("\n").map(
+            (line) => new Paragraph({ children: [new TextRun(line)] })
+          );
+          const doc = new Document({ sections: [{ children: paras }] });
+          const blob = await Packer.toBlob(doc);
+          triggerBlobDownload(blob, filename);
+        } else {
+          const mime = ext === "svg" ? "image/svg+xml;charset=utf-8" : "text/plain;charset=utf-8";
+          triggerBlobDownload(new Blob([code], { type: mime }), filename);
+        }
+      } catch (err) {
+        alert("File build failed: " + err.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = prevLabel; }
+      }
+    }
+
+    const copy = (txt, btn) => {
+      const done = () => {
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy code"; }, 1200);
+      };
+      const fb = () => {
+        const ta = el("textarea", "", txt);
+        document.body.append(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        done();
+      };
+      navigator.clipboard?.writeText
+        ? navigator.clipboard.writeText(txt).then(done).catch(fb)
+        : fb();
+    };
+
+    function splitFences(txt) {
+      const lines = String(txt || "").replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let buf = [];
+      let inCode = false;
+      let lang = "code";
+      const fence = "`".repeat(3);
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!inCode && trimmed.startsWith(fence)) {
+          if (buf.length) out.push({ type: "text", text: buf.join("\n").trim() });
+          buf = [];
+          inCode = true;
+          lang = trimmed.slice(3).trim() || "code";
+        } else if (inCode && trimmed.startsWith(fence)) {
+          out.push({ type: "code", lang, text: buf.join("\n") });
+          buf = [];
+          inCode = false;
+          lang = "code";
+        } else {
+          buf.push(line);
+        }
+      }
+
+      if (buf.length) {
+        out.push(
+          inCode
+            ? { type: "code", lang, text: buf.join("\n") }
+            : { type: "text", text: buf.join("\n").trim() }
+        );
+      }
+      return out;
+    }
+    function buildPreviewDoc(code, ext) {
+      if (ext === "css") {
+        return (
+          "<!doctype html><html><head><style>" +
+          code +
+          "</style></head><body style='font-family:system-ui;padding:16px'>" +
+          "<h1>Heading 1</h1><p>Sample paragraph showing your CSS styles.</p>" +
+          "<button class='btn'>Sample Button</button><div class='card box container'>Sample Box</div>" +
+          "</body></html>"
+        );
+      }
+      if (ext === "svg") {
+        return (
+          "<!doctype html><html><body style='margin:0;display:grid;place-items:center;min-height:100vh;background:#111'>" +
+          code +
+          "</body></html>"
+        );
+      }
+      return code;
+    }
+
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false) {
+      box.innerHTML = "";
+      const parts = splitFences(txt);
+
+      for (const part of parts) {
+        if (part.type === "text" && part.text) {
+          box.append(el("div", "", part.text));
+        } else if (part.type === "code") {
+          const meta = parseFileMeta(part.lang);
+          const card = el("div", "card");
+          const head = el("div", "chead");
+          const actions = el("div", "cactions");
+
+          const pre = el("pre");
+          pre.append(el("code", "", part.text));
+
+          let frame = null;
+          if (["html", "htm", "css", "svg"].includes(meta.ext)) {
+            const prevBtn = el("button", "btn", "Preview");
+            prevBtn.type = "button";
+            prevBtn.onclick = () => {
+              if (!frame) {
+                frame = document.createElement("iframe");
+                frame.className = "live-frame";
+                frame.setAttribute("sandbox", "allow-scripts");
+                frame.srcdoc = buildPreviewDoc(part.text, meta.ext);
+                card.append(frame);
+                pre.classList.add("hidden");
+                prevBtn.classList.add("active");
+                prevBtn.textContent = "Code";
+              } else {
+                const showing = !frame.classList.contains("hidden");
+                frame.classList.toggle("hidden", showing);
+                pre.classList.toggle("hidden", !showing);
+                prevBtn.classList.toggle("active", !showing);
+                prevBtn.textContent = showing ? "Preview" : "Code";
+              }
+            };
+            actions.append(prevBtn);
+          }
+
+          const copyBtn = el("button", "btn", "Copy code");
+          copyBtn.type = "button";
+          copyBtn.onclick = () => copy(part.text, copyBtn);
+
+          const dlBtn = el("button", "btn", "Download");
+          dlBtn.type = "button";
+          dlBtn.onclick = () => downloadCode(part.text, part.lang, dlBtn);
+
+          actions.append(copyBtn, dlBtn);
+          head.append(el("span", "", meta.label), actions);
+          card.append(head, pre);
+          box.append(card);
+        }
+      }
+
+      if (!box.childNodes.length && !image) box.append(el("div", "", txt));
+      if (image) {
+        const pic = el("img", "gen-img");
+        pic.src = image;
+        pic.alt = "Meebo picture";
+        box.append(pic);
+      }
+
+      if (truncated || canRegen) {
+        const foot = el("div", "bot-foot");
+        if (canRegen) {
+          const rBtn = el("button", "regen-btn", "↻ Regenerate");
+          rBtn.type = "button";
+          rBtn.onclick = () => regenerateLast(box);
+          foot.append(rBtn);
+        }
+        if (truncated) foot.append(el("span", "cap-note", CAP_TEXT));
+        box.append(foot);
+      }
+    }
+    function setThinking(box) {
+      box.innerHTML = "";
+      const wrap = el("div", "thinking");
+      wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
+      const label = superMode
+        ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
+        : "Meebo is thinking";
+      wrap.append(el("span", "", label));
+      box.append(wrap);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function addThinking() {
+      const box = el("div", "msg bot");
+      setThinking(box);
+      log.append(box);
+      return box;
+    }
+
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false) => {
+      const div = el("div", "msg " + who);
+      if (who === "bot") {
+        renderBot(div, txt, truncated, image, canRegen);
+      } else {
+        if (previews && previews.length) {
+          const strip = el("div", "preview-strip");
+          renderPreviewStrip(strip, previews, null);
+          div.append(strip);
+        }
+        if (txt) div.append(el("div", "", txt));
+      }
+      log.append(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    };
+
+    function pencilIcon() {
+      const ns = "http://" + "www.w3.org" + "/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", "M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z");
+      svg.append(path);
+      return svg;
+    }
+
+    function drawSaved() {
+      saved.innerHTML = "";
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = convos.filter((c) => {
+        if (listFilter === "pinned" && !c.pinned) return false;
+        if (listFilter === "super" && !c.hasSuper) return false;
+        if (listFilter === "media" && !c.hasMedia) return false;
+        if (!q) return true;
+        const inTitle = (c.title || "").toLowerCase().includes(q);
+        const inMsgs = c.messages.some((m) => String(m.content || "").toLowerCase().includes(q));
+        return inTitle || inMsgs;
+      });
+
+      if (!filtered.length) {
+        saved.append(el("div", "sub", convos.length ? "No matching chats." : "No saved chats yet."));
+        return;
+      }
+
+      filtered.forEach((c) => {
+        const row = el("div", "row" + (c.id === activeId ? " cur" : ""));
+        const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
+        pin.type = "button";
+        pin.title = "Pin chat";
+        pin.onclick = () => {
+          c.pinned = !c.pinned;
+          convos.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+          save();
+          drawSaved();
+        };
+
+        const open = el("button", "open", c.title || "Untitled");
+        open.type = "button";
+        open.onclick = () => {
+          activeId = c.id;
+          visibleLimit = 12;
+          showSettings = false;
+          if (isMobileActive()) sidebar.classList.add("closed");
+          syncUI();
+          drawChat();
+          drawSaved();
+        };
+        const ren = el("button", "icon-btn");
+        ren.type = "button";
+        ren.title = "Rename";
+        ren.append(pencilIcon());
+        ren.onclick = () => {
+          const next = prompt("Rename chat:", c.title || "");
+          if (next && next.trim()) {
+            c.title = next.trim().slice(0, 60);
+            save();
+            drawSaved();
+          }
+        };
+
+        const del = el("button", "icon-btn", "×");
+        del.type = "button";
+        del.title = "Delete";
+        del.onclick = () => {
+          convos = convos.filter((k) => k.id !== c.id);
+          if (activeId === c.id) activeId = null;
+          save();
+          drawSaved();
+          drawChat();
+        };
+
+        row.append(pin, open, ren, del);
+        saved.append(row);
+      });
+    }
+
+    function drawChat() {
+      log.innerHTML = "";
+      const c = active();
+      if (!c || !c.messages.length) {
+        const hero = el("div", "hero");
+        const h2 = el("h2");
+        h2.append(el("span", "spark", "what's good"));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, or toggle Image."));
+        log.append(hero);
+        return;
+      }
+
+      const total = c.messages.length;
+      const start = Math.max(0, total - visibleLimit);
+      if (start > 0) {
+        const more = el("button", "btn load-more", "Load older messages (" + start + " hidden)");
+        more.type = "button";
+        more.onclick = () => {
+          visibleLimit += 20;
+          drawChat();
+        };
+        log.append(more);
+      }
+
+      const visible = c.messages.slice(start);
+      visible.forEach((x, i) => {
+        const isLastBot = x.role !== "user" && i === visible.length - 1;
+        add(
+          x.content,
+          x.role === "user" ? "user" : "bot",
+          Boolean(x.truncated),
+          x.image || "",
+          x.previews || null,
+          isLastBot
+        );
+      });
+    }
+
+    const BUCKET_META = {
+      super: { label: "Meebo Super", rpmCap: 10, tpmCap: 250000, rpdCap: 500, reset: "3:00 AM EST" },
+      deep: { label: "Deep Think", rpmCap: 10, tpmCap: 250000, rpdCap: 50, reset: "3:00 AM EST" },
+      low: { label: "Meebo Low", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
+      medium: { label: "Meebo Medium", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
+      high: { label: "Meebo High", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
+    };
+
+    let chartSeq = 0;
+
+    function makeLineGraph(bins) {
+      const ns = "http://" + "www.w3.org" + "/2000/svg";
+      const W = 200;
+      const H = 64;
+      const pad = 6;
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("class", "line-chart");
+      const gradId = "g_" + (++chartSeq);
+      const defs = document.createElementNS(ns, "defs");
+      const grad = document.createElementNS(ns, "linearGradient");
+      grad.setAttribute("id", gradId);
+      grad.setAttribute("x1", "0");
+      grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "0");
+      grad.setAttribute("y2", "1");
+
+      const s1 = document.createElementNS(ns, "stop");
+      s1.setAttribute("offset", "0%");
+      s1.setAttribute("stop-color", "#34d399");
+      s1.setAttribute("stop-opacity", "0.35");
+
+      const s2 = document.createElementNS(ns, "stop");
+      s2.setAttribute("offset", "100%");
+      s2.setAttribute("stop-color", "#34d399");
+      s2.setAttribute("stop-opacity", "0.0");
+
+      grad.append(s1, s2);
+      defs.append(grad);
+      svg.append(defs);
+
+      const grid = document.createElementNS(ns, "line");
+      grid.setAttribute("x1", "0");
+      grid.setAttribute("x2", String(W));
+      grid.setAttribute("y1", String(H - pad));
+      grid.setAttribute("y2", String(H - pad));
+      grid.setAttribute("stroke", "#222b25");
+      grid.setAttribute("stroke-width", "1");
+      svg.append(grid);
+
+      const safeMax = Math.max(1, ...bins);
+      const pts = bins.map((v, i) => {
+        const x = (i / Math.max(1, bins.length - 1)) * W;
+        const y = H - pad - (v / safeMax) * (H - pad * 2);
+        return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+      });
+
+      const lineStr = pts.map((p) => p[0] + "," + p[1]).join(" ");
+      const areaStr = "0," + (H - pad) + " " + lineStr + " " + W + "," + (H - pad);
+
+      const area = document.createElementNS(ns, "polygon");
+      area.setAttribute("points", areaStr);
+      area.setAttribute("fill", "url(#" + gradId + ")");
+
+      const line = document.createElementNS(ns, "polyline");
+      line.setAttribute("points", lineStr);
+      line.setAttribute("fill", "none");
+      line.setAttribute("stroke", "#34d399");
+      line.setAttribute("stroke-width", "2.2");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("stroke-linejoin", "round");
+
+      const last = pts[pts.length - 1];
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", String(last[0]));
+      dot.setAttribute("cy", String(last[1]));
+      dot.setAttribute("r", "3");
+      dot.setAttribute("fill", "#bbf7d0");
+
+      svg.append(area, line, dot);
+      return svg;
+    }
+
+    function makeStatCard(title, usedLabel, bins, footLeft, footRight) {
+      const card = el("div", "stat-card");
+      const top = el("div", "stat-top");
+      top.append(el("span", "stat-title", title), el("span", "stat-used", usedLabel));
+      const foot = el("div", "stat-foot");
+      foot.append(el("span", "", footLeft), el("span", "", footRight));
+      card.append(top, makeLineGraph(bins), foot);
+      return card;
+    }
+
+    function drawStats() {
+      statsGrid.innerHTML = "";
+      const meta = BUCKET_META[statBucket] || BUCKET_META.super;
+      const b = liveStats?.[statBucket] || {
+        rpm: 0,
+        tpm: 0,
+        rpd: 0,
+        tpd: 0,
+        bins: Array(12).fill(0),
+        tokBins: Array(12).fill(0),
+      };
+
+      const rpmUsed = b.rpm + " / " + meta.rpmCap + " used";
+      const tpmUsed = b.tpm.toLocaleString() + " used";
+      const rpdUsed = b.rpd + " / " + meta.rpdCap + " used";
+      const rpdBins = Array.from({ length: 12 }, (_, i) =>
+        Math.round((b.rpd * (i + 1)) / 12)
+      );
+
+      statsGrid.append(
+        makeStatCard("RPM (last 60s)", rpmUsed, b.bins, "60s ago", "Now"),
+        makeStatCard("TPM (last 60s)", tpmUsed, b.tokBins, "60s ago", "Now"),
+        makeStatCard("RPD (today)", rpdUsed, rpdBins, b.tpd.toLocaleString() + " tok today", meta.reset)
+      );
+    }
+    async function pollStats() {
+      if (!showSettings) return;
+      if (!passInput.value) {
+        statsSub.textContent = "Enter Super password above to sync RPM, TPM & RPD across all devices.";
+        drawStats();
+        return;
+      }
+      try {
+        const r = await fetch(WORKER + "?stats=1", {
+          headers: { "X-Meebo-Pass": passInput.value },
+        });
+        const d = await r.json();
+        if (d.ok && d.stats) {
+          liveStats = d.stats;
+          const nowStr = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          });
+          statsSub.textContent = "Live across all devices · updates every 5s (" + nowStr + ")";
+          if (typeof d.stats.super?.rpd === "number") {
+            const today = pacificDateKey();
+            localStorage.setItem(SUPER_DAY_KEY, JSON.stringify({ day: today, used: d.stats.super.rpd }));
+            paintQuota();
+          }
+          drawStats();
+        } else {
+          statsSub.textContent = d.error || "Unable to load stats.";
+        }
+      } catch {
+        statsSub.textContent = "Offline — showing cached/zero stats.";
+      }
+    }
+
+    setInterval(pollStats, 5000);
+
+    function pacificDateKey() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Los_Angeles",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+    }
+
+    function getDailySuperUsed() {
+      const today = pacificDateKey();
+      try {
+        const raw = JSON.parse(localStorage.getItem(SUPER_DAY_KEY) || "{}");
+        if (raw.day === today && typeof raw.used === "number") return raw.used;
+      } catch {}
+      return 0;
+    }
+
+    function bumpDailySuper(exhausted = false) {
+      const today = pacificDateKey();
+      const next = exhausted ? SUPER_DAILY_MAX : Math.min(SUPER_DAILY_MAX, getDailySuperUsed() + 1);
+      localStorage.setItem(SUPER_DAY_KEY, JSON.stringify({ day: today, used: next }));
+      paintQuota();
+    }
+
+    function paintQuota() {
+      const used = getDailySuperUsed();
+      const left = Math.max(0, SUPER_DAILY_MAX - used);
+      quotaText.textContent = left + " / " + SUPER_DAILY_MAX + " Super requests left today";
+      quotaFill.style.width = ((left / SUPER_DAILY_MAX) * 100) + "%";
+    }
+
+    function syncUI() {
+      const mobileActive = isMobileActive();
+      const inSafariTab = detectSafariFloatingBar();
+      document.body.classList.toggle("mobile-ui", mobileActive);
+      document.body.classList.toggle("in-safari-tab", mobileActive && inSafariTab);
+
+      mobileGroup.querySelectorAll("[data-mobile]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mobile === mobilePref);
+      });
+      mobileSub.textContent =
+        mobilePref === "auto"
+          ? "Auto-detecting screen (" + (mobileActive ? (inSafariTab ? "iOS Safari tab clearance active" : "Mobile active") : "Desktop active") + ")."
+          : mobilePref === "on"
+            ? "Forced on · touch targets, slide-over drawer & top-bar clearance active."
+            : "Forced off · using standard desktop layout.";
+
+      brandName.textContent = superMode
+        ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
+        : "Meebo";
+      document.body.classList.toggle("super-bg", superMode && dynamicBg);
+      document.body.classList.toggle("no-bg", !dynamicBg);
+      log.classList.toggle("hidden", showSettings);
+      dock.classList.toggle("hidden", showSettings);
+      settings.classList.toggle("hidden", !showSettings);
+      tabSet.classList.toggle("active", showSettings);
+      tabSet.textContent = showSettings ? "Back to chat" : "Settings";
+
+      imgModeBtn.classList.toggle("active", imgMode);
+      imgModeBtn.setAttribute("aria-pressed", String(imgMode));
+      m.placeholder = imgMode
+        ? "Describe a simple picture..."
+        : superMode
+          ? "Ask Meebo Super..."
+          : "Ask Meebo...";
+
+      superBtn.classList.toggle("active", superMode);
+      superBtn.setAttribute("aria-pressed", String(superMode));
+      superBtn.textContent = superMode ? "On" : "Off";
+      deepSetting.classList.toggle("muted", !superMode);
+      deepBtn.disabled = !superMode;
+      deepBtn.classList.toggle("active", superMode && deepThink);
+      deepBtn.setAttribute("aria-pressed", String(superMode && deepThink));
+      deepBtn.textContent = superMode && deepThink ? "On" : "Off";
+      deepSub.textContent = superMode
+        ? "Uses Gemini 3.5 Flash for deeper reasoning and code (separate daily cap)."
+        : "Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.";
+
+      bgBtn.classList.toggle("active", dynamicBg);
+      bgBtn.setAttribute("aria-pressed", String(dynamicBg));
+      bgBtn.textContent = dynamicBg ? "On" : "Off";
+
+      quotaBox.classList.toggle("hidden", !superMode);
+      tierSetting.classList.toggle("muted", superMode);
+      tierSub.textContent = superMode
+        ? "Disabled while Meebo Super is on (Super has no reply cap)"
+        : "Low (220) · Medium (500) · High (900) tokens";
+      tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
+        btn.disabled = superMode;
+        btn.classList.toggle("active", !superMode && btn.dataset.tier === tokenTier);
+      });
+
+      riddleBtn.classList.toggle("active", riddleMode);
+      riddleBtn.setAttribute("aria-pressed", String(riddleMode));
+      riddleBtn.textContent = riddleMode ? "On" : "Off";
+
+      filterGroup.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === listFilter);
+      });
+
+      statTabGroup.querySelectorAll("[data-sbucket]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sbucket === statBucket);
+      });
+
+      paintSyncUI();
+      paintQuota();
+      drawStats();
+    }
+
+    function getSuperHits() {
+      const cutoff = Date.now() - 60000;
+      try {
+        const arr = JSON.parse(localStorage.getItem(SUPER_LOG_KEY) || "[]");
+        return Array.isArray(arr) ? arr.filter((t) => typeof t === "number" && t > cutoff) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getSuperCooldown() {
+      const now = Date.now();
+      const hits = getSuperHits();
+      let ms = 0;
+      let total = SUPER_GAP_MS;
+      if (hits.length) {
+        const gapLeft = hits[hits.length - 1] + SUPER_GAP_MS - now;
+        if (gapLeft > ms) { ms = gapLeft; total = SUPER_GAP_MS; }
+      }
+      if (hits.length >= SUPER_RPM) {
+        const rpmLeft = hits[0] + 60000 - now;
+        if (rpmLeft > ms) { ms = rpmLeft; total = 60000; }
+      }
+      return { ms: Math.max(0, ms), total };
+    }
+
+    function recordSuperHit() {
+      const hits = getSuperHits();
+      hits.push(Date.now());
+      localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
+    }
+
+    function paintCooldown() {
+      const activeCool = superMode && !imgMode && !showSettings;
+      const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
+      coolWrap.classList.toggle("hidden", ms <= 0);
+      if (ms > 0) {
+        coolText.textContent = "Meebo Super cooldown · " + (ms / 1000).toFixed(1) + "s";
+        coolFill.style.width = Math.min(100, (ms / total) * 100) + "%";
+        if (!send.disabled) send.textContent = Math.ceil(ms / 1000) + "s";
+      } else if (!send.disabled) {
+        send.textContent = "Send";
+      }
+    }
+
+    setInterval(paintCooldown, 100);
+    function resizeComposer() {
+      m.style.height = "auto";
+      m.style.height = Math.min(m.scrollHeight, 150) + "px";
+    }
+
+    m.oninput = resizeComposer;
+
+    m.onkeydown = (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !isMobileActive()) {
+        e.preventDefault();
+        f.requestSubmit();
+      } else if (e.key === "Enter") {
+        setTimeout(resizeComposer, 0);
+      }
+    };
+
+    m.onpaste = async (e) => {
+      const items = Array.from(e.clipboardData?.items || []);
+      const files = items
+        .filter((it) => it.kind === "file")
+        .map((it) => it.getAsFile())
+        .filter(Boolean);
+      if (!files.length) return;
+      e.preventDefault();
+      attachStatus.textContent = "Loading...";
+      try {
+        for (const file of files) {
+          if (pendingItems.length >= 4) break;
+          pendingItems.push(await prepareFile(file));
+        }
+        drawPendingTray();
+        attachStatus.textContent = pendingItems.length ? pendingItems.length + " ready" : "";
+      } catch (err) {
+        attachStatus.textContent = err.message;
+      }
+    };
+
+    menuBtn.onclick = () => sidebar.classList.toggle("closed");
+    closeSideBtn.onclick = () => sidebar.classList.add("closed");
+    drawerBackdrop.onclick = () => sidebar.classList.add("closed");
+    window.addEventListener("resize", () => {
+      if (mobilePref === "auto") syncUI();
+    });
+
+    mobileGroup.onclick = (e) => {
+      const mval = e.target.dataset?.mobile;
+      if (!MOBILE_MODES.includes(mval)) return;
+      mobilePref = mval;
+      localStorage.setItem(MOBILE_KEY, mobilePref);
+      if (isMobileActive()) {
+        sidebar.classList.add("closed");
+      } else {
+        sidebar.classList.remove("closed");
+      }
+      syncUI();
+    };
+
+    tabSet.onclick = () => {
+      showSettings = !showSettings;
+      if (isMobileActive()) sidebar.classList.add("closed");
+      syncUI();
+      paintCooldown();
+      if (showSettings) pollStats();
+    };
+    imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); paintCooldown(); m.focus(); };
+    attachBtn.onclick = () => filePick.click();
+
+    searchBox.oninput = () => { searchQuery = searchBox.value; drawSaved(); };
+    filterGroup.onclick = (e) => {
+      const fval = e.target.dataset?.filter;
+      if (!fval) return;
+      listFilter = fval;
+      syncUI();
+      drawSaved();
+    };
+
+    statTabGroup.onclick = (e) => {
+      const bval = e.target.dataset?.sbucket;
+      if (!bval) return;
+      statBucket = bval;
+      syncUI();
+    };
+
+    passInput.oninput = () => {
+      sessionStorage.setItem("meebo_super_pass", passInput.value);
+      if (showSettings) pollStats();
+    };
+
+    superBtn.onclick = () => {
+      superMode = !superMode;
+      sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
+      if (superMode) statBucket = "super";
+      syncUI();
+      paintCooldown();
+    };
+
+    deepBtn.onclick = () => {
+      if (!superMode) return;
+      deepThink = !deepThink;
+      sessionStorage.setItem("meebo_deep_on", deepThink ? "1" : "0");
+      if (deepThink) statBucket = "deep";
+      syncUI();
+    };
+
+    bgBtn.onclick = () => {
+      dynamicBg = !dynamicBg;
+      localStorage.setItem(BG_KEY, dynamicBg ? "1" : "0");
+      syncUI();
+    };
+
+    syncBtn.onclick = () => {
+      syncMode = !syncMode;
+      localStorage.setItem(SYNC_ON_KEY, syncMode ? "1" : "0");
+      syncUI();
+    };
+
+    resetSyncBtn.onclick = () => {
+      localStorage.removeItem(SYNC_DATA_KEY);
+      paintSyncUI();
+    };
+    savePersona.onclick = () => {
+      localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
+      personaStatus.textContent = "Saved";
+      setTimeout(() => { personaStatus.textContent = ""; }, 1400);
+    };
+
+    resetPersona.onclick = () => {
+      personaInput.value = "";
+      localStorage.removeItem(PERSONA_KEY);
+      personaStatus.textContent = "Reset to default";
+      setTimeout(() => { personaStatus.textContent = ""; }, 1400);
+    };
+
+    filePick.onchange = async () => {
+      const list = Array.from(filePick.files || []).slice(0, 4);
+      filePick.value = "";
+      if (!list.length) return;
+      attachStatus.textContent = "Loading...";
+      try {
+        for (const file of list) {
+          if (pendingItems.length >= 4) break;
+          pendingItems.push(await prepareFile(file));
+        }
+        drawPendingTray();
+        attachStatus.textContent = pendingItems.length ? pendingItems.length + " ready" : "";
+      } catch (err) {
+        attachStatus.textContent = err.message;
+      }
+    };
+
+    clear.onclick = () => {
+      activeId = null;
+      visibleLimit = 12;
+      showSettings = false;
+      if (isMobileActive()) sidebar.classList.add("closed");
+      syncUI();
+      drawChat();
+      drawSaved();
+      m.focus();
+    };
+
+    riddleBtn.onclick = () => {
+      riddleMode = !riddleMode;
+      localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
+      syncUI();
+    };
+
+    tierGroup.onclick = (e) => {
+      if (superMode) return;
+      const tier = e.target.dataset?.tier;
+      if (!TIERS.includes(tier)) return;
+      tokenTier = tier;
+      localStorage.setItem("meebo_tier_v1", tokenTier);
+      syncUI();
+    };
+
+    wipeAll.onclick = () => {
+      convos = [];
+      activeId = null;
+      save();
+      showSettings = false;
+      syncUI();
+      drawSaved();
+      drawChat();
+    };
+
+    async function requestReply(c, waitBox, promptForAI, files = [], wantImage = false) {
+      send.disabled = true;
+      setThinking(waitBox);
+
+      const sliceForAI = c.messages.slice(superMode ? -12 : -8).map((msg, idx, arr) =>
+        idx === arr.length - 1
+          ? { role: "user", content: promptForAI }
+          : { role: msg.role, content: msg.content }
+      );
+
+      try {
+        if (superMode && !wantImage) {
+          recordSuperHit();
+          if (!deepThink) bumpDailySuper(false);
+          paintCooldown();
+        }
+
+        const payload = wantImage
+          ? { mode: "image", prompt: promptForAI }
+          : {
+              messages: sliceForAI,
+              riddleMode,
+              tokenTier,
+              files,
+              superMode,
+              deepThink: superMode && deepThink,
+              persona: localStorage.getItem(PERSONA_KEY) || "",
+              syncProfile: buildSyncSummary().prompt,
+            };
+        const r = await fetch(WORKER, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Meebo-Pass": passInput.value,
+          },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json();
+        if (d.rateLimited) bumpDailySuper(true);
+        const reply = d.reply || d.error || "No reply.";
+        const truncated = Boolean(d.truncated);
+        renderBot(waitBox, reply, truncated, d.image || "", true);
+        if (d.reply || d.image) {
+          c.messages.push({
+            role: "assistant",
+            content: reply,
+            truncated,
+            wasImage: Boolean(d.image),
+          });
+          save();
+        }
+      } catch (err) {
+        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true);
+      }
+
+      send.disabled = false;
+      paintCooldown();
+      m.focus();
+    }
+
+    async function regenerateLast(waitBox) {
+      const c = active();
+      if (!c || send.disabled) return;
+      const last = c.messages[c.messages.length - 1];
+      const wasImage = Boolean(last && last.role !== "user" && last.wasImage);
+      if (last && last.role !== "user") c.messages.pop();
+
+      const lastUser = [...c.messages].reverse().find((msg) => msg.role === "user");
+      if (!lastUser) return;
+
+      if (superMode && !wasImage && getSuperCooldown().ms > 0) {
+        paintCooldown();
+        return;
+      }
+
+      save();
+      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], wasImage);
+    }
+
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const rawText = m.value.trim();
+      const wantImage = imgMode || rawText.startsWith("/img ");
+      const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
+      if (!txt && !pendingItems.length) return;
+
+      if (superMode && !wantImage && getSuperCooldown().ms > 0) {
+        paintCooldown();
+        return;
+      }
+
+      m.value = "";
+      resizeComposer();
+
+      const items = pendingItems;
+      pendingItems = [];
+      drawPendingTray();
+      attachStatus.textContent = "";
+
+      const files = items.filter((it) => it.kind === "bin").map((it) => it.file);
+      const textNote = items
+        .filter((it) => it.kind === "text")
+        .map((it) => "\n\n[File: " + it.name + "]\n" + it.text)
+        .join("");
+      const previews = items.map((it) => it.preview);
+
+      let c = active();
+      if (!c) {
+        c = {
+          id: String(Date.now()),
+          title: (txt || items[0]?.preview?.name || "Media chat").slice(0, 42),
+          messages: [],
+        };
+        convos.unshift(c);
+        activeId = c.id;
+        visibleLimit = 12;
+        drawChat();
+      }
+
+      if (superMode && !wantImage) c.hasSuper = true;
+      if (items.length || wantImage) c.hasMedia = true;
+
+      document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
+
+      const shown = txt || (items.length ? "" : "Sent");
+      const promptForAI = wantImage ? txt : (txt || "What's in this?") + textNote;
+
+      if (txt && !wantImage) recordUserHabit(txt);
+
+      c.messages.push({ role: "user", content: shown, fullPrompt: promptForAI, previews });
+      save();
+      drawSaved();
+      add(shown, "user", false, "", previews);
+      const wait = addThinking();
+
+      await requestReply(c, wait, promptForAI, files, wantImage);
+    };
+
+    syncUI();
+    drawSaved();
+    drawChat();
+    paintCooldown();
+  </script>
+</body>
+</html>
