@@ -186,13 +186,14 @@
     .md-body { display: flex; flex-direction: column; gap: 8px; white-space: normal; }
     .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
     .md-body p { margin: 0; }
-    .md-body p.main-answer {
-      background: rgba(16, 185, 129, 0.11);
-      border-left: 3px solid #34d399;
-      border-radius: 4px 12px 12px 4px;
-      padding: 10px 14px;
-      color: #f0fdf4;
-      font-weight: 500;
+    .md-body mark.ai-hl {
+      background: rgba(52, 211, 153, 0.24);
+      color: #ecfdf5;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
     .md-body ul, .md-body ol { margin: 2px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
     .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: #a7f3d0; }
@@ -480,7 +481,31 @@
     }
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tool-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tool-sep { width: 1px; height: 20px; background: #2c3830; margin: 0 2px; }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #bbf7d0;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .mode-pill button {
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
     .chip { font-size: 0.78rem; color: #bbf7d0; }
+    body.mobile-ui .tool-sep { display: none; }
     body.mobile-ui header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; }
     body.mobile-ui .brand { gap: 8px; font-size: 1rem; }
     body.mobile-ui .btn { min-height: 38px; padding: 8px 14px; font-size: 0.88rem; }
@@ -704,11 +729,20 @@
               multiple
               class="hidden"
             />
-            <button id="attachBtn" class="btn" type="button">+ Media</button>
-            <button id="screenBtn" class="btn" type="button" aria-pressed="false">Screen</button>
-            <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
-            <button id="audioModeBtn" class="btn" type="button" aria-pressed="false">Audio</button>
-            <button id="vidModeBtn" class="btn" type="button" aria-pressed="false">Video</button>
+            <div class="tool-group" aria-label="Inputs">
+              <button id="attachBtn" class="btn" type="button">+ Media</button>
+              <button id="screenBtn" class="btn" type="button" aria-pressed="false">Screen</button>
+            </div>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <div class="tool-group" aria-label="Generate">
+              <button id="audioModeBtn" class="btn" type="button" aria-pressed="false">♪ Song</button>
+              <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
+              <button id="vidModeBtn" class="btn" type="button" aria-pressed="false">Video</button>
+            </div>
+            <span id="modeBadge" class="mode-pill hidden">
+              <span id="modeBadgeLabel"></span>
+              <button id="clearModeBtn" type="button" title="Exit generator mode" aria-label="Exit generator mode">×</button>
+            </span>
             <span id="attachStatus" class="chip"></span>
           </div>
           <button id="send" class="btn active" type="submit">Send</button>
@@ -1374,17 +1408,17 @@
     function formatInline(s) {
       let out = cleanLatex(escapeHtml(s));
       out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/==([^=\n]+)==/g, '<mark class="ai-hl">$1</mark>');
       out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
       return out;
     }
 
-    function renderFormattedBlock(rawText, highlightFirstAnswer = false) {
+    function renderFormattedBlock(rawText) {
       const wrap = el("div", "md-body");
       const lines = String(rawText || "").split("\n");
       let listEl = null;
       let listTag = "";
-      let firstParaDone = false;
 
       const flushList = () => {
         if (listEl) { wrap.append(listEl); listEl = null; listTag = ""; }
@@ -1412,10 +1446,6 @@
         } else {
           flushList();
           const p = el("p");
-          if (highlightFirstAnswer && !firstParaDone && t.length > 0) {
-            p.classList.add("main-answer");
-            firstParaDone = true;
-          }
           p.innerHTML = formatInline(t);
           wrap.append(p);
         }
@@ -1430,12 +1460,10 @@
       if (wNode) box.append(wNode);
 
       const parts = splitFences(txt);
-      let highlightedMain = false;
 
       for (const part of parts) {
         if (part.type === "text" && part.text) {
-          box.append(renderFormattedBlock(part.text, !highlightedMain));
-          highlightedMain = true;
+          box.append(renderFormattedBlock(part.text));
         } else if (part.type === "code") {
           const meta = parseFileMeta(part.lang);
           const card = el("div", "card");
@@ -1525,9 +1553,14 @@
       box.innerHTML = "";
       const wrap = el("div", "thinking");
       wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
-      const label = superMode
-        ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
-        : "Meebo is thinking";
+      const label =
+        mediaMode === "audio"
+          ? "Meebo is composing a track"
+          : mediaMode === "video"
+            ? "Meebo is rendering a clip"
+            : superMode
+              ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
+              : "Meebo is thinking";
       wrap.append(el("span", "", label));
       box.append(wrap);
       log.scrollTop = log.scrollHeight;
@@ -1645,7 +1678,7 @@
         const hero = el("div", "hero");
         const h2 = el("h2");
         h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop media, generate audio/video, or share your screen."));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, make songs/images/video, or share your screen."));
         log.append(hero);
         return;
       }
@@ -1889,11 +1922,19 @@
       vidModeBtn.classList.toggle("active", mediaMode === "video");
       vidModeBtn.setAttribute("aria-pressed", String(mediaMode === "video"));
 
+      const modeLabels = {
+        image: "Image mode",
+        audio: "Song mode",
+        video: "Video mode",
+      };
+      modeBadge.classList.toggle("hidden", !mediaMode);
+      if (mediaMode) modeBadgeLabel.textContent = modeLabels[mediaMode] || "";
+
       m.placeholder =
         mediaMode === "image"
           ? "Describe a picture to generate..."
           : mediaMode === "audio"
-            ? "Write text to speak out loud..."
+            ? "Describe a song, beat, or vibe (e.g. chill lo-fi synth)..."
             : mediaMode === "video"
               ? "Describe a short video clip..."
               : superMode
@@ -2062,6 +2103,12 @@
     imgModeBtn.onclick = () => toggleMediaMode("image");
     audioModeBtn.onclick = () => toggleMediaMode("audio");
     vidModeBtn.onclick = () => toggleMediaMode("video");
+    clearModeBtn.onclick = () => {
+      mediaMode = null;
+      syncUI();
+      paintCooldown();
+      m.focus();
+    };
     attachBtn.onclick = () => filePick.click();
 
     searchBox.oninput = () => { searchQuery = searchBox.value; drawSaved(); };
@@ -2242,6 +2289,68 @@
       };
     }
 
+    function makeFallbackSongWav(promptText) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return "";
+        const sr = 22050;
+        const dur = 4.0;
+        const totalSamples = Math.floor(sr * dur);
+
+        const p = String(promptText || "").toLowerCase();
+        const isDark = /dark|minor|trap|sad|night|moody/.test(p);
+        const isFast = /upbeat|fast|dance|energetic|hyper|party/.test(p);
+        const stepDur = isFast ? 0.18 : 0.25;
+        const notes = isDark
+          ? [220, 261.63, 311.13, 329.63, 293.66, 261.63, 196.0, 220]
+          : [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63, 293.66];
+
+        const samples = new Float32Array(totalSamples);
+        for (let i = 0; i < totalSamples; i++) {
+          const t = i / sr;
+          const stepIdx = Math.floor(t / stepDur) % notes.length;
+          const localT = t % stepDur;
+          const env = Math.min(1, localT / 0.015) * Math.exp(-localT * (isFast ? 7.5 : 5.2));
+          const freq = notes[stepIdx];
+          const lead = Math.sin(2 * Math.PI * freq * t) * 0.28 + Math.sin(2 * Math.PI * freq * 2 * t) * 0.08;
+          const pad = Math.sin(2 * Math.PI * (freq * 0.5) * t) * 0.14;
+          const kickPhase = t % (stepDur * 2);
+          const kick = kickPhase < 0.08 ? Math.sin(2 * Math.PI * (120 - kickPhase * 900) * kickPhase) * (1 - kickPhase / 0.08) * 0.25 : 0;
+          samples[i] = Math.max(-1, Math.min(1, (lead + pad + kick) * env));
+        }
+
+        const buf = new ArrayBuffer(44 + totalSamples * 2);
+        const view = new DataView(buf);
+        const writeStr = (off, str) => { for (let j = 0; j < str.length; j++) view.setUint8(off + j, str.charCodeAt(j)); };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + totalSamples * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sr, true);
+        view.setUint32(28, sr * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, totalSamples * 2, true);
+        for (let i = 0; i < totalSamples; i++) {
+          const s = samples[i] < 0 ? samples[i] * 0x8000 : samples[i] * 0x7fff;
+          view.setInt16(44 + i * 2, s, true);
+        }
+
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i += 8192) {
+          bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+        }
+        return "data:audio/wav;base64," + btoa(bin);
+      } catch {
+        return "";
+      }
+    }
+
     function makeFallbackCanvasVideo(promptText) {
       return new Promise((resolve) => {
         if (typeof MediaRecorder === "undefined") return resolve("");
@@ -2267,7 +2376,7 @@
         };
         rec.start();
         let frame = 0;
-        const maxFrames = 60; // ~2.5s
+        const maxFrames = 60;
         const drawFrame = () => {
           const t = frame / maxFrames;
           ctx.fillStyle = "#0b0e0c";
@@ -2339,15 +2448,14 @@
         let videoSrc = d.video || "";
         let reply = d.reply || d.error || "No reply.";
 
-        if (specialMode === "audio" && !audioSrc && "speechSynthesis" in window && promptForAI) {
-          const utter = new SpeechSynthesisUtterance(promptForAI);
-          window.speechSynthesis.speak(utter);
-          reply = "Spoke that out loud using your browser voice.";
+        if (specialMode === "audio" && !audioSrc) {
+          audioSrc = makeFallbackSongWav(promptForAI);
+          if (audioSrc) reply = "Generated a sample track for: *" + promptForAI + "*";
         }
 
         if (specialMode === "video" && !videoSrc) {
           videoSrc = await makeFallbackCanvasVideo(promptForAI);
-          if (videoSrc) reply = "Generated a preview motion clip for: " + promptForAI;
+          if (videoSrc) reply = "Generated a preview motion clip for: *" + promptForAI + "*";
         }
 
         const truncated = Boolean(d.truncated);
@@ -2399,6 +2507,7 @@
       let txt = rawText;
 
       if (rawText.startsWith("/img ")) { specialMode = "image"; txt = rawText.slice(5).trim(); }
+      else if (rawText.startsWith("/song ")) { specialMode = "audio"; txt = rawText.slice(6).trim(); }
       else if (rawText.startsWith("/audio ")) { specialMode = "audio"; txt = rawText.slice(7).trim(); }
       else if (rawText.startsWith("/vid ")) { specialMode = "video"; txt = rawText.slice(5).trim(); }
 
