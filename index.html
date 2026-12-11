@@ -315,6 +315,50 @@
     }
     .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
     .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .stat-card {
+      background: #0b0e0c;
+      border: 1px solid #2c3830;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .stat-title { color: #9cb0a3; font-weight: 600; }
+    .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .spark-bars {
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      padding-top: 4px;
+    }
+    .spark-bar {
+      flex: 1;
+      background: linear-gradient(180deg, #34d399, #14532d);
+      border-radius: 3px 3px 0 0;
+      min-height: 2px;
+      transition: height 0.25s ease;
+    }
+    .stat-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #9cb0a3;
+    }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
@@ -397,7 +441,7 @@
       <div class="setting muted" id="deepSetting">
         <div>
           <strong>Deep Think (Super only)</strong>
-          <span class="sub" id="deepSub">Turn on Meebo Super to unlock Gemini 3.5 Pro reasoning.</span>
+          <span class="sub" id="deepSub">Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.</span>
         </div>
         <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
       </div>
@@ -412,6 +456,23 @@
           <button class="btn" type="button" data-tier="medium">Meebo Medium</button>
           <button class="btn" type="button" data-tier="high">Meebo High</button>
         </div>
+      </div>
+
+      <div class="setting col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div>
+            <strong>Live cross-device telemetry</strong>
+            <span class="sub" id="statsSub">Enter Super password above to sync RPM, TPM &amp; RPD across all devices.</span>
+          </div>
+          <div class="seg" id="statTabGroup">
+            <button class="btn active" type="button" data-sbucket="super">Super</button>
+            <button class="btn" type="button" data-sbucket="deep">Deep</button>
+            <button class="btn" type="button" data-sbucket="low">Low</button>
+            <button class="btn" type="button" data-sbucket="medium">Medium</button>
+            <button class="btn" type="button" data-sbucket="high">High</button>
+          </div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
       </div>
 
       <div class="setting">
@@ -512,6 +573,8 @@
     let visibleLimit = 12;
     let searchQuery = "";
     let listFilter = "all";
+    let statBucket = "super";
+    let liveStats = null;
     let showSettings = false;
     let imgMode = false;
     let pendingItems = [];
@@ -941,6 +1004,92 @@
         )
       );
     }
+    const BUCKET_META = {
+      super: { label: "Meebo Super", rpmCap: 10, tpmCap: 250000, rpdCap: 500, reset: "3:00 AM EST" },
+      deep: { label: "Deep Think", rpmCap: 10, tpmCap: 250000, rpdCap: 50, reset: "3:00 AM EST" },
+      low: { label: "Meebo Low", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
+      medium: { label: "Meebo Medium", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
+      high: { label: "Meebo High", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
+    };
+
+    function makeStatCard(title, usedLabel, bins, maxVal, footLeft, footRight) {
+      const card = el("div", "stat-card");
+      const top = el("div", "stat-top");
+      top.append(el("span", "stat-title", title), el("span", "stat-used", usedLabel));
+      const bars = el("div", "spark-bars");
+      const safeMax = Math.max(1, maxVal, ...bins);
+      bins.forEach((v) => {
+        const bar = el("div", "spark-bar");
+        bar.style.height = Math.max(6, Math.round((v / safeMax) * 100)) + "%";
+        bars.append(bar);
+      });
+      const foot = el("div", "stat-foot");
+      foot.append(el("span", "", footLeft), el("span", "", footRight));
+      card.append(top, bars, foot);
+      return card;
+    }
+
+    function drawStats() {
+      statsGrid.innerHTML = "";
+      const meta = BUCKET_META[statBucket] || BUCKET_META.super;
+      const b = liveStats?.[statBucket] || {
+        rpm: 0,
+        tpm: 0,
+        rpd: 0,
+        tpd: 0,
+        bins: Array(12).fill(0),
+        tokBins: Array(12).fill(0),
+      };
+
+      const rpmUsed = b.rpm + " / " + meta.rpmCap + " used";
+      const tpmUsed = b.tpm.toLocaleString() + " used";
+      const rpdUsed = b.rpd + " / " + meta.rpdCap + " used";
+      const rpdBins = Array.from({ length: 12 }, (_, i) =>
+        Math.round((b.rpd * (i + 1)) / 12)
+      );
+
+      statsGrid.append(
+        makeStatCard("RPM (last 60s)", rpmUsed, b.bins, meta.rpmCap, "60s ago", "Now"),
+        makeStatCard("TPM (last 60s)", tpmUsed, b.tokBins, meta.tpmCap, "60s ago", "Now"),
+        makeStatCard("RPD (today)", rpdUsed, rpdBins, meta.rpdCap, b.tpd.toLocaleString() + " tok today", meta.reset)
+      );
+    }
+
+    async function pollStats() {
+      if (!showSettings) return;
+      if (!passInput.value) {
+        statsSub.textContent = "Enter Super password above to sync RPM, TPM & RPD across all devices.";
+        drawStats();
+        return;
+      }
+      try {
+        const r = await fetch(WORKER + "?stats=1", {
+          headers: { "X-Meebo-Pass": passInput.value },
+        });
+        const d = await r.json();
+        if (d.ok && d.stats) {
+          liveStats = d.stats;
+          const nowStr = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          });
+          statsSub.textContent = "Live across all devices · updates every 5s (" + nowStr + ")";
+          if (typeof d.stats.super?.rpd === "number") {
+            const today = pacificDateKey();
+            localStorage.setItem(SUPER_DAY_KEY, JSON.stringify({ day: today, used: d.stats.super.rpd }));
+            paintQuota();
+          }
+          drawStats();
+        } else {
+          statsSub.textContent = d.error || "Unable to load stats.";
+        }
+      } catch {
+        statsSub.textContent = "Offline — showing cached/zero stats.";
+      }
+    }
+
+    setInterval(pollStats, 5000);
 
     function pacificDateKey() {
       return new Intl.DateTimeFormat("en-CA", {
@@ -1003,8 +1152,8 @@
       deepBtn.setAttribute("aria-pressed", String(superMode && deepThink));
       deepBtn.textContent = superMode && deepThink ? "On" : "Off";
       deepSub.textContent = superMode
-        ? "Uses Gemini 3.5 Pro for complex reasoning and code (stricter daily cap)."
-        : "Turn on Meebo Super to unlock Gemini 3.5 Pro reasoning.";
+        ? "Uses Gemini 3.5 Flash for deeper reasoning and code (separate daily cap)."
+        : "Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.";
 
       bgBtn.classList.toggle("active", dynamicBg);
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
@@ -1028,9 +1177,13 @@
         btn.classList.toggle("active", btn.dataset.filter === listFilter);
       });
 
-      paintQuota();
-    }
+      statTabGroup.querySelectorAll("[data-sbucket]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sbucket === statBucket);
+      });
 
+      paintQuota();
+      drawStats();
+    }
     function getSuperHits() {
       const cutoff = Date.now() - 60000;
       try {
@@ -1077,6 +1230,7 @@
     }
 
     setInterval(paintCooldown, 100);
+
     function resizeComposer() {
       m.style.height = "auto";
       m.style.height = Math.min(m.scrollHeight, 150) + "px";
@@ -1115,7 +1269,12 @@
     };
 
     menuBtn.onclick = () => sidebar.classList.toggle("closed");
-    tabSet.onclick = () => { showSettings = !showSettings; syncUI(); paintCooldown(); };
+    tabSet.onclick = () => {
+      showSettings = !showSettings;
+      syncUI();
+      paintCooldown();
+      if (showSettings) pollStats();
+    };
     imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); paintCooldown(); m.focus(); };
     attachBtn.onclick = () => filePick.click();
 
@@ -1128,10 +1287,22 @@
       drawSaved();
     };
 
-    passInput.oninput = () => sessionStorage.setItem("meebo_super_pass", passInput.value);
+    statTabGroup.onclick = (e) => {
+      const bval = e.target.dataset?.sbucket;
+      if (!bval) return;
+      statBucket = bval;
+      syncUI();
+    };
+
+    passInput.oninput = () => {
+      sessionStorage.setItem("meebo_super_pass", passInput.value);
+      if (showSettings) pollStats();
+    };
+
     superBtn.onclick = () => {
       superMode = !superMode;
       sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
+      if (superMode) statBucket = "super";
       syncUI();
       paintCooldown();
     };
@@ -1140,6 +1311,7 @@
       if (!superMode) return;
       deepThink = !deepThink;
       sessionStorage.setItem("meebo_deep_on", deepThink ? "1" : "0");
+      if (deepThink) statBucket = "deep";
       syncUI();
     };
 
