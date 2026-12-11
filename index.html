@@ -290,6 +290,7 @@
       border-radius: 16px;
       padding: 14px 16px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .setting.col { flex-direction: column; align-items: stretch; }
     .setting.muted { opacity: 0.48; }
@@ -320,6 +321,7 @@
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
       margin-top: 4px;
+      align-items: start;
     }
     .stat-card {
       background: #0b0e0c;
@@ -328,7 +330,7 @@
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
     .stat-top {
       display: flex;
@@ -339,20 +341,7 @@
     }
     .stat-title { color: #9cb0a3; font-weight: 600; }
     .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .spark-bars {
-      height: 36px;
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      padding-top: 4px;
-    }
-    .spark-bar {
-      flex: 1;
-      background: linear-gradient(180deg, #34d399, #14532d);
-      border-radius: 3px 3px 0 0;
-      min-height: 2px;
-      transition: height 0.25s ease;
-    }
+    .line-chart { width: 100%; height: 64px; display: block; overflow: visible; }
     .stat-foot {
       display: flex;
       justify-content: space-between;
@@ -1012,20 +1001,90 @@
       high: { label: "Meebo High", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
     };
 
-    function makeStatCard(title, usedLabel, bins, maxVal, footLeft, footRight) {
+    let chartSeq = 0;
+
+    function makeLineGraph(bins) {
+      const ns = "http://" + "www.w3.org" + "/2000/svg";
+      const W = 200;
+      const H = 64;
+      const pad = 6;
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("class", "line-chart");
+
+      const gradId = "g_" + (++chartSeq);
+      const defs = document.createElementNS(ns, "defs");
+      const grad = document.createElementNS(ns, "linearGradient");
+      grad.setAttribute("id", gradId);
+      grad.setAttribute("x1", "0");
+      grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "0");
+      grad.setAttribute("y2", "1");
+
+      const s1 = document.createElementNS(ns, "stop");
+      s1.setAttribute("offset", "0%");
+      s1.setAttribute("stop-color", "#34d399");
+      s1.setAttribute("stop-opacity", "0.35");
+
+      const s2 = document.createElementNS(ns, "stop");
+      s2.setAttribute("offset", "100%");
+      s2.setAttribute("stop-color", "#34d399");
+      s2.setAttribute("stop-opacity", "0.0");
+
+      grad.append(s1, s2);
+      defs.append(grad);
+      svg.append(defs);
+
+      const grid = document.createElementNS(ns, "line");
+      grid.setAttribute("x1", "0");
+      grid.setAttribute("x2", String(W));
+      grid.setAttribute("y1", String(H - pad));
+      grid.setAttribute("y2", String(H - pad));
+      grid.setAttribute("stroke", "#222b25");
+      grid.setAttribute("stroke-width", "1");
+      svg.append(grid);
+
+      const safeMax = Math.max(1, ...bins);
+      const pts = bins.map((v, i) => {
+        const x = (i / Math.max(1, bins.length - 1)) * W;
+        const y = H - pad - (v / safeMax) * (H - pad * 2);
+        return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+      });
+
+      const lineStr = pts.map((p) => p[0] + "," + p[1]).join(" ");
+      const areaStr = "0," + (H - pad) + " " + lineStr + " " + W + "," + (H - pad);
+
+      const area = document.createElementNS(ns, "polygon");
+      area.setAttribute("points", areaStr);
+      area.setAttribute("fill", "url(#" + gradId + ")");
+
+      const line = document.createElementNS(ns, "polyline");
+      line.setAttribute("points", lineStr);
+      line.setAttribute("fill", "none");
+      line.setAttribute("stroke", "#34d399");
+      line.setAttribute("stroke-width", "2.2");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("stroke-linejoin", "round");
+
+      const last = pts[pts.length - 1];
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", String(last[0]));
+      dot.setAttribute("cy", String(last[1]));
+      dot.setAttribute("r", "3");
+      dot.setAttribute("fill", "#bbf7d0");
+
+      svg.append(area, line, dot);
+      return svg;
+    }
+
+    function makeStatCard(title, usedLabel, bins, footLeft, footRight) {
       const card = el("div", "stat-card");
       const top = el("div", "stat-top");
       top.append(el("span", "stat-title", title), el("span", "stat-used", usedLabel));
-      const bars = el("div", "spark-bars");
-      const safeMax = Math.max(1, maxVal, ...bins);
-      bins.forEach((v) => {
-        const bar = el("div", "spark-bar");
-        bar.style.height = Math.max(6, Math.round((v / safeMax) * 100)) + "%";
-        bars.append(bar);
-      });
       const foot = el("div", "stat-foot");
       foot.append(el("span", "", footLeft), el("span", "", footRight));
-      card.append(top, bars, foot);
+      card.append(top, makeLineGraph(bins), foot);
       return card;
     }
 
@@ -1049,9 +1108,9 @@
       );
 
       statsGrid.append(
-        makeStatCard("RPM (last 60s)", rpmUsed, b.bins, meta.rpmCap, "60s ago", "Now"),
-        makeStatCard("TPM (last 60s)", tpmUsed, b.tokBins, meta.tpmCap, "60s ago", "Now"),
-        makeStatCard("RPD (today)", rpdUsed, rpdBins, meta.rpdCap, b.tpd.toLocaleString() + " tok today", meta.reset)
+        makeStatCard("RPM (last 60s)", rpmUsed, b.bins, "60s ago", "Now"),
+        makeStatCard("TPM (last 60s)", tpmUsed, b.tokBins, "60s ago", "Now"),
+        makeStatCard("RPD (today)", rpdUsed, rpdBins, b.tpd.toLocaleString() + " tok today", meta.reset)
       );
     }
 
