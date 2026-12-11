@@ -183,9 +183,17 @@
       gap: 8px;
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    .md-body { display: flex; flex-direction: column; gap: 6px; white-space: normal; }
+    .md-body { display: flex; flex-direction: column; gap: 8px; white-space: normal; }
     .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
     .md-body p { margin: 0; }
+    .md-body p.main-answer {
+      background: rgba(16, 185, 129, 0.11);
+      border-left: 3px solid #34d399;
+      border-radius: 4px 12px 12px 4px;
+      padding: 10px 14px;
+      color: #f0fdf4;
+      font-weight: 500;
+    }
     .md-body ul, .md-body ol { margin: 2px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
     .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: #a7f3d0; }
     .overline { text-decoration: overline; }
@@ -201,7 +209,8 @@
     }
     .regen-btn:hover { color: #e2eae4; border-color: #34d399; }
     .cap-note { font-size: 0.76rem; color: #9cb0a3; }
-    .gen-img { max-width: min(360px, 100%); border-radius: 16px; border: 1px solid #2c3830; }
+    .gen-img, .gen-vid { max-width: min(420px, 100%); border-radius: 16px; border: 1px solid #2c3830; background: #0b0e0c; }
+    .gen-audio { width: min(380px, 100%); height: 38px; border-radius: 999px; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; }
     .thumb-box {
       position: relative;
@@ -425,12 +434,7 @@
     .dyn-temp { font-size: 2rem; font-weight: 700; line-height: 1.1; }
     .dyn-clock { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .dyn-meta { position: relative; z-index: 1; font-size: 0.82rem; opacity: 0.9; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-    .stats-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .stats-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .stat-card {
       flex: 1 1 200px;
       min-width: 0;
@@ -442,30 +446,11 @@
       flex-direction: column;
       gap: 8px;
     }
-    .stat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 0.8rem;
-    }
+    .stat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.8rem; }
     .stat-title { color: #9cb0a3; font-weight: 600; }
     .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .line-chart {
-      width: 100%;
-      height: 64px;
-      flex: 0 0 64px;
-      display: block;
-      overflow: hidden;
-    }
-    .stat-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
-      color: #9cb0a3;
-    }
+    .line-chart { width: 100%; height: 64px; flex: 0 0 64px; display: block; overflow: hidden; }
+    .stat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; color: #9cb0a3; }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
@@ -599,7 +584,7 @@
       <div class="setting muted" id="deepSetting">
         <div>
           <strong>Deep Think (Super only)</strong>
-          <span class="sub" id="deepSub">Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.</span>
+          <span class="sub" id="deepSub">Turn on Meebo Super to unlock deeper reasoning.</span>
         </div>
         <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
       </div>
@@ -640,7 +625,7 @@
       <div class="setting">
         <div>
           <strong>Dynamic replies</strong>
-          <span class="sub">Displays animated weather, time &amp; themed cards inside Meebo's replies.</span>
+          <span class="sub">Shows live weather, clock, timer, coin &amp; dice cards only when explicitly requested.</span>
         </div>
         <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
@@ -661,6 +646,7 @@
         </div>
         <div class="stats-grid" id="statsGrid"></div>
       </div>
+
       <div class="setting">
         <div>
           <strong>Riddle mode</strong>
@@ -721,6 +707,8 @@
             <button id="attachBtn" class="btn" type="button">+ Media</button>
             <button id="screenBtn" class="btn" type="button" aria-pressed="false">Screen</button>
             <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
+            <button id="audioModeBtn" class="btn" type="button" aria-pressed="false">Audio</button>
+            <button id="vidModeBtn" class="btn" type="button" aria-pressed="false">Video</button>
             <span id="attachStatus" class="chip"></span>
           </div>
           <button id="send" class="btn active" type="submit">Send</button>
@@ -767,7 +755,7 @@
     let statBucket = "super";
     let liveStats = null;
     let showSettings = false;
-    let imgMode = false;
+    let mediaMode = null; // null | "image" | "audio" | "video"
     let pendingItems = [];
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
@@ -806,14 +794,8 @@
         if (raw && typeof raw === "object" && typeof raw.count === "number") return raw;
       } catch {}
       return {
-        count: 0,
-        lowerMsgs: 0,
-        noEndPunct: 0,
-        exclaimMsgs: 0,
-        emojiMsgs: 0,
-        totalWords: 0,
-        vocab: {},
-        samples: [],
+        count: 0, lowerMsgs: 0, noEndPunct: 0, exclaimMsgs: 0,
+        emojiMsgs: 0, totalWords: 0, vocab: {}, samples: [],
       };
     }
 
@@ -900,17 +882,10 @@
         rules.push("naturally echo user vocabulary like: " + topWords.join(", "));
       }
 
-      const intensity =
-        pct < 35
-          ? "Subtly start adopting"
-          : pct < 75
-            ? "Moderately mirror"
-            : "Strongly mirror";
-
-      const samplePart =
-        d.samples && d.samples.length
-          ? ' Recent user message style examples: "' + d.samples.slice(-3).join('" | "') + '".'
-          : "";
+      const intensity = pct < 35 ? "Subtly start adopting" : pct < 75 ? "Moderately mirror" : "Strongly mirror";
+      const samplePart = d.samples && d.samples.length
+        ? ' Recent user message style examples: "' + d.samples.slice(-3).join('" | "') + '".'
+        : "";
 
       const prompt = rules.length
         ? intensity + " the user's texting habits (" + pct + "% synced): " + rules.join("; ") + "." + samplePart
@@ -939,13 +914,14 @@
         info.traits.forEach((t) => syncTags.append(el("span", "sync-tag", t)));
       }
     }
+
     const save = () => {
       try {
         localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 40)));
       } catch {
         const trimmed = convos.slice(0, 20).map((c) => ({
           ...c,
-          messages: c.messages.map(({ previews, ...rest }) => rest),
+          messages: c.messages.map(({ previews, audio, video, ...rest }) => rest),
         }));
         localStorage.setItem(STORE, JSON.stringify(trimmed));
       }
@@ -1050,6 +1026,7 @@
         : { type: "file", src: "", name: file.name };
       return { kind: "bin", file: bin, preview };
     }
+
     function renderPreviewStrip(container, previews, onRemove) {
       container.innerHTML = "";
       if (!previews || !previews.length) {
@@ -1064,9 +1041,7 @@
           img.src = p.src;
           img.alt = p.name || "attachment";
           box.append(img);
-          if (p.type === "video") {
-            box.append(el("span", "thumb-badge", "▶ Video"));
-          }
+          if (p.type === "video") box.append(el("span", "thumb-badge", "▶ Video"));
           if (onRemove) {
             const x = el("button", "thumb-x", "×");
             x.type = "button";
@@ -1147,6 +1122,7 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
     async function downloadCode(code, header, btn) {
       const { filename, ext } = parseFileMeta(header);
       const prevLabel = btn ? btn.textContent : "Download";
@@ -1247,6 +1223,7 @@
       }
       return out;
     }
+
     function buildPreviewDoc(code, ext) {
       if (ext === "css") {
         return (
@@ -1274,6 +1251,7 @@
       const fx = el("div", "dyn-fx");
       card.append(fx);
 
+      let iv = null;
       if (w.type === "weather") {
         const c = Number(w.code || 0);
         const isSnow = [71, 73, 75, 77, 85, 86].includes(c);
@@ -1301,6 +1279,14 @@
           el("span", "", w.place || "")
         );
         card.append(top, meta);
+        const tick = () => {
+          if (!card.isConnected && iv) return clearInterval(iv);
+          const now = new Date();
+          const clk = card.querySelector(".dyn-clock");
+          if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
+        };
+        tick();
+        iv = setInterval(tick, 1000);
       } else if (w.type === "clock") {
         card.classList.add("sky-clear", "night");
         const top = el("div", "dyn-top");
@@ -1308,21 +1294,52 @@
         const meta = el("div", "dyn-meta");
         meta.append(el("span", "dyn-date", ""));
         card.append(top, meta);
+        const tick = () => {
+          if (!card.isConnected && iv) return clearInterval(iv);
+          const now = new Date();
+          const clk = card.querySelector(".dyn-clock");
+          const dt = card.querySelector(".dyn-date");
+          if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
+          if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
+        };
+        tick();
+        iv = setInterval(tick, 1000);
+      } else if (w.type === "timer") {
+        let rem = Math.max(1, Number(w.seconds || 60));
+        let running = true;
+        const top = el("div", "dyn-top");
+        const disp = el("span", "dyn-clock", "");
+        const ctrl = el("div", "cactions");
+        const tog = el("button", "btn", "Pause");
+        tog.type = "button";
+        const rst = el("button", "btn", "Reset");
+        rst.type = "button";
+        tog.onclick = () => { running = !running; tog.textContent = running ? "Pause" : "Resume"; };
+        rst.onclick = () => { rem = Math.max(1, Number(w.seconds || 60)); running = true; tog.textContent = "Pause"; paint(); };
+        ctrl.append(tog, rst);
+        top.append(disp, ctrl);
+        card.append(top, el("div", "dyn-meta", "Countdown Timer"));
+        const fmt = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+        const paint = () => { disp.textContent = rem > 0 ? fmt(rem) : "Time's up!"; };
+        paint();
+        iv = setInterval(() => {
+          if (!card.isConnected) return clearInterval(iv);
+          if (running && rem > 0) { rem -= 1; paint(); }
+        }, 1000);
+      } else if (w.type === "coin") {
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-temp", w.result === "Heads" ? "🪙 Heads" : "🪙 Tails"), el("span", "sub", "Coin Flip"));
+        card.append(top);
+      } else if (w.type === "dice") {
+        const top = el("div", "dyn-top");
+        top.append(el("span", "dyn-temp", "🎲 " + w.total), el("span", "sub", w.notation || "Dice Roll"));
+        const meta = el("div", "dyn-meta");
+        meta.append(el("span", "", "Rolls: " + (w.rolls || []).join(", ")));
+        card.append(top, meta);
       }
-
-      let iv = null;
-      const tick = () => {
-        if (!card.isConnected && iv) return clearInterval(iv);
-        const now = new Date();
-        const clk = card.querySelector(".dyn-clock");
-        const dt = card.querySelector(".dyn-date");
-        if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
-        if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
-      };
-      tick();
-      iv = setInterval(tick, 1000);
       return card;
     }
+
     function cleanLatex(s) {
       return s
         .replace(/\$\$([\s\S]+?)\$\$/g, "$1")
@@ -1362,11 +1379,12 @@
       return out;
     }
 
-    function renderFormattedBlock(rawText) {
+    function renderFormattedBlock(rawText, highlightFirstAnswer = false) {
       const wrap = el("div", "md-body");
       const lines = String(rawText || "").split("\n");
       let listEl = null;
       let listTag = "";
+      let firstParaDone = false;
 
       const flushList = () => {
         if (listEl) { wrap.append(listEl); listEl = null; listTag = ""; }
@@ -1394,6 +1412,10 @@
         } else {
           flushList();
           const p = el("p");
+          if (highlightFirstAnswer && !firstParaDone && t.length > 0) {
+            p.classList.add("main-answer");
+            firstParaDone = true;
+          }
           p.innerHTML = formatInline(t);
           wrap.append(p);
         }
@@ -1401,16 +1423,19 @@
       flushList();
       return wrap;
     }
-    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
+
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null, audio = "", video = "") {
       box.innerHTML = "";
       const wNode = renderWidget(widget);
       if (wNode) box.append(wNode);
 
       const parts = splitFences(txt);
+      let highlightedMain = false;
 
       for (const part of parts) {
         if (part.type === "text" && part.text) {
-          box.append(renderFormattedBlock(part.text));
+          box.append(renderFormattedBlock(part.text, !highlightedMain));
+          highlightedMain = true;
         } else if (part.type === "code") {
           const meta = parseFileMeta(part.lang);
           const card = el("div", "card");
@@ -1460,12 +1485,27 @@
         }
       }
 
-      if (!box.childNodes.length && !image) box.append(el("div", "", txt));
+      if (!box.childNodes.length && !image && !audio && !video) box.append(el("div", "", txt));
       if (image) {
         const pic = el("img", "gen-img");
         pic.src = image;
         pic.alt = "Meebo picture";
         box.append(pic);
+      }
+      if (audio) {
+        const aud = document.createElement("audio");
+        aud.className = "gen-audio";
+        aud.controls = true;
+        aud.src = audio;
+        box.append(aud);
+      }
+      if (video) {
+        const vid = document.createElement("video");
+        vid.className = "gen-vid";
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.src = video;
+        box.append(vid);
       }
 
       if (truncated || canRegen) {
@@ -1480,6 +1520,7 @@
         box.append(foot);
       }
     }
+
     function setThinking(box) {
       box.innerHTML = "";
       const wrap = el("div", "thinking");
@@ -1499,10 +1540,10 @@
       return box;
     }
 
-    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null) => {
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null, audio = "", video = "") => {
       const div = el("div", "msg " + who);
       if (who === "bot") {
-        renderBot(div, txt, truncated, image, canRegen, widget);
+        renderBot(div, txt, truncated, image, canRegen, widget, audio, video);
       } else {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
@@ -1567,6 +1608,7 @@
           drawChat();
           drawSaved();
         };
+
         const ren = el("button", "icon-btn");
         ren.type = "button";
         ren.title = "Rename";
@@ -1603,7 +1645,7 @@
         const hero = el("div", "hero");
         const h2 = el("h2");
         h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop media, or share your screen."));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, generate audio/video, or share your screen."));
         log.append(hero);
         return;
       }
@@ -1630,7 +1672,9 @@
           x.image || "",
           x.previews || null,
           isLastBot,
-          x.widget || null
+          x.widget || null,
+          x.audio || "",
+          x.video || ""
         );
       });
     }
@@ -1733,20 +1777,14 @@
       statsGrid.innerHTML = "";
       const meta = BUCKET_META[statBucket] || BUCKET_META.super;
       const b = liveStats?.[statBucket] || {
-        rpm: 0,
-        tpm: 0,
-        rpd: 0,
-        tpd: 0,
-        bins: Array(12).fill(0),
-        tokBins: Array(12).fill(0),
+        rpm: 0, tpm: 0, rpd: 0, tpd: 0,
+        bins: Array(12).fill(0), tokBins: Array(12).fill(0),
       };
 
       const rpmUsed = b.rpm + " / " + meta.rpmCap + " used";
       const tpmUsed = b.tpm.toLocaleString() + " used";
       const rpdUsed = b.rpd + " / " + meta.rpdCap + " used";
-      const rpdBins = Array.from({ length: 12 }, (_, i) =>
-        Math.round((b.rpd * (i + 1)) / 12)
-      );
+      const rpdBins = Array.from({ length: 12 }, (_, i) => Math.round((b.rpd * (i + 1)) / 12));
 
       statsGrid.append(
         makeStatCard("RPM (last 60s)", rpmUsed, b.bins, "60s ago", "Now"),
@@ -1754,6 +1792,7 @@
         makeStatCard("RPD (today)", rpdUsed, rpdBins, b.tpd.toLocaleString() + " tok today", meta.reset)
       );
     }
+
     async function pollStats() {
       if (!showSettings) return;
       if (!passInput.value) {
@@ -1769,9 +1808,7 @@
         if (d.ok && d.stats) {
           liveStats = d.stats;
           const nowStr = new Date().toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit",
           });
           statsSub.textContent = "Live across all devices · updates every 5s (" + nowStr + ")";
           if (typeof d.stats.super?.rpd === "number") {
@@ -1793,9 +1830,7 @@
     function pacificDateKey() {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/Los_Angeles",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
+        year: "numeric", month: "2-digit", day: "2-digit",
       }).format(new Date());
     }
 
@@ -1846,13 +1881,24 @@
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
       tabSet.textContent = showSettings ? "Back to chat" : "Settings";
-      imgModeBtn.classList.toggle("active", imgMode);
-      imgModeBtn.setAttribute("aria-pressed", String(imgMode));
-      m.placeholder = imgMode
-        ? "Describe a simple picture..."
-        : superMode
-          ? "Ask Meebo Super..."
-          : "Ask Meebo...";
+
+      imgModeBtn.classList.toggle("active", mediaMode === "image");
+      imgModeBtn.setAttribute("aria-pressed", String(mediaMode === "image"));
+      audioModeBtn.classList.toggle("active", mediaMode === "audio");
+      audioModeBtn.setAttribute("aria-pressed", String(mediaMode === "audio"));
+      vidModeBtn.classList.toggle("active", mediaMode === "video");
+      vidModeBtn.setAttribute("aria-pressed", String(mediaMode === "video"));
+
+      m.placeholder =
+        mediaMode === "image"
+          ? "Describe a picture to generate..."
+          : mediaMode === "audio"
+            ? "Write text to speak out loud..."
+            : mediaMode === "video"
+              ? "Describe a short video clip..."
+              : superMode
+                ? "Ask Meebo Super..."
+                : "Ask Meebo...";
 
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
@@ -1863,8 +1909,8 @@
       deepBtn.setAttribute("aria-pressed", String(superMode && deepThink));
       deepBtn.textContent = superMode && deepThink ? "On" : "Off";
       deepSub.textContent = superMode
-        ? "Uses Gemini 3.5 Flash for deeper reasoning and code (separate daily cap)."
-        : "Turn on Meebo Super to unlock Gemini 3.5 Flash reasoning.";
+        ? "Uses deeper reasoning for complex prompts and code (separate daily cap)."
+        : "Turn on Meebo Super to unlock deeper reasoning.";
 
       bgBtn.classList.toggle("active", dynamicBg);
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
@@ -1932,8 +1978,9 @@
       hits.push(Date.now());
       localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
     }
+
     function paintCooldown() {
-      const activeCool = superMode && !imgMode && !showSettings;
+      const activeCool = superMode && !mediaMode && !showSettings;
       const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
       coolWrap.classList.toggle("hidden", ms <= 0);
       if (ms > 0) {
@@ -2005,7 +2052,16 @@
       paintCooldown();
       if (showSettings) pollStats();
     };
-    imgModeBtn.onclick = () => { imgMode = !imgMode; syncUI(); paintCooldown(); m.focus(); };
+
+    const toggleMediaMode = (mode) => {
+      mediaMode = mediaMode === mode ? null : mode;
+      syncUI();
+      paintCooldown();
+      m.focus();
+    };
+    imgModeBtn.onclick = () => toggleMediaMode("image");
+    audioModeBtn.onclick = () => toggleMediaMode("audio");
+    vidModeBtn.onclick = () => toggleMediaMode("video");
     attachBtn.onclick = () => filePick.click();
 
     searchBox.oninput = () => { searchQuery = searchBox.value; drawSaved(); };
@@ -2054,6 +2110,7 @@
       dynamicReplies = !dynamicReplies;
       localStorage.setItem(DYN_REPLY_KEY, dynamicReplies ? "1" : "0");
       syncUI();
+      drawChat();
     };
 
     syncBtn.onclick = () => {
@@ -2107,6 +2164,7 @@
       drawSaved();
       m.focus();
     };
+
     riddleBtn.onclick = () => {
       riddleMode = !riddleMode;
       localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
@@ -2183,7 +2241,59 @@
         preview: { type: "image", src: thumbUrl, name: "Screen snapshot" },
       };
     }
-    async function requestReply(c, waitBox, promptForAI, files = [], wantImage = false) {
+
+    function makeFallbackCanvasVideo(promptText) {
+      return new Promise((resolve) => {
+        if (typeof MediaRecorder === "undefined") return resolve("");
+        const canvas = document.createElement("canvas");
+        canvas.width = 480;
+        canvas.height = 270;
+        const ctx = canvas.getContext("2d");
+        const stream = canvas.captureStream(24);
+        let chunks = [];
+        let rec;
+        try {
+          rec = new MediaRecorder(stream, { mimeType: "video/webm" });
+        } catch {
+          return resolve("");
+        }
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(blob);
+        };
+        rec.start();
+        let frame = 0;
+        const maxFrames = 60; // ~2.5s
+        const drawFrame = () => {
+          const t = frame / maxFrames;
+          ctx.fillStyle = "#0b0e0c";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          const r = 36 + Math.sin(t * Math.PI * 2) * 14;
+          const x = 80 + t * (canvas.width - 160);
+          const y = canvas.height / 2 + Math.cos(t * Math.PI * 4) * 28;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(52, 211, 153, 0.75)";
+          ctx.fill();
+          ctx.fillStyle = "#e2eae4";
+          ctx.font = "600 15px system-ui, sans-serif";
+          ctx.fillText(String(promptText || "Meebo Clip").slice(0, 44), 20, 32);
+          frame += 1;
+          if (frame <= maxFrames) {
+            requestAnimationFrame(drawFrame);
+          } else {
+            rec.stop();
+          }
+        };
+        requestAnimationFrame(drawFrame);
+      });
+    }
+
+    async function requestReply(c, waitBox, promptForAI, files = [], specialMode = null) {
       send.disabled = true;
       setThinking(waitBox);
 
@@ -2194,14 +2304,14 @@
       );
 
       try {
-        if (superMode && !wantImage) {
+        if (superMode && !specialMode) {
           recordSuperHit();
           if (!deepThink) bumpDailySuper(false);
           paintCooldown();
         }
 
-        const payload = wantImage
-          ? { mode: "image", prompt: promptForAI }
+        const payload = specialMode
+          ? { mode: specialMode, prompt: promptForAI }
           : {
               messages: sliceForAI,
               riddleMode,
@@ -2224,16 +2334,33 @@
         });
         const d = await r.json();
         if (d.rateLimited) bumpDailySuper(true);
-        const reply = d.reply || d.error || "No reply.";
+
+        let audioSrc = d.audio || "";
+        let videoSrc = d.video || "";
+        let reply = d.reply || d.error || "No reply.";
+
+        if (specialMode === "audio" && !audioSrc && "speechSynthesis" in window && promptForAI) {
+          const utter = new SpeechSynthesisUtterance(promptForAI);
+          window.speechSynthesis.speak(utter);
+          reply = "Spoke that out loud using your browser voice.";
+        }
+
+        if (specialMode === "video" && !videoSrc) {
+          videoSrc = await makeFallbackCanvasVideo(promptForAI);
+          if (videoSrc) reply = "Generated a preview motion clip for: " + promptForAI;
+        }
+
         const truncated = Boolean(d.truncated);
-        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null);
-        if (d.reply || d.image) {
+        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null, audioSrc, videoSrc);
+        if (d.reply || d.image || audioSrc || videoSrc) {
           c.messages.push({
             role: "assistant",
             content: reply,
             truncated,
-            wasImage: Boolean(d.image),
+            wasMode: specialMode || null,
             widget: d.widget || null,
+            audio: audioSrc,
+            video: videoSrc,
           });
           save();
         }
@@ -2250,29 +2377,34 @@
       const c = active();
       if (!c || send.disabled) return;
       const last = c.messages[c.messages.length - 1];
-      const wasImage = Boolean(last && last.role !== "user" && last.wasImage);
+      const prevMode = last && last.role !== "user" ? (last.wasMode || null) : null;
       if (last && last.role !== "user") c.messages.pop();
 
       const lastUser = [...c.messages].reverse().find((msg) => msg.role === "user");
       if (!lastUser) return;
 
-      if (superMode && !wasImage && getSuperCooldown().ms > 0) {
+      if (superMode && !prevMode && getSuperCooldown().ms > 0) {
         paintCooldown();
         return;
       }
 
       save();
-      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], wasImage);
+      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], prevMode);
     }
 
     f.onsubmit = async (e) => {
       e.preventDefault();
       const rawText = m.value.trim();
-      const wantImage = imgMode || rawText.startsWith("/img ");
-      const txt = rawText.startsWith("/img ") ? rawText.slice(5).trim() : rawText;
+      let specialMode = mediaMode;
+      let txt = rawText;
+
+      if (rawText.startsWith("/img ")) { specialMode = "image"; txt = rawText.slice(5).trim(); }
+      else if (rawText.startsWith("/audio ")) { specialMode = "audio"; txt = rawText.slice(7).trim(); }
+      else if (rawText.startsWith("/vid ")) { specialMode = "video"; txt = rawText.slice(5).trim(); }
+
       if (!txt && !pendingItems.length && !screenStream) return;
 
-      if (superMode && !wantImage && getSuperCooldown().ms > 0) {
+      if (superMode && !specialMode && getSuperCooldown().ms > 0) {
         paintCooldown();
         return;
       }
@@ -2292,10 +2424,10 @@
         .join("");
       const previews = items.map((it) => it.preview);
 
-      if (!wantImage && screenStream) {
+      if (!specialMode && screenStream) {
         const snap = snapScreenFrame();
-        files.push(snap.file);
-        }
+        if (snap) files.push(snap.file);
+      }
 
       let c = active();
       if (!c) {
@@ -2310,15 +2442,15 @@
         drawChat();
       }
 
-      if (superMode && !wantImage) c.hasSuper = true;
-      if (previews.length || wantImage) c.hasMedia = true;
+      if (superMode && !specialMode) c.hasSuper = true;
+      if (previews.length || specialMode) c.hasMedia = true;
 
       document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
 
       const shown = txt || (previews.length ? "" : "Sent");
-      const promptForAI = wantImage ? txt : (txt || "What's on my screen?") + textNote;
+      const promptForAI = specialMode ? txt : (txt || "What's on my screen?") + textNote;
 
-      if (txt && !wantImage) recordUserHabit(txt);
+      if (txt && !specialMode) recordUserHabit(txt);
 
       c.messages.push({ role: "user", content: shown, fullPrompt: promptForAI, previews });
       save();
@@ -2326,7 +2458,7 @@
       add(shown, "user", false, "", previews);
       const wait = addThinking();
 
-      await requestReply(c, wait, promptForAI, files, wantImage);
+      await requestReply(c, wait, promptForAI, files, specialMode);
     };
 
     syncUI();
