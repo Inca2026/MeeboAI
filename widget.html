@@ -26,21 +26,26 @@
 
     html, body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    .widget-box {
+    .frame-slot {
       width: 100%;
-      height: 100%;
-      padding: 14px;
+      padding-top: 230px;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .widget-card {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      overflow: hidden;
+      gap: 14px;
     }
 
     .top-bar {
@@ -48,7 +53,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-shrink: 0;
     }
 
     .pill {
@@ -83,51 +87,22 @@
     }
 
     .hero {
-      flex: 1 1 auto;
-      min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-      padding: 4px 2px;
-      overflow: hidden;
+      gap: 5px;
+      padding: 2px 2px;
     }
 
     .greeting {
       color: var(--emerald);
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .subline {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .preview-card {
-      margin-top: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .preview-tag {
-      color: var(--emerald);
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .preview-text {
-      color: var(--text);
       font-size: 12px;
       line-height: 1.35;
     }
@@ -140,7 +115,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex-shrink: 0;
     }
 
     .prompt-preview {
@@ -203,101 +177,33 @@
   </style>
 </head>
 <body>
-  <div class="widget-box">
-    <div class="top-bar">
-      <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="chats-link">Chats</a>
-      <div class="brand">
-        <span class="spark">✦</span>
-        <span>Meebo</span>
-      </div>
-      <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="settings-link">Settings</a>
-    </div>
-
-    <div class="hero">
-      <div class="greeting" id="greeting-text">what's good</div>
-      <div class="subline" id="subline-text">ask meebo anything, drop media, generate images, or share your screen.</div>
-      <div class="preview-card">
-        <div class="preview-tag" id="preset-tag">Quick Preset 1 / 4</div>
-        <div class="preview-text" id="preset-detail">Tap Prompt to switch starter prompts, or tap Send to open Meebo.</div>
-      </div>
-    </div>
-
-    <div class="composer">
-      <div class="prompt-preview" id="prompt-preview">Ask Meebo...</div>
-      <div class="chip-row">
-        <div class="chips-left">
-          <a class="action-chip" href="#cycle" id="cycle-prompt-btn">Prompt</a>
-          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="media-btn">+ Media</a>
-          <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="image-btn">Image</a>
+  <div class="frame-slot">
+    <div class="widget-card">
+      <div class="top-bar">
+        <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="chats-link">Chats</a>
+        <div class="brand">
+          <span class="spark">✦</span>
+          <span>Meebo</span>
         </div>
-        <a class="send-btn" href="https://inca2026.github.io/MeeboAI/" id="send-link">Send</a>
+        <a class="pill" href="https://inca2026.github.io/MeeboAI/" id="settings-link">Settings</a>
+      </div>
+
+      <div class="hero">
+        <div class="greeting">what's good</div>
+        <div class="subline">ask meebo anything, drop media, generate images, or share your screen.</div>
+      </div>
+
+      <div class="composer">
+        <div class="prompt-preview">Ask Meebo...</div>
+        <div class="chip-row">
+          <div class="chips-left">
+            <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="media-btn">+ Media</a>
+            <a class="action-chip" href="https://inca2026.github.io/MeeboAI/" id="image-btn">Image</a>
+          </div>
+          <a class="send-btn" href="https://inca2026.github.io/MeeboAI/" id="send-link">Send</a>
+        </div>
       </div>
     </div>
   </div>
-
-  <script>
-    const BASE_URL = "https://inca2026.github.io/MeeboAI/";
-
-    const quickPrompts = [
-      {
-        tag: "Quick Preset 1 / 4",
-        detail: "Tap Prompt to switch starter prompts, or tap Send to open Meebo.",
-        placeholder: "Ask Meebo...",
-        greeting: "what's good",
-        query: ""
-      },
-      {
-        tag: "Quick Preset 2 / 4",
-        detail: "Summarize notes, outline tasks, or clean up rough drafts.",
-        placeholder: "Ask Meebo: Summarize today's notes",
-        greeting: "what's good",
-        query: "Summarize today's notes"
-      },
-      {
-        tag: "Quick Preset 3 / 4",
-        detail: "Brainstorm quick code snippets, fixes, or project ideas.",
-        placeholder: "Ask Meebo: Quick code idea",
-        greeting: "what's good",
-        query: "Quick code idea"
-      },
-      {
-        tag: "Quick Preset 4 / 4",
-        detail: "Jump straight into Meebo with an image prompt ready.",
-        placeholder: "Ask Meebo: Generate an image idea",
-        greeting: "what's good",
-        query: "Generate an image idea"
-      }
-    ];
-
-    const STORAGE_KEY = "meebo_widget_prompt_idx";
-    let idx = Number(localStorage.getItem(STORAGE_KEY) || "0");
-    if (Number.isNaN(idx) || idx < 0 || idx >= quickPrompts.length) {
-      idx = 0;
-    }
-
-    function buildTargetUrl(promptText) {
-      if (!promptText) return BASE_URL;
-      const sep = BASE_URL.includes("?") ? "&" : "?";
-      return `${BASE_URL}${sep}q=${encodeURIComponent(promptText)}`;
-    }
-
-    function renderWidget() {
-      const current = quickPrompts[idx];
-      document.getElementById("greeting-text").textContent = current.greeting;
-      document.getElementById("preset-tag").textContent = current.tag;
-      document.getElementById("preset-detail").textContent = current.detail;
-      document.getElementById("prompt-preview").textContent = current.placeholder;
-      document.getElementById("send-link").setAttribute("href", buildTargetUrl(current.query));
-    }
-
-    document.getElementById("cycle-prompt-btn").addEventListener("click", function (event) {
-      event.preventDefault();
-      idx = (idx + 1) % quickPrompts.length;
-      localStorage.setItem(STORAGE_KEY, String(idx));
-      renderWidget();
-    });
-
-    renderWidget();
-  </script>
 </body>
 </html>
