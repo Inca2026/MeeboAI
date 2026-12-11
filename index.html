@@ -442,35 +442,13 @@
     .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .left-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip { font-size: 0.78rem; color: #bbf7d0; }
-
-    /* Mobile interface mode (triggered manually via Settings toggle or viewport width) */
-    body.mobile-ui header {
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
-    }
-    body.mobile-ui .brand {
-      gap: 8px;
-      font-size: 1rem;
-    }
-    body.mobile-ui .btn {
-      min-height: 38px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-    }
-    body.mobile-ui .filter-row .btn {
-      min-height: 32px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
-    }
-    body.mobile-ui .icon-btn {
-      width: 34px;
-      height: 34px;
-    }
-    body.mobile-ui .row {
-      padding: 8px 10px;
-    }
-    body.mobile-ui .open {
-      font-size: 0.94rem;
-    }
+    body.mobile-ui header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; }
+    body.mobile-ui .brand { gap: 8px; font-size: 1rem; }
+    body.mobile-ui .btn { min-height: 38px; padding: 8px 14px; font-size: 0.88rem; }
+    body.mobile-ui .filter-row .btn { min-height: 32px; padding: 5px 11px; font-size: 0.8rem; }
+    body.mobile-ui .icon-btn { width: 34px; height: 34px; }
+    body.mobile-ui .row { padding: 8px 10px; }
+    body.mobile-ui .open { font-size: 0.94rem; }
     body.mobile-ui aside {
       position: fixed;
       z-index: 12;
@@ -480,81 +458,25 @@
       padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
     }
-    body.mobile-ui aside:not(.closed) + .drawer-backdrop {
-      display: block;
-    }
-    body.mobile-ui .side-close {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    body.mobile-ui .panel {
-      padding: 8px 12px 16px;
-      gap: 12px;
-    }
-    body.mobile-ui .hero {
-      padding: 16px 4px;
-    }
-    body.mobile-ui .hero h2 {
-      font-size: 1.75rem;
-    }
-    body.mobile-ui .msg {
-      max-width: 94%;
-    }
-    body.mobile-ui .user {
-      padding: 10px 14px;
-      border-radius: 18px 18px 5px 18px;
-    }
-    body.mobile-ui .setting {
-      padding: 14px;
-      border-radius: 14px;
-      flex-direction: column;
-      align-items: stretch;
-    }
-    body.mobile-ui .setting > .seg,
-    body.mobile-ui .setting > button.btn {
-      width: 100%;
-    }
-    body.mobile-ui .setting > .seg .btn,
-    body.mobile-ui .setting > button.btn {
-      flex: 1;
-      text-align: center;
-    }
-    body.mobile-ui .setting input {
-      width: 100%;
-      min-height: 40px;
-      font-size: 16px;
-    }
-    body.mobile-ui .setting textarea,
-    body.mobile-ui .side-search,
-    body.mobile-ui .composer textarea {
-      font-size: 16px;
-    }
-    body.mobile-ui .stat-card {
-      flex: 1 1 100%;
-    }
-    body.mobile-ui .dock {
-      padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
-    }
-    body.mobile-ui .composer {
-      border-radius: 22px;
-      padding: 10px 12px;
-    }
-    body.mobile-ui .tools {
-      gap: 6px;
-    }
-    body.mobile-ui .left-tools .btn {
-      padding: 7px 12px;
-      min-height: 36px;
-      font-size: 0.84rem;
-    }
-    body.mobile-ui #send {
-      padding: 8px 18px;
-      min-height: 38px;
-    }
-    body.mobile-ui .live-frame {
-      height: 240px;
-    }
+    body.mobile-ui aside:not(.closed) + .drawer-backdrop { display: block; }
+    body.mobile-ui .side-close { display: inline-flex; align-items: center; justify-content: center; }
+    body.mobile-ui .panel { padding: 8px 12px 16px; gap: 12px; }
+    body.mobile-ui .hero { padding: 16px 4px; }
+    body.mobile-ui .hero h2 { font-size: 1.75rem; }
+    body.mobile-ui .msg { max-width: 94%; }
+    body.mobile-ui .user { padding: 10px 14px; border-radius: 18px 18px 5px 18px; }
+    body.mobile-ui .setting { padding: 14px; border-radius: 14px; flex-direction: column; align-items: stretch; }
+    body.mobile-ui .setting > .seg, body.mobile-ui .setting > button.btn { width: 100%; }
+    body.mobile-ui .setting > .seg .btn, body.mobile-ui .setting > button.btn { flex: 1; text-align: center; }
+    body.mobile-ui .setting input { width: 100%; min-height: 40px; font-size: 16px; }
+    body.mobile-ui .setting textarea, body.mobile-ui .side-search, body.mobile-ui .composer textarea { font-size: 16px; }
+    body.mobile-ui .stat-card { flex: 1 1 100%; }
+    body.mobile-ui .dock { padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    body.mobile-ui .composer { border-radius: 22px; padding: 10px 12px; }
+    body.mobile-ui .tools { gap: 6px; }
+    body.mobile-ui .left-tools .btn { padding: 7px 12px; min-height: 36px; font-size: 0.84rem; }
+    body.mobile-ui #send { padding: 8px 18px; min-height: 38px; }
+    body.mobile-ui .live-frame { height: 240px; }
     @media (max-width: 700px) {
       aside { position: fixed; z-index: 12; inset: 0 auto 0 0; }
       aside:not(.closed) + .drawer-backdrop { display: block; }
@@ -587,7 +509,6 @@
       </div>
       <button id="tabSet" class="btn" type="button">Settings</button>
     </header>
-
     <div id="log" class="panel"></div>
 
     <div id="settings" class="panel hidden">
@@ -800,9 +721,7 @@
       return window.innerWidth <= 700;
     }
 
-    if (isMobileActive()) {
-      sidebar.classList.add("closed");
-    }
+    if (isMobileActive()) sidebar.classList.add("closed");
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
@@ -1725,7 +1644,6 @@
       settings.classList.toggle("hidden", !showSettings);
       tabSet.classList.toggle("active", showSettings);
       tabSet.textContent = showSettings ? "Back to chat" : "Settings";
-
       imgModeBtn.classList.toggle("active", imgMode);
       imgModeBtn.setAttribute("aria-pressed", String(imgMode));
       m.placeholder = imgMode
@@ -1863,20 +1781,14 @@
     menuBtn.onclick = () => sidebar.classList.toggle("closed");
     closeSideBtn.onclick = () => sidebar.classList.add("closed");
     drawerBackdrop.onclick = () => sidebar.classList.add("closed");
-    window.addEventListener("resize", () => {
-      if (mobilePref === "auto") syncUI();
-    });
+    window.addEventListener("resize", () => { if (mobilePref === "auto") syncUI(); });
 
     mobileGroup.onclick = (e) => {
       const mval = e.target.dataset?.mobile;
       if (!MOBILE_MODES.includes(mval)) return;
       mobilePref = mval;
       localStorage.setItem(MOBILE_KEY, mobilePref);
-      if (isMobileActive()) {
-        sidebar.classList.add("closed");
-      } else {
-        sidebar.classList.remove("closed");
-      }
+      sidebar.classList.toggle("closed", isMobileActive());
       syncUI();
     };
 
@@ -2025,7 +1937,6 @@
           if (!deepThink) bumpDailySuper(false);
           paintCooldown();
         }
-
         const payload = wantImage
           ? { mode: "image", prompt: promptForAI }
           : {
@@ -2038,6 +1949,7 @@
               persona: localStorage.getItem(PERSONA_KEY) || "",
               syncProfile: buildSyncSummary().prompt,
             };
+
         const r = await fetch(WORKER, {
           method: "POST",
           headers: {
