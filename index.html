@@ -183,6 +183,12 @@
       gap: 8px;
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+        .md-body { display: flex; flex-direction: column; gap: 6px; white-space: normal; }
+    .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
+    .md-body p { margin: 0; }
+    .md-body ul, .md-body ol { margin: 2px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+    .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: #a7f3d0; }
+    .overline { text-decoration: overline; }
     .bot-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .regen-btn {
       background: none;
@@ -1316,6 +1322,84 @@
       iv = setInterval(tick, 1000);
       return card;
     }
+        function cleanLatex(s) {
+      return s
+        .replace(/\$\$([\s\S]+?)\$\$/g, "$1")
+        .replace(/\$([^$\n]+?)\$/g, "$1")
+        .replace(/\\overline\{([^}]+)\}/g, "<span class='overline'>$1</span>")
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)")
+        .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
+        .replace(/\\triangle/g, "△")
+        .replace(/\\angle/g, "∠")
+        .replace(/\\cong/g, "≅")
+        .replace(/\\sim/g, "∼")
+        .replace(/\\perp/g, "⊥")
+        .replace(/\\parallel/g, "∥")
+        .replace(/\\circ/g, "°")
+        .replace(/\\pi/g, "π")
+        .replace(/\\theta/g, "θ")
+        .replace(/\\leq/g, "≤")
+        .replace(/\\geq/g, "≥")
+        .replace(/\\neq/g, "≠")
+        .replace(/\\approx/g, "≈")
+        .replace(/\\times/g, "×")
+        .replace(/\\div/g, "÷")
+        .replace(/\\pm/g, "±")
+        .replace(/\\cdot/g, "·")
+        .replace(/\\text\{([^}]+)\}/g, "$1");
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatInline(s) {
+      let out = cleanLatex(escapeHtml(s));
+      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return out;
+    }
+
+    function renderFormattedBlock(rawText) {
+      const wrap = el("div", "md-body");
+      const lines = String(rawText || "").split("\n");
+      let listEl = null;
+      let listTag = "";
+
+      const flushList = () => {
+        if (listEl) { wrap.append(listEl); listEl = null; listTag = ""; }
+      };
+
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { flushList(); continue; }
+
+        if (/^#{1,3}\s+/.test(t)) {
+          flushList();
+          const h = el("h3");
+          h.innerHTML = formatInline(t.replace(/^#{1,3}\s+/, ""));
+          wrap.append(h);
+        } else if (/^[-*•]\s+/.test(t)) {
+          if (listTag !== "ul") { flushList(); listTag = "ul"; listEl = el("ul"); }
+          const li = el("li");
+          li.innerHTML = formatInline(t.replace(/^[-*•]\s+/, ""));
+          listEl.append(li);
+        } else if (/^\d+\.\s+/.test(t)) {
+          if (listTag !== "ol") { flushList(); listTag = "ol"; listEl = el("ol"); }
+          const li = el("li");
+          li.innerHTML = formatInline(t.replace(/^\d+\.\s+/, ""));
+          listEl.append(li);
+        } else {
+          flushList();
+          const p = el("p");
+          p.innerHTML = formatInline(t);
+          wrap.append(p);
+        }
+      }
+      flushList();
+      return wrap;
+    }
     function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
       box.innerHTML = "";
       const wNode = renderWidget(widget);
@@ -1325,8 +1409,9 @@
 
       for (const part of parts) {
         if (part.type === "text" && part.text) {
-          box.append(el("div", "", part.text));
-        } else if (part.type === "code") {
+        box.append(renderFormattedBlock(part.text));
+        } 
+        else if (part.type === "code") {
           const meta = parseFileMeta(part.lang);
           const card = el("div", "card");
           const head = el("div", "chead");
