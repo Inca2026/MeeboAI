@@ -210,8 +210,7 @@
     }
     .regen-btn:hover { color: #e2eae4; border-color: #34d399; }
     .cap-note { font-size: 0.76rem; color: #9cb0a3; }
-    .gen-img, .gen-vid { max-width: min(420px, 100%); border-radius: 16px; border: 1px solid #2c3830; background: #0b0e0c; }
-    .gen-audio { width: min(380px, 100%); height: 38px; border-radius: 999px; }
+    .gen-img { max-width: min(420px, 100%); border-radius: 16px; border: 1px solid #2c3830; background: #0b0e0c; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; }
     .thumb-box {
       position: relative;
@@ -735,9 +734,7 @@
             </div>
             <span class="tool-sep" aria-hidden="true"></span>
             <div class="tool-group" aria-label="Generate">
-              <button id="audioModeBtn" class="btn" type="button" aria-pressed="false">♪ Song</button>
               <button id="imgModeBtn" class="btn" type="button" aria-pressed="false">Image</button>
-              <button id="vidModeBtn" class="btn" type="button" aria-pressed="false">Video</button>
             </div>
             <span id="modeBadge" class="mode-pill hidden">
               <span id="modeBadgeLabel"></span>
@@ -789,7 +786,7 @@
     let statBucket = "super";
     let liveStats = null;
     let showSettings = false;
-    let mediaMode = null; // null | "image" | "audio" | "video"
+    let mediaMode = null; // null | "image"
     let pendingItems = [];
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
@@ -955,7 +952,7 @@
       } catch {
         const trimmed = convos.slice(0, 20).map((c) => ({
           ...c,
-          messages: c.messages.map(({ previews, audio, video, ...rest }) => rest),
+          messages: c.messages.map(({ previews, ...rest }) => rest),
         }));
         localStorage.setItem(STORE, JSON.stringify(trimmed));
       }
@@ -1454,7 +1451,7 @@
       return wrap;
     }
 
-    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null, audio = "", video = "") {
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
       box.innerHTML = "";
       const wNode = renderWidget(widget);
       if (wNode) box.append(wNode);
@@ -1513,27 +1510,12 @@
         }
       }
 
-      if (!box.childNodes.length && !image && !audio && !video) box.append(el("div", "", txt));
+      if (!box.childNodes.length && !image) box.append(el("div", "", txt));
       if (image) {
         const pic = el("img", "gen-img");
         pic.src = image;
         pic.alt = "Meebo picture";
         box.append(pic);
-      }
-      if (audio) {
-        const aud = document.createElement("audio");
-        aud.className = "gen-audio";
-        aud.controls = true;
-        aud.src = audio;
-        box.append(aud);
-      }
-      if (video) {
-        const vid = document.createElement("video");
-        vid.className = "gen-vid";
-        vid.controls = true;
-        vid.playsInline = true;
-        vid.src = video;
-        box.append(vid);
       }
 
       if (truncated || canRegen) {
@@ -1554,13 +1536,11 @@
       const wrap = el("div", "thinking");
       wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
       const label =
-        mediaMode === "audio"
-          ? "Meebo is composing a track"
-          : mediaMode === "video"
-            ? "Meebo is rendering a clip"
-            : superMode
-              ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
-              : "Meebo is thinking";
+        mediaMode === "image"
+          ? "Meebo is drawing"
+          : superMode
+            ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
+            : "Meebo is thinking";
       wrap.append(el("span", "", label));
       box.append(wrap);
       log.scrollTop = log.scrollHeight;
@@ -1573,10 +1553,10 @@
       return box;
     }
 
-    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null, audio = "", video = "") => {
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null) => {
       const div = el("div", "msg " + who);
       if (who === "bot") {
-        renderBot(div, txt, truncated, image, canRegen, widget, audio, video);
+        renderBot(div, txt, truncated, image, canRegen, widget);
       } else {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
@@ -1678,7 +1658,7 @@
         const hero = el("div", "hero");
         const h2 = el("h2");
         h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop media, make songs/images/video, or share your screen."));
+        hero.append(h2, el("p", "", "ask meebo anything, drop media, generate images, or share your screen."));
         log.append(hero);
         return;
       }
@@ -1705,9 +1685,7 @@
           x.image || "",
           x.previews || null,
           isLastBot,
-          x.widget || null,
-          x.audio || "",
-          x.video || ""
+          x.widget || null
         );
       });
     }
@@ -1917,15 +1895,9 @@
 
       imgModeBtn.classList.toggle("active", mediaMode === "image");
       imgModeBtn.setAttribute("aria-pressed", String(mediaMode === "image"));
-      audioModeBtn.classList.toggle("active", mediaMode === "audio");
-      audioModeBtn.setAttribute("aria-pressed", String(mediaMode === "audio"));
-      vidModeBtn.classList.toggle("active", mediaMode === "video");
-      vidModeBtn.setAttribute("aria-pressed", String(mediaMode === "video"));
 
       const modeLabels = {
         image: "Image mode",
-        audio: "Song mode",
-        video: "Video mode",
       };
       modeBadge.classList.toggle("hidden", !mediaMode);
       if (mediaMode) modeBadgeLabel.textContent = modeLabels[mediaMode] || "";
@@ -1933,13 +1905,9 @@
       m.placeholder =
         mediaMode === "image"
           ? "Describe a picture to generate..."
-          : mediaMode === "audio"
-            ? "Describe a song, beat, or vibe (e.g. chill lo-fi synth)..."
-            : mediaMode === "video"
-              ? "Describe a short video clip..."
-              : superMode
-                ? "Ask Meebo Super..."
-                : "Ask Meebo...";
+          : superMode
+            ? "Ask Meebo Super..."
+            : "Ask Meebo...";
 
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
@@ -2101,8 +2069,6 @@
       m.focus();
     };
     imgModeBtn.onclick = () => toggleMediaMode("image");
-    audioModeBtn.onclick = () => toggleMediaMode("audio");
-    vidModeBtn.onclick = () => toggleMediaMode("video");
     clearModeBtn.onclick = () => {
       mediaMode = null;
       syncUI();
@@ -2289,119 +2255,6 @@
       };
     }
 
-    function makeFallbackSongWav(promptText) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return "";
-        const sr = 22050;
-        const dur = 4.0;
-        const totalSamples = Math.floor(sr * dur);
-
-        const p = String(promptText || "").toLowerCase();
-        const isDark = /dark|minor|trap|sad|night|moody/.test(p);
-        const isFast = /upbeat|fast|dance|energetic|hyper|party/.test(p);
-        const stepDur = isFast ? 0.18 : 0.25;
-        const notes = isDark
-          ? [220, 261.63, 311.13, 329.63, 293.66, 261.63, 196.0, 220]
-          : [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63, 293.66];
-
-        const samples = new Float32Array(totalSamples);
-        for (let i = 0; i < totalSamples; i++) {
-          const t = i / sr;
-          const stepIdx = Math.floor(t / stepDur) % notes.length;
-          const localT = t % stepDur;
-          const env = Math.min(1, localT / 0.015) * Math.exp(-localT * (isFast ? 7.5 : 5.2));
-          const freq = notes[stepIdx];
-          const lead = Math.sin(2 * Math.PI * freq * t) * 0.28 + Math.sin(2 * Math.PI * freq * 2 * t) * 0.08;
-          const pad = Math.sin(2 * Math.PI * (freq * 0.5) * t) * 0.14;
-          const kickPhase = t % (stepDur * 2);
-          const kick = kickPhase < 0.08 ? Math.sin(2 * Math.PI * (120 - kickPhase * 900) * kickPhase) * (1 - kickPhase / 0.08) * 0.25 : 0;
-          samples[i] = Math.max(-1, Math.min(1, (lead + pad + kick) * env));
-        }
-
-        const buf = new ArrayBuffer(44 + totalSamples * 2);
-        const view = new DataView(buf);
-        const writeStr = (off, str) => { for (let j = 0; j < str.length; j++) view.setUint8(off + j, str.charCodeAt(j)); };
-        writeStr(0, "RIFF");
-        view.setUint32(4, 36 + totalSamples * 2, true);
-        writeStr(8, "WAVE");
-        writeStr(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, 1, true);
-        view.setUint32(24, sr, true);
-        view.setUint32(28, sr * 2, true);
-        view.setUint16(32, 2, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, "data");
-        view.setUint32(40, totalSamples * 2, true);
-        for (let i = 0; i < totalSamples; i++) {
-          const s = samples[i] < 0 ? samples[i] * 0x8000 : samples[i] * 0x7fff;
-          view.setInt16(44 + i * 2, s, true);
-        }
-
-        const bytes = new Uint8Array(buf);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i += 8192) {
-          bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
-        }
-        return "data:audio/wav;base64," + btoa(bin);
-      } catch {
-        return "";
-      }
-    }
-
-    function makeFallbackCanvasVideo(promptText) {
-      return new Promise((resolve) => {
-        if (typeof MediaRecorder === "undefined") return resolve("");
-        const canvas = document.createElement("canvas");
-        canvas.width = 480;
-        canvas.height = 270;
-        const ctx = canvas.getContext("2d");
-        const stream = canvas.captureStream(24);
-        let chunks = [];
-        let rec;
-        try {
-          rec = new MediaRecorder(stream, { mimeType: "video/webm" });
-        } catch {
-          return resolve("");
-        }
-        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
-        rec.onstop = () => {
-          const blob = new Blob(chunks, { type: "video/webm" });
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ""));
-          reader.onerror = () => resolve("");
-          reader.readAsDataURL(blob);
-        };
-        rec.start();
-        let frame = 0;
-        const maxFrames = 60;
-        const drawFrame = () => {
-          const t = frame / maxFrames;
-          ctx.fillStyle = "#0b0e0c";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          const r = 36 + Math.sin(t * Math.PI * 2) * 14;
-          const x = 80 + t * (canvas.width - 160);
-          const y = canvas.height / 2 + Math.cos(t * Math.PI * 4) * 28;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(52, 211, 153, 0.75)";
-          ctx.fill();
-          ctx.fillStyle = "#e2eae4";
-          ctx.font = "600 15px system-ui, sans-serif";
-          ctx.fillText(String(promptText || "Meebo Clip").slice(0, 44), 20, 32);
-          frame += 1;
-          if (frame <= maxFrames) {
-            requestAnimationFrame(drawFrame);
-          } else {
-            rec.stop();
-          }
-        };
-        requestAnimationFrame(drawFrame);
-      });
-    }
-
     async function requestReply(c, waitBox, promptForAI, files = [], specialMode = null) {
       send.disabled = true;
       setThinking(waitBox);
@@ -2444,31 +2297,16 @@
         const d = await r.json();
         if (d.rateLimited) bumpDailySuper(true);
 
-        let audioSrc = d.audio || "";
-        let videoSrc = d.video || "";
-        let reply = d.reply || d.error || "No reply.";
-
-        if (specialMode === "audio" && !audioSrc) {
-          audioSrc = makeFallbackSongWav(promptForAI);
-          if (audioSrc) reply = "Generated a sample track for: *" + promptForAI + "*";
-        }
-
-        if (specialMode === "video" && !videoSrc) {
-          videoSrc = await makeFallbackCanvasVideo(promptForAI);
-          if (videoSrc) reply = "Generated a preview motion clip for: *" + promptForAI + "*";
-        }
-
+        const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
-        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null, audioSrc, videoSrc);
-        if (d.reply || d.image || audioSrc || videoSrc) {
+        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null);
+        if (d.reply || d.image) {
           c.messages.push({
             role: "assistant",
             content: reply,
             truncated,
             wasMode: specialMode || null,
             widget: d.widget || null,
-            audio: audioSrc,
-            video: videoSrc,
           });
           save();
         }
@@ -2507,9 +2345,6 @@
       let txt = rawText;
 
       if (rawText.startsWith("/img ")) { specialMode = "image"; txt = rawText.slice(5).trim(); }
-      else if (rawText.startsWith("/song ")) { specialMode = "audio"; txt = rawText.slice(6).trim(); }
-      else if (rawText.startsWith("/audio ")) { specialMode = "audio"; txt = rawText.slice(7).trim(); }
-      else if (rawText.startsWith("/vid ")) { specialMode = "video"; txt = rawText.slice(5).trim(); }
 
       if (!txt && !pendingItems.length && !screenStream) return;
 
