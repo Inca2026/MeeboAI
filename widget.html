@@ -26,27 +26,29 @@
 
     html, body {
       width: 100%;
-      min-height: 100%;
+      height: 100%;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     .widget-box {
       width: 100%;
-      max-width: 360px;
-      margin: 0 auto;
-      padding: 10px;
+      height: 100%;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .pill {
@@ -58,8 +60,8 @@
       background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 500;
       line-height: 1;
       white-space: nowrap;
@@ -68,8 +70,8 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 13px;
+      gap: 6px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -77,19 +79,23 @@
 
     .spark {
       color: var(--emerald);
-      font-size: 11px;
+      font-size: 13px;
     }
 
     .hero {
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 2px 1px;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 2px;
+      overflow: hidden;
     }
 
     .greeting {
       color: var(--emerald);
-      font-size: 18px;
+      font-size: 26px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.1;
@@ -97,24 +103,50 @@
 
     .subline {
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.25;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .preview-card {
+      margin-top: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .preview-tag {
+      color: var(--emerald);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .preview-text {
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.35;
     }
 
     .composer {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px;
+      border-radius: 16px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .prompt-preview {
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.25;
+      font-size: 13px;
+      line-height: 1.3;
       padding: 0 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -125,13 +157,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
     }
 
     .chips-left {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: nowrap;
       min-width: 0;
     }
@@ -145,8 +177,8 @@
       background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 7px;
-      font-size: 10px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 500;
       line-height: 1.1;
       white-space: nowrap;
@@ -161,8 +193,8 @@
       background: var(--send-bg);
       border: 1px solid var(--send-border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
+      padding: 6px 13px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.1;
       white-space: nowrap;
@@ -183,7 +215,11 @@
 
     <div class="hero">
       <div class="greeting" id="greeting-text">what's good</div>
-      <div class="subline" id="subline-text">ask meebo anything or drop media.</div>
+      <div class="subline" id="subline-text">ask meebo anything, drop media, generate images, or share your screen.</div>
+      <div class="preview-card">
+        <div class="preview-tag" id="preset-tag">Quick Preset 1 / 4</div>
+        <div class="preview-text" id="preset-detail">Tap Prompt to switch starter prompts, or tap Send to open Meebo.</div>
+      </div>
     </div>
 
     <div class="composer">
@@ -204,21 +240,29 @@
 
     const quickPrompts = [
       {
+        tag: "Quick Preset 1 / 4",
+        detail: "Tap Prompt to switch starter prompts, or tap Send to open Meebo.",
         placeholder: "Ask Meebo...",
         greeting: "what's good",
         query: ""
       },
       {
+        tag: "Quick Preset 2 / 4",
+        detail: "Summarize notes, outline tasks, or clean up rough drafts.",
         placeholder: "Ask Meebo: Summarize today's notes",
         greeting: "what's good",
         query: "Summarize today's notes"
       },
       {
+        tag: "Quick Preset 3 / 4",
+        detail: "Brainstorm quick code snippets, fixes, or project ideas.",
         placeholder: "Ask Meebo: Quick code idea",
         greeting: "what's good",
         query: "Quick code idea"
       },
       {
+        tag: "Quick Preset 4 / 4",
+        detail: "Jump straight into Meebo with an image prompt ready.",
         placeholder: "Ask Meebo: Generate an image idea",
         greeting: "what's good",
         query: "Generate an image idea"
@@ -240,6 +284,8 @@
     function renderWidget() {
       const current = quickPrompts[idx];
       document.getElementById("greeting-text").textContent = current.greeting;
+      document.getElementById("preset-tag").textContent = current.tag;
+      document.getElementById("preset-detail").textContent = current.detail;
       document.getElementById("prompt-preview").textContent = current.placeholder;
       document.getElementById("send-link").setAttribute("href", buildTargetUrl(current.query));
     }
