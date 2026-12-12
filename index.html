@@ -63,7 +63,7 @@
       to { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      body::before, .msg, .survey-card, .survey-step-body, .travel-deck, .mode-menu, .modal-backdrop {
+      body::before, .msg, .survey-card, .survey-step-body, .travel-deck, .mode-menu, .modal-backdrop, .settings-group {
         animation: none !important;
       }
     }
@@ -130,7 +130,6 @@
       flex-shrink: 0;
     }
 
-    /* Gemini-style Mode Switcher Dropdown */
     .mode-switcher { position: relative; display: inline-flex; align-items: center; }
     .mode-trigger {
       display: inline-flex;
@@ -226,7 +225,6 @@
       flex-shrink: 0;
     }
 
-    /* Super Unlock Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -287,6 +285,7 @@
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
+    .btn.danger:hover:not(:disabled) { border-color: #f87171; color: #fecaca; }
     .hidden { display: none !important; }
     .side-top { display: flex; gap: 6px; align-items: center; }
     .side-top #clear { flex: 1; }
@@ -336,7 +335,6 @@
     }
     .icon-btn:hover { background: #222b25; color: #e2eae4; }
 
-    /* Sidebar Travel Toolkit (Emerald & Obsidian) */
     .travel-toolkit {
       border-top: 1px solid #222b25;
       padding-top: 10px;
@@ -433,7 +431,7 @@
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
-      padding: 8px 18px 20px;
+      padding: 8px 18px 24px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -444,7 +442,6 @@
     .hero h2 { margin: 0 0 6px; font-size: clamp(1.75rem, 3.8vw, 2.35rem); font-weight: 500; }
     .hero > p { margin: 0 0 14px; color: #9cb0a3; }
 
-    /* Upgraded Glassmorphic Emerald Survey UI */
     .survey-card {
       background: linear-gradient(155deg, rgba(18, 25, 21, 0.96), rgba(11, 15, 13, 0.98));
       border: 1px solid rgba(52, 211, 153, 0.32);
@@ -469,15 +466,15 @@
       padding: 4px 11px;
       border-radius: 999px;
     }
-    .survey-steps { display: flex; gap: 6px; align-items: center; }
+    .survey-steps { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
     .survey-dot {
-      width: 22px;
+      width: 14px;
       height: 5px;
       border-radius: 999px;
       background: #1f2923;
       transition: background 0.25s, width 0.25s;
     }
-    .survey-dot.active { background: #34d399; width: 30px; }
+    .survey-dot.active { background: #34d399; width: 22px; }
     .survey-dot.done { background: #10b981; }
     .survey-step-body {
       display: flex;
@@ -485,8 +482,8 @@
       gap: 14px;
       animation: stepSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .survey-q-head { display: flex; flex-direction: column; gap: 3px; }
-    .survey-q { font-size: 1.18rem; font-weight: 600; color: #f0fdf4; margin: 0; }
+    .survey-q-head { display: flex; flex-direction: column; gap: 4px; }
+    .survey-q { font-size: 1.14rem; font-weight: 600; color: #f0fdf4; margin: 0; line-height: 1.38; }
     .survey-hint { font-size: 0.8rem; color: #8ca396; }
     .survey-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .survey-chip {
@@ -531,15 +528,15 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid rgba(44, 56, 48, 0.6);
     }
 
-    /* Travel Dynamic Map & Destination Cards (Emerald & Obsidian) */
+    /* Cleaner Map + Distance + Reviews + Photos inside Chat */
     .travel-deck {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 4px;
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -576,34 +573,84 @@
       white-space: nowrap;
     }
     .travel-map-wrap {
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid #2c3830;
-      background: #0b0e0c;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      background: #080c0a;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
     .travel-map-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 14px;
-      background: #131a16;
-      border-bottom: 1px solid #222b25;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: #101713;
+      border-bottom: 1px solid #1f2b24;
       font-size: 0.8rem;
       color: #34d399;
       font-weight: 600;
     }
     .travel-map-head span:first-child { display: inline-flex; align-items: center; gap: 6px; }
-    .travel-map-canvas { width: 100%; height: 270px; z-index: 1; }
+    .travel-map-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .travel-map-controls .btn { padding: 3px 9px; font-size: 0.72rem; }
+    .travel-map-canvas { width: 100%; height: 290px; z-index: 1; background: #080c0a; }
+
+    /* Clean dark-mode map tiles + crisp floating controls */
+    .travel-map-canvas .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(178deg) brightness(86%) contrast(106%) saturate(75%);
+    }
+    .travel-map-canvas .leaflet-control-zoom a {
+      background: #111814 !important;
+      color: #d1fae5 !important;
+      border-color: #29382f !important;
+    }
+    .travel-map-canvas .leaflet-control-zoom a:hover {
+      background: #18251e !important;
+      color: #34d399 !important;
+    }
+    .travel-map-canvas .leaflet-control-attribution {
+      background: rgba(11, 14, 12, 0.78) !important;
+      color: #8ca396 !important;
+      font-size: 10px !important;
+    }
+    .travel-map-canvas .leaflet-control-attribution a { color: #6ee7b7 !important; }
+    .meebo-pin-wrap { background: transparent !important; border: 0 !important; }
+    .meebo-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #34d399, #059669);
+      border: 2px solid #ecfdf5;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .meebo-pin span {
+      transform: rotate(45deg);
+      color: #052e16;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .meebo-pin.origin-pin {
+      background: linear-gradient(135deg, #a7f3d0, #10b981);
+      border-color: #ffffff;
+    }
+
     .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
     }
     .place-card {
       background: #111714;
       border: 1px solid #26332c;
-      border-radius: 16px;
-      padding: 13px;
+      border-radius: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -611,8 +658,59 @@
       transition: border-color 0.15s, transform 0.15s;
     }
     .place-card:hover { border-color: #34d399; transform: translateY(-2px); }
+    .place-media {
+      position: relative;
+      height: 136px;
+      background: linear-gradient(135deg, #10241a, #0b130f);
+      overflow: hidden;
+      border-bottom: 1px solid #202c25;
+    }
+    .place-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .place-media-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.18), rgba(11, 18, 14, 0.95));
+      color: #a7f3d0;
+      font-size: 0.78rem;
+    }
+    .place-dist-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(8, 12, 10, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #d1fae5;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .place-body {
+      padding: 0 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
     .place-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .place-name { font-weight: 600; font-size: 0.93rem; color: #f0fdf4; line-height: 1.3; }
+    .place-name { font-weight: 600; font-size: 0.95rem; color: #f0fdf4; line-height: 1.3; }
     .place-cat {
       font-size: 0.68rem;
       padding: 2px 8px;
@@ -623,13 +721,39 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .place-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .place-rating-row span.rev-count { color: #9cb0a3; font-weight: 400; }
     .place-note { font-size: 0.8rem; color: #9cb0a3; line-height: 1.4; }
+    .place-review-box {
+      background: #0b0f0d;
+      border: 1px solid #1f2b24;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: #cbd5cf;
+      line-height: 1.38;
+      font-style: italic;
+    }
+    .place-review-author {
+      font-style: normal;
+      font-size: 0.7rem;
+      color: #34d399;
+      margin-top: 4px;
+      font-weight: 600;
+    }
     .place-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px solid rgba(38, 51, 44, 0.65);
     }
     .place-cost {
@@ -809,32 +933,56 @@
       background: linear-gradient(90deg, #10b981, #34d399);
       transition: width 0.15s linear;
     }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .settings-group-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      padding: 4px 2px 0;
+    }
     .setting {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: rgba(18, 23, 20, 0.94);
-      border: 1px solid #2c3830;
+      gap: 14px;
+      background: rgba(17, 23, 20, 0.95);
+      border: 1px solid #26332c;
       border-radius: 16px;
       padding: 14px 16px;
       flex-wrap: wrap;
       flex: 0 0 auto;
+      transition: border-color 0.15s;
     }
+    .setting:hover { border-color: rgba(52, 211, 153, 0.28); }
     .setting.col { flex-direction: column; align-items: stretch; }
     .setting.muted { opacity: 0.48; }
+    .setting-info { flex: 1 1 240px; min-width: 0; }
+    .setting-info strong { display: block; font-size: 0.94rem; color: #f0fdf4; font-weight: 600; }
     .setting input {
       background: #0b0e0c;
       color: #e2eae4;
       border: 1px solid #2c3830;
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       font-size: 0.85rem;
-      width: 170px;
+      width: 185px;
+      outline: 0;
     }
+    .setting input:focus, .setting textarea:focus { border-color: #34d399; }
     .setting textarea {
       width: 100%;
-      min-height: 86px;
+      min-height: 82px;
       resize: vertical;
       background: #0b0e0c;
       color: #e2eae4;
@@ -842,13 +990,14 @@
       border-radius: 12px;
       padding: 10px 12px;
       font: inherit;
+      outline: 0;
     }
-    .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+    .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid #1e2822; }
     .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; gap: 8px; flex-wrap: wrap; }
     .sync-card {
       width: 100%;
       background: #0b0e0c;
-      border: 1px solid #2c3830;
+      border: 1px solid #26332c;
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -1040,7 +1189,6 @@
     </div>
     <div id="saved"></div>
 
-    <!-- Travel Sidebar Toolkit (Emerald & Obsidian) -->
     <div id="travelToolkit" class="travel-toolkit hidden">
       <div class="toolkit-head">
         <span id="tkHeadTitle">Trip Planner</span>
@@ -1057,7 +1205,6 @@
   </aside>
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
-  <!-- Super Unlock Modal for Travel Mode -->
   <div id="unlockModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 id="modalTitle">Unlock Meebo Travel</h3>
@@ -1077,7 +1224,6 @@
         <span class="spark">✦</span>
         <span id="brandName">Meebo</span>
 
-        <!-- Gemini-style Model/Mode Selector Dropdown -->
         <div class="mode-switcher" id="modeSwitcher">
           <button id="modeTrigger" class="mode-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
             <span id="modeTriggerIcon"></span>
@@ -1111,139 +1257,155 @@
     <div id="log" class="panel"></div>
 
     <div id="settings" class="panel hidden">
-      <div class="setting">
-        <div>
-          <strong>Mobile interface</strong>
-          <span class="sub" id="mobileSub">Compact touch-friendly layout, slide-over drawer &amp; iOS zoom prevention.</span>
-        </div>
-        <div class="seg" id="mobileGroup">
-          <button class="btn" type="button" data-mobile="auto">Auto</button>
-          <button class="btn" type="button" data-mobile="on">On</button>
-          <button class="btn" type="button" data-mobile="off">Off</button>
-        </div>
-      </div>
+      <div class="settings-group">
+        <div class="settings-group-title" id="grpAiTitle">AI &amp; Capabilities</div>
 
-      <div class="setting">
-        <div>
-          <strong>Meebo Super (Gemini)</strong>
-          <span class="sub">Unlocks Gemini responses, Travel mode &amp; Deep Think. Password stays in this tab only.</span>
-        </div>
-        <div class="seg">
-          <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
-          <input id="passInput" type="password" placeholder="Super access key" autocomplete="off" />
-        </div>
-        <div id="quotaBox" class="quota-box hidden">
-          <div class="quota-head">
-            <span id="quotaText">500 / 500 Super requests left today</span>
-            <span>Resets 3:00 AM EST</span>
-          </div>
-          <div class="quota-track"><div id="quotaFill" class="quota-fill"></div></div>
-        </div>
-      </div>
-
-      <div class="setting muted" id="deepSetting">
-        <div>
-          <strong>Deep Think (Super only)</strong>
-          <span class="sub" id="deepSub">Turn on Meebo Super to unlock deeper reasoning.</span>
-        </div>
-        <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
-      </div>
-
-      <div class="setting" id="tierSetting">
-        <div>
-          <strong>Reply cap</strong>
-          <span class="sub" id="tierSub">Low (220) · Medium (500) · High (900) tokens</span>
-        </div>
-        <div class="seg" id="tierGroup">
-          <button class="btn" type="button" data-tier="low">Meebo Low</button>
-          <button class="btn" type="button" data-tier="medium">Meebo Medium</button>
-          <button class="btn" type="button" data-tier="high">Meebo High</button>
-        </div>
-      </div>
-
-      <div class="setting col">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <div>
-            <strong>Personality sync</strong>
-            <span class="sub">Records your messages locally and gradually adapts Meebo to match your style &amp; habits.</span>
+        <div class="setting">
+          <div class="setting-info">
+            <strong>Meebo Super (Gemini)</strong>
+            <span class="sub">Unlocks Gemini responses, Travel mode &amp; Deep Think. Key stays in this tab only.</span>
           </div>
           <div class="seg">
-            <button id="syncBtn" class="btn" type="button" aria-pressed="false">Off</button>
-            <button id="resetSyncBtn" class="btn" type="button">Reset memory</button>
+            <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
+            <input id="passInput" type="password" placeholder="Super access key" autocomplete="off" />
+          </div>
+          <div id="quotaBox" class="quota-box hidden">
+            <div class="quota-head">
+              <span id="quotaText">500 / 500 Super requests left today</span>
+              <span>Resets 3:00 AM EST</span>
+            </div>
+            <div class="quota-track"><div id="quotaFill" class="quota-fill"></div></div>
           </div>
         </div>
-        <div id="syncBox" class="sync-card hidden">
-          <div class="quota-head">
-            <span id="syncLevelText">Sync strength: 0% (0 messages analyzed)</span>
-            <span id="syncHabitSummary">Keep chatting to build profile</span>
-          </div>
-          <div class="quota-track"><div id="syncFill" class="quota-fill" style="width:0%"></div></div>
-          <div id="syncTags" class="sync-tags"></div>
-        </div>
-      </div>
 
-      <div class="setting">
-        <div>
-          <strong>Dynamic replies</strong>
-          <span class="sub">Shows live weather, clock, timer, coin &amp; dice cards when requested.</span>
-        </div>
-        <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
-      </div>
-
-      <div class="setting col">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <div>
-            <strong>Live cross-device telemetry</strong>
-            <span class="sub" id="statsSub">Enter Super password above to sync RPM, TPM &amp; RPD across all devices.</span>
+        <div class="setting muted" id="deepSetting">
+          <div class="setting-info">
+            <strong>Deep Think (Super only)</strong>
+            <span class="sub" id="deepSub">Turn on Meebo Super to unlock deeper reasoning.</span>
           </div>
-          <div class="seg" id="statTabGroup">
-            <button class="btn active" type="button" data-sbucket="super">Super</button>
-            <button class="btn" type="button" data-sbucket="deep">Deep</button>
-            <button class="btn" type="button" data-sbucket="low">Low</button>
-            <button class="btn" type="button" data-sbucket="medium">Medium</button>
-            <button class="btn" type="button" data-sbucket="high">High</button>
+          <button id="deepBtn" class="btn" type="button" aria-pressed="false" disabled>Off</button>
+        </div>
+
+        <div class="setting" id="tierSetting">
+          <div class="setting-info">
+            <strong>Reply cap</strong>
+            <span class="sub" id="tierSub">Low (220) · Medium (500) · High (900) tokens</span>
+          </div>
+          <div class="seg" id="tierGroup">
+            <button class="btn" type="button" data-tier="low">Low</button>
+            <button class="btn" type="button" data-tier="medium">Medium</button>
+            <button class="btn" type="button" data-tier="high">High</button>
           </div>
         </div>
-        <div class="stats-grid" id="statsGrid"></div>
-      </div>
 
-      <div class="setting">
-        <div>
-          <strong>Riddle mode</strong>
-          <span class="sub">Answer in 2–4 line riddles. Start a new chat when flipping.</span>
-        </div>
-        <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
-      </div>
-
-      <div class="setting">
-        <div>
-          <strong>Dynamic background</strong>
-          <span class="sub">Subtle drifting emerald glow behind the chat.</span>
-        </div>
-        <button id="bgBtn" class="btn active" type="button" aria-pressed="true">On</button>
-      </div>
-
-      <div class="setting col">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <div>
-            <strong>Meebo personality</strong>
-            <span class="sub">Leave blank for default clear &amp; concise Gemini-style Meebo, or write custom instructions.</span>
+        <div class="setting">
+          <div class="setting-info">
+            <strong>Dynamic replies</strong>
+            <span class="sub">Shows live weather, clock, timer, coin &amp; dice cards when requested.</span>
           </div>
-          <span id="personaStatus" class="chip"></span>
+          <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
         </div>
-        <textarea id="personaInput" placeholder="e.g. Give concise executive summaries, focus on actionable steps..."></textarea>
-        <div class="seg">
-          <button id="savePersona" class="btn active" type="button">Save personality</button>
-          <button id="resetPersona" class="btn" type="button">Reset to default</button>
+
+        <div class="setting">
+          <div class="setting-info">
+            <strong>Riddle mode</strong>
+            <span class="sub">Answer in 2–4 line riddles. Start a new chat when flipping.</span>
+          </div>
+          <button id="riddleBtn" class="btn" type="button" aria-pressed="false">Off</button>
+        </div>
+
+        <div class="setting col">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="setting-info">
+              <strong>Custom personality</strong>
+              <span class="sub">Leave blank for default clear Meebo, or add custom instructions.</span>
+            </div>
+            <span id="personaStatus" class="chip"></span>
+          </div>
+          <textarea id="personaInput" placeholder="e.g. Give concise executive summaries, focus on actionable steps..."></textarea>
+          <div class="seg">
+            <button id="savePersona" class="btn active" type="button">Save personality</button>
+            <button id="resetPersona" class="btn" type="button">Reset to default</button>
+          </div>
         </div>
       </div>
 
-      <div class="setting">
-        <div>
-          <strong>Saved chats</strong>
-          <span class="sub">Clears chats in the current mode (Everyday or Travel).</span>
+      <div class="settings-group">
+        <div class="settings-group-title" id="grpUiTitle">Appearance &amp; Interface</div>
+
+        <div class="setting">
+          <div class="setting-info">
+            <strong>Dynamic background</strong>
+            <span class="sub">Subtle drifting emerald glow behind the chat.</span>
+          </div>
+          <button id="bgBtn" class="btn active" type="button" aria-pressed="true">On</button>
         </div>
-        <button id="wipeAll" class="btn" type="button">Clear mode chats</button>
+
+        <div class="setting">
+          <div class="setting-info">
+            <strong>Mobile interface</strong>
+            <span class="sub" id="mobileSub">Compact touch-friendly layout, slide-over drawer &amp; iOS zoom prevention.</span>
+          </div>
+          <div class="seg" id="mobileGroup">
+            <button class="btn" type="button" data-mobile="auto">Auto</button>
+            <button class="btn" type="button" data-mobile="on">On</button>
+            <button class="btn" type="button" data-mobile="off">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title" id="grpMemTitle">Memory &amp; Telemetry</div>
+
+        <div class="setting col">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="setting-info">
+              <strong>Personality sync</strong>
+              <span class="sub">Learns your local writing habits and adapts Meebo's style over time.</span>
+            </div>
+            <div class="seg">
+              <button id="syncBtn" class="btn" type="button" aria-pressed="false">Off</button>
+              <button id="resetSyncBtn" class="btn" type="button">Reset memory</button>
+            </div>
+          </div>
+          <div id="syncBox" class="sync-card hidden">
+            <div class="quota-head">
+              <span id="syncLevelText">Sync strength: 0% (0 messages analyzed)</span>
+              <span id="syncHabitSummary">Keep chatting to build profile</span>
+            </div>
+            <div class="quota-track"><div id="syncFill" class="quota-fill" style="width:0%"></div></div>
+            <div id="syncTags" class="sync-tags"></div>
+          </div>
+        </div>
+
+        <div class="setting col">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="setting-info">
+              <strong>Live cross-device telemetry</strong>
+              <span class="sub" id="statsSub">Enter Super password above to sync RPM, TPM &amp; RPD across all devices.</span>
+            </div>
+            <div class="seg" id="statTabGroup">
+              <button class="btn active" type="button" data-sbucket="super">Super</button>
+              <button class="btn" type="button" data-sbucket="deep">Deep</button>
+              <button class="btn" type="button" data-sbucket="low">Low</button>
+              <button class="btn" type="button" data-sbucket="medium">Medium</button>
+              <button class="btn" type="button" data-sbucket="high">High</button>
+            </div>
+          </div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title" id="grpDataTitle">Chats &amp; Data</div>
+
+        <div class="setting">
+          <div class="setting-info">
+            <strong>Clear current mode chats</strong>
+            <span class="sub">Deletes saved conversations in the active mode (Everyday or Travel).</span>
+          </div>
+          <button id="wipeAll" class="btn danger" type="button">Clear mode chats</button>
+        </div>
       </div>
     </div>
 
@@ -1310,7 +1472,6 @@
       return node;
     };
 
-    /* Clean Crisp Inline SVG Icons */
     const ICONS = {
       sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/>',
       compass: '<circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
@@ -1325,6 +1486,11 @@
       dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/>',
       file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
       pencil: '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+      sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+      image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
     };
 
     function svgIcon(name, extraCls = "") {
@@ -1335,11 +1501,14 @@
       return span.firstChild;
     }
 
-    // Inject SVG icons into static header/sidebar/modal elements
     tkHeadTitle.prepend(svgIcon("compass", "ico-sm"));
     modalTitle.prepend(svgIcon("lock", "ico-lg"));
     everydayOptTitle.prepend(svgIcon("sparkle", "ico-sm"));
     travelOptTitle.prepend(svgIcon("compass", "ico-sm"));
+    grpAiTitle.prepend(svgIcon("sparkle", "ico-sm"));
+    grpUiTitle.prepend(svgIcon("sliders", "ico-sm"));
+    grpMemTitle.prepend(svgIcon("shield", "ico-sm"));
+    grpDataTitle.prepend(svgIcon("file", "ico-sm"));
 
     function loadStore(key) {
       try {
@@ -1381,8 +1550,16 @@
       sessionStorage.setItem("meebo_app_mode", "everyday");
     }
 
-    // 6-step Travel Survey including "When would you like the trip to be?"
+    // Survey with home address, ideal experience, and ideal place to stay
     const SURVEY_STEPS = [
+      {
+        key: "homeAddress",
+        question: "One thing before we start, in order to get accurate results please provide your home address.",
+        hint: "Used to measure distance from your home/location and estimate travel time.",
+        placeholder: "Enter your city, state, or full home address...",
+        chips: ["Use current location", "Skip for now"],
+        multi: false,
+      },
       {
         key: "location",
         question: "What would be your ideal trip location?",
@@ -1400,12 +1577,20 @@
         multi: false,
       },
       {
-        key: "activities",
-        question: "What do you like to do on your trips?",
-        hint: "Select as many interests as you want or add your own.",
-        placeholder: "Add custom interests (e.g., snowboarding, street food, museums)...",
-        chips: ["Food & Local Dining", "Hiking & Nature", "Skiing & Snowsports", "Museums & History", "Beaches & Relaxation", "Hidden Gems"],
+        key: "experience",
+        question: "What would be your ideal experience during your trip?",
+        hint: "Select the experiences you want most or describe your dream vibe.",
+        placeholder: "Describe what you want to experience (e.g., slow mornings, local markets, night views)...",
+        chips: ["Food & Local Dining", "Hiking & Nature", "Culture & Museums", "Adventure & Outdoors", "Relaxation & Wellness", "Nightlife & Exploration"],
         multi: true,
+      },
+      {
+        key: "stay",
+        question: "What would be your ideal place to stay in?",
+        hint: "Choose a stay style and describe what you want out of it (view, pool, walkability, kitchen, etc.).",
+        placeholder: "Describe what you want out of your stay (e.g., walkable, balcony view, quiet, full kitchen)...",
+        chips: ["Hotel", "Airbnb", "Boutique / Resort", "Cabin / Villa", "Hostel", "No preference"],
+        multi: false,
       },
       {
         key: "budget",
@@ -1460,6 +1645,66 @@
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
 
     const isSuperUnlocked = () => Boolean(superMode && passInput.value.trim());
+
+    /* Distance & Geocoding Helpers (Haversine + Nominatim) */
+    const geoCache = new Map();
+
+    function haversineMiles(lat1, lon1, lat2, lon2) {
+      const R = 3958.7613;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function formatDistanceFromMiles(miles) {
+      if (typeof miles !== "number" || !Number.isFinite(miles)) return "";
+      const km = miles * 1.60934;
+      if (miles < 1) {
+        return Math.round(miles * 5280) + " ft away (" + Math.round(km * 1000) + " m)";
+      }
+      if (miles < 100) {
+        return miles.toFixed(1) + " mi away (" + km.toFixed(1) + " km)";
+      }
+      return Math.round(miles).toLocaleString() + " mi away (" + Math.round(km).toLocaleString() + " km)";
+    }
+
+    async function geocodePlaceQuery(query) {
+      const q = String(query || "").trim();
+      if (!q || q.toLowerCase() === "skip for now" || q.toLowerCase() === "use current location") {
+        return null;
+      }
+      if (geoCache.has(q.toLowerCase())) return geoCache.get(q.toLowerCase());
+      try {
+        const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q);
+        const res = await fetch(url, { headers: { Accept: "application/json" } });
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          const coords = {
+            lat: Number(data[0].lat),
+            lng: Number(data[0].lon),
+            label: data[0].display_name ? data[0].display_name.split(",")[0] : q,
+          };
+          geoCache.set(q.toLowerCase(), coords);
+          return coords;
+        }
+      } catch {}
+      return null;
+    }
+
+    function getDeviceCoords() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) return resolve(null);
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "Your Location" }),
+          () => resolve(null),
+          { timeout: 4500, maximumAge: 300000 }
+        );
+      });
+    }
 
     const STOP_WORDS = new Set([
       "the","and","for","that","this","with","you","your","are","was","were","have","has","had",
@@ -1614,6 +1859,7 @@
     function ensureTripState(c) {
       if (!c.tripState) {
         c.tripState = {
+          homeAddress: "",
           pins: [],
           budget: { flights: 450, lodging: 600, food: 300, activities: 200 },
           packing: [
@@ -2078,11 +2324,20 @@
       return code;
     }
 
+    function createPinDivIcon(indexNum, isOrigin = false) {
+      return window.L.divIcon({
+        className: "meebo-pin-wrap",
+        html: `<div class="meebo-pin ${isOrigin ? "origin-pin" : ""}"><span>${isOrigin ? "H" : indexNum}</span></div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 26],
+        popupAnchor: [0, -24],
+      });
+    }
+
     function renderTravelDeck(td) {
       if (!td || typeof td !== "object") return null;
       const deck = el("div", "travel-deck");
 
-      // Destination Overview Banner Card (Emerald & Obsidian + SVG icons)
       if (td.destination || td.dailyBudgetEst || td.bestTime) {
         const ov = el("div", "travel-overview-card");
         const titleBox = el("div", "travel-overview-title");
@@ -2105,60 +2360,173 @@
       }
 
       const places = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
-      let mapInstance = null;
-      const markers = [];
-
-      // Interactive Leaflet Map View
       const geoPlaces = places.filter((p) => typeof p.lat === "number" && typeof p.lng === "number");
+
+      let mapInstance = null;
+      let routeLine = null;
+      let originMarker = null;
+      const markers = [];
+      const distBadgeEls = new Map();
+      const distHeadLabel = el("span", "sub", "Locating home/device...");
+
       if (geoPlaces.length && window.L) {
         const mapWrap = el("div", "travel-map-wrap");
         const mHead = el("div", "travel-map-head");
         const mTitle = el("span");
-        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Trip Map (" + geoPlaces.length + " locations)"));
-        mHead.append(mTitle, el("span", "sub", "Click a pin or card to inspect"));
+        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Trip Map (" + geoPlaces.length + " stops)"));
+
+        const controls = el("div", "travel-map-controls");
+        const fitBtn = el("button", "btn", "Fit all");
+        fitBtn.type = "button";
+        const routeBtn = el("button", "btn active", "Route line");
+        routeBtn.type = "button";
+        controls.append(distHeadLabel, fitBtn, routeBtn);
+        mHead.append(mTitle, controls);
+
         const mapDiv = el("div", "travel-map-canvas");
         mapWrap.append(mHead, mapDiv);
         deck.append(mapWrap);
 
-        setTimeout(() => {
+        setTimeout(async () => {
           if (!mapDiv.isConnected) return;
           mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
           window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 18,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            attribution: "&copy; OpenStreetMap",
           }).addTo(mapInstance);
 
           const bounds = [];
+          const latLngs = [];
+
           geoPlaces.forEach((p, idx) => {
-            const mk = window.L.marker([p.lat, p.lng]).addTo(mapInstance);
+            const latLng = [p.lat, p.lng];
+            latLngs.push(latLng);
+            bounds.push(latLng);
+            const mk = window.L.marker(latLng, { icon: createPinDivIcon(idx + 1, false) }).addTo(mapInstance);
             mk.bindPopup(
               "<strong>" + escapeHtml(p.name) + "</strong><br/>" +
               escapeHtml(p.category || "") + (p.cost ? " · " + escapeHtml(p.cost) : "") +
+              (p.rating ? " · ★ " + escapeHtml(String(p.rating)) : "") +
               (p.note ? "<br/><small>" + escapeHtml(p.note) + "</small>" : "")
             );
             markers[idx] = mk;
-            bounds.push([p.lat, p.lng]);
           });
 
-          if (bounds.length === 1) {
-            mapInstance.setView(bounds[0], 13);
+          routeLine = window.L.polyline(latLngs, {
+            color: "#34d399",
+            weight: 2.5,
+            opacity: 0.72,
+            dashArray: "6, 8",
+          }).addTo(mapInstance);
+
+          let routeVisible = true;
+          routeBtn.onclick = () => {
+            routeVisible = !routeVisible;
+            routeBtn.classList.toggle("active", routeVisible);
+            if (routeVisible) routeLine.addTo(mapInstance);
+            else routeLine.remove();
+          };
+
+          const fitAllStops = () => {
+            if (bounds.length === 1) mapInstance.setView(bounds[0], 13);
+            else mapInstance.fitBounds(bounds, { padding: [32, 32] });
+          };
+          fitBtn.onclick = fitAllStops;
+          fitAllStops();
+
+          // Resolve home address from active trip state or device geolocation to compute distances
+          const c = active();
+          const savedHome = c?.tripState?.homeAddress || surveyDraft.answers.homeAddress || "";
+          let originCoords = null;
+          if (savedHome && savedHome !== "Skip for now" && savedHome !== "Use current location") {
+            originCoords = await geocodePlaceQuery(savedHome);
+          }
+          if (!originCoords) {
+            originCoords = await getDeviceCoords();
+          }
+
+          if (originCoords && mapInstance.isConnected) {
+            distHeadLabel.textContent = "From: " + (originCoords.label || "Your Location");
+            originMarker = window.L.marker([originCoords.lat, originCoords.lng], {
+              icon: createPinDivIcon(0, true),
+            })
+              .addTo(mapInstance)
+              .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
+
+            geoPlaces.forEach((p) => {
+              const miles = haversineMiles(originCoords.lat, originCoords.lng, p.lat, p.lng);
+              const badge = distBadgeEls.get(p);
+              if (badge) {
+                badge.textContent = formatDistanceFromMiles(miles);
+              }
+            });
           } else {
-            mapInstance.fitBounds(bounds, { padding: [28, 28] });
+            distHeadLabel.textContent = "Distance ready once location/home is set";
           }
         }, 40);
       }
 
-      // Dynamic Suggested Location Cards
       if (places.length) {
         const grid = el("div", "places-grid");
         places.forEach((p) => {
           const card = el("div", "place-card");
+
+          // Photo banner + distance badge
+          const media = el("div", "place-media");
+          const imgUrl = p.image || p.photo || "";
+          if (imgUrl && /^https?:\/\//i.test(imgUrl)) {
+            const img = document.createElement("img");
+            img.src = imgUrl;
+            img.alt = p.name;
+            img.loading = "lazy";
+            img.onerror = () => {
+              img.remove();
+              const fb = el("div", "place-media-fallback");
+              fb.append(svgIcon("image", "ico-lg"), el("span", "", p.category || "Destination Highlight"));
+              media.prepend(fb);
+            };
+            media.append(img);
+          } else {
+            const fb = el("div", "place-media-fallback");
+            fb.append(svgIcon("image", "ico-lg"), el("span", "", p.category || "Destination Highlight"));
+            media.append(fb);
+          }
+
+          const distBadge = el("span", "place-dist-badge", "Calculating distance...");
+          distBadgeEls.set(p, distBadge);
+          media.append(distBadge);
+          card.append(media);
+
+          const body = el("div", "place-body");
           const top = el("div", "place-top");
           top.append(
             el("div", "place-name", p.name),
             el("span", "place-cat", p.category || "Spot")
           );
-          const note = el("div", "place-note", p.note || "");
+          body.append(top);
+
+          if (p.rating || p.reviewsCount) {
+            const rRow = el("div", "place-rating-row");
+            rRow.append(
+              svgIcon("star", "ico-sm"),
+              el("span", "", p.rating ? Number(p.rating).toFixed(1) : "4.8"),
+              el("span", "rev-count", p.reviewsCount ? "(" + p.reviewsCount + " reviews)" : "(Traveler picks)")
+            );
+            body.append(rRow);
+          }
+
+          if (p.note) {
+            body.append(el("div", "place-note", p.note));
+          }
+
+          const reviewText = p.review || (Array.isArray(p.reviews) && p.reviews[0]?.text) || "";
+          const reviewAuthor = p.reviewer || (Array.isArray(p.reviews) && p.reviews[0]?.author) || "Visitor review";
+          if (reviewText) {
+            const revBox = el("div", "place-review-box", '"' + reviewText + '"');
+            revBox.append(el("div", "place-review-author", "— " + reviewAuthor));
+            body.append(revBox);
+          }
+
           const foot = el("div", "place-foot");
           foot.append(el("span", "place-cost", p.cost || ""));
 
@@ -2169,7 +2537,7 @@
             locBtn.type = "button";
             locBtn.onclick = () => {
               if (mapInstance && markers[geoIdx]) {
-                mapInstance.flyTo([p.lat, p.lng], 15);
+                mapInstance.flyTo([p.lat, p.lng], 14);
                 markers[geoIdx].openPopup();
               }
             };
@@ -2192,8 +2560,9 @@
           };
           btns.append(pinBtn);
           foot.append(btns);
+          body.append(foot);
 
-          card.append(top, note, foot);
+          card.append(body);
           grid.append(card);
         });
         deck.append(grid);
@@ -2601,7 +2970,6 @@
       top.append(dots);
       card.append(top);
 
-      // Animated step container (no variables shown at top)
       const stepBody = el("div", "survey-step-body");
       const qHead = el("div", "survey-q-head");
       qHead.append(
@@ -2638,13 +3006,17 @@
       const inp = el("input", "survey-input");
       inp.placeholder = stepObj.placeholder;
       if (stepObj.multi) {
-        inp.value = surveyDraft.answers.customActivities || "";
+        inp.value = surveyDraft.answers.customExperience || "";
+      } else if (stepObj.key === "stay") {
+        inp.value = surveyDraft.answers.stayDetails || "";
       } else if (typeof curVal === "string" && !stepObj.chips.includes(curVal)) {
         inp.value = curVal;
       }
       inp.oninput = () => {
         if (stepObj.multi) {
-          surveyDraft.answers.customActivities = inp.value;
+          surveyDraft.answers.customExperience = inp.value;
+        } else if (stepObj.key === "stay") {
+          surveyDraft.answers.stayDetails = inp.value;
         } else {
           surveyDraft.answers[stepObj.key] = inp.value;
         }
@@ -2674,7 +3046,8 @@
       skipStepBtn.type = "button";
       skipStepBtn.onclick = () => {
         delete surveyDraft.answers[stepObj.key];
-        if (stepObj.multi) delete surveyDraft.answers.customActivities;
+        if (stepObj.multi) delete surveyDraft.answers.customExperience;
+        if (stepObj.key === "stay") delete surveyDraft.answers.stayDetails;
         advanceSurvey();
       };
       leftNav.append(skipStepBtn);
@@ -2709,31 +3082,48 @@
       }
     }
 
-    // Submits the survey prompt invisibly so the long prompt bubble is never shown in chat
     async function submitSurveyPrompt(skippedAll) {
-      let prompt = "Suggest 3 diverse trip ideas with map locations, highlights, and estimated budgets.";
+      let prompt = "Suggest 3 diverse trip ideas with map locations, reviews, image URLs, and estimated budgets.";
       let chatTitle = "Trip Ideas";
+      const capturedHome =
+        surveyDraft.answers.homeAddress &&
+        surveyDraft.answers.homeAddress !== "Skip for now" &&
+        surveyDraft.answers.homeAddress !== "Use current location"
+          ? surveyDraft.answers.homeAddress.trim()
+          : "";
 
       if (!skippedAll) {
         const a = surveyDraft.answers;
-        const acts = [
-          ...(Array.isArray(a.activities) ? a.activities : []),
-          ...(a.customActivities ? [a.customActivities.trim()] : []),
+        const exps = [
+          ...(Array.isArray(a.experience) ? a.experience : []),
+          ...(a.customExperience ? [a.customExperience.trim()] : []),
+        ].filter(Boolean);
+
+        const stayParts = [
+          a.stay && a.stay !== "No preference" ? a.stay : "",
+          a.stayDetails ? a.stayDetails.trim() : "",
         ].filter(Boolean);
 
         const parts = [];
+        if (capturedHome) {
+          parts.push("• Home Address / Departure Origin: " + capturedHome);
+        }
         if (a.location) {
           parts.push("• Ideal Location: " + a.location);
           chatTitle = a.location.slice(0, 42);
         }
         if (a.timing) parts.push("• Trip Timing: " + a.timing);
-        if (acts.length) parts.push("• Activities & Interests: " + acts.join(", "));
+        if (exps.length) parts.push("• Ideal Experience: " + exps.join(", "));
+        if (stayParts.length) parts.push("• Ideal Place to Stay: " + stayParts.join(" — "));
         if (a.budget) parts.push("• Ideal Budget: " + a.budget);
         if (a.distance) parts.push("• Travel Distance: " + a.distance);
         if (a.group) parts.push("• Group Size: " + a.group);
 
         if (parts.length) {
-          prompt = "Plan a tailored trip based on my preferences:\n" + parts.join("\n") + "\n\nInclude top recommended locations with map coordinates, estimated daily budget, and a practical itinerary.";
+          prompt =
+            "Plan a tailored trip based on my preferences:\n" +
+            parts.join("\n") +
+            "\n\nInclude recommended places with lat/lng coordinates, rating, reviewsCount, review quote, image URL if available, estimated cost, and lodging recommendations matching my ideal place to stay.";
         }
       }
 
@@ -2746,6 +3136,18 @@
           { role: "user", content: prompt, fullPrompt: prompt, hiddenUser: true },
         ],
         hasSuper: true,
+        tripState: {
+          homeAddress: capturedHome,
+          pins: [],
+          budget: { flights: 450, lodging: 600, food: 300, activities: 200 },
+          packing: [
+            { text: "Passport / Government ID", done: false },
+            { text: "Phone charger & power bank", done: false },
+            { text: "Comfortable walking shoes", done: false },
+            { text: "Weather-appropriate jacket", done: false },
+          ],
+          phrases: [],
+        },
       };
       currentConvos().unshift(c);
       setActiveId(c.id);
@@ -2794,7 +3196,7 @@
 
       const visible = c.messages.slice(start);
       visible.forEach((x, i) => {
-        if (x.hiddenUser) return; // Keep survey submission prompt invisible in UI
+        if (x.hiddenUser) return;
         const isLastBot = x.role !== "user" && i === visible.length - 1;
         add(
           x.content,
@@ -3109,7 +3511,7 @@
         mediaMode === "image"
           ? "Describe a picture to generate..."
           : isTravel
-            ? "Ask Meebo Travel about destinations, routes, hotels, or budgets..."
+            ? "Ask Meebo Travel about destinations, routes, stays, or budgets..."
             : superMode
               ? "Ask Meebo Super..."
               : "Ask Meebo...";
