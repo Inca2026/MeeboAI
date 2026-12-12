@@ -1559,11 +1559,12 @@
     };
 
     function svgIcon(name, extraCls = "") {
-      const span = document.createElement("span");
-      span.style.display = "inline-flex";
-      span.style.alignItems = "center";
-      span.innerHTML = `<svg class="ico ${extraCls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
-      return span.firstChild;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", ("ico " + extraCls).trim());
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = ICONS[name] || "";
+      return svg;
     }
 
     function makeRegenButton() {
