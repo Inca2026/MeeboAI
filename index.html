@@ -103,7 +103,6 @@
     }
     .ico-sm { width: 13px; height: 13px; }
     .ico-lg { width: 18px; height: 18px; }
-    .ico-star { fill: currentColor; }
 
     aside, main { position: relative; z-index: 1; }
     aside {
@@ -146,9 +145,9 @@
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; min-width: 0; }
     #brandName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .spark {
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-soft));
+      -webkit-background-clip: text;
+      color: transparent;
       flex-shrink: 0;
     }
 
@@ -173,7 +172,7 @@
       background: var(--accent-pill-bg);
       color: #f0fdf4;
     }
-    .mode-caret { display: inline-flex; align-items: center; opacity: 0.85; }
+    .mode-caret { font-size: 0.7rem; opacity: 0.8; }
     .mode-menu {
       position: absolute;
       top: calc(100% + 8px);
@@ -314,11 +313,6 @@
       color: var(--accent);
       font-size: 0.78rem;
     }
-    .rating-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
 
     .btn {
       background: #19211d;
@@ -374,11 +368,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
-    .open-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .icon-btn {
       background: none;
       border: 0;
@@ -558,7 +548,7 @@
       animation: stepSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .survey-q-head { display: flex; flex-direction: column; gap: 4px; }
-    .survey-q { font-size: 1.14rem; font-weight: 600; color: #f0fdf4; margin: 0; line-height: 1.38; display: flex; align-items: flex-start; gap: 8px; }
+    .survey-q { font-size: 1.14rem; font-weight: 600; color: #f0fdf4; margin: 0; line-height: 1.38; }
     .survey-hint { font-size: 0.8rem; color: #8ca396; }
     .survey-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .survey-chip {
@@ -685,139 +675,10 @@
     .travel-map-head span:first-child { display: inline-flex; align-items: center; gap: 6px; }
     .travel-map-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .travel-map-controls .btn { padding: 3px 9px; font-size: 0.72rem; }
-
-    /* Google Maps-style route & starting location bar */
-    .gmaps-route-panel {
-      background: #0d1310;
-      border-bottom: 1px solid #1f2b24;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .gmaps-origin-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .gmaps-origin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.8rem;
-      color: #f0fdf4;
-      font-weight: 600;
-    }
-    .gmaps-origin-ico {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent-pill-bg);
-      border: 1.5px solid var(--accent);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .gmaps-origin-edit {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex: 1 1 240px;
-      max-width: 440px;
-    }
-    .gmaps-origin-edit input {
-      flex: 1;
-      min-width: 0;
-      background: #141c18;
-      border: 1px solid #2c3830;
-      color: #e2eae4;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      outline: 0;
-    }
-    .gmaps-origin-edit input:focus { border-color: var(--accent); }
-    .gmaps-summary-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: #121a16;
-      border: 1px solid #223028;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
-    }
-    .gmaps-summary-main {
-      font-weight: 700;
-      color: var(--accent-soft);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .gmaps-legs-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      max-height: 164px;
-      overflow-y: auto;
-    }
-    .gmaps-leg-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: #111814;
-      border: 1px solid #1e2a23;
-      font-size: 0.76rem;
-    }
-    .gmaps-leg-route {
-      color: #e2eae4;
-      font-weight: 500;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .gmaps-leg-meta {
-      color: var(--accent-ink);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .gmaps-add-stop-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .gmaps-add-stop-row input {
-      flex: 1;
-      min-width: 0;
-      background: #141c18;
-      border: 1px solid #2c3830;
-      color: #e2eae4;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      outline: 0;
-    }
-    .gmaps-add-stop-row input:focus { border-color: var(--accent); }
-
-    .travel-map-canvas { width: 100%; height: 310px; z-index: 1; background: #18221d; }
+    .travel-map-canvas { width: 100%; height: 300px; z-index: 1; background: #18221d; }
 
     .travel-map-canvas .leaflet-tile-pane {
-      filter: brightness(92%) contrast(110%) saturate(102%);
+      filter: brightness(96%) contrast(106%) saturate(110%);
     }
     .travel-map-canvas .leaflet-control-zoom a {
       background: #111814 !important;
@@ -843,7 +704,7 @@
       gap: 5px;
       padding: 4px 9px 4px 6px;
       border-radius: 999px;
-      background: #0b100d;
+      background: #0c120f;
       color: #ffffff;
       border: 2.5px solid #ffffff;
       box-shadow: 0 6px 16px var(--accent-pin-shadow), 0 0 0 2px var(--accent);
@@ -862,10 +723,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      min-width: 22px;
+      min-width: 18px;
       height: 18px;
-      padding: 0 5px;
+      padding: 0 4px;
       border-radius: 999px;
       background: var(--accent);
       color: #06120c;
@@ -873,20 +733,20 @@
       font-weight: 900;
     }
     .meebo-pin-label {
-      max-width: 110px;
+      max-width: 105px;
       overflow: hidden;
       text-overflow: ellipsis;
       color: #f8fafc;
       letter-spacing: 0.01em;
     }
-    .meebo-detail-pin.home-pin {
-      background: #0c1411;
+    .meebo-detail-pin.origin-pin {
+      background: #082f49;
       border-color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.78), 0 0 0 2px var(--accent);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.72), 0 0 0 2px #38bdf8;
     }
-    .meebo-detail-pin.home-pin .meebo-pin-badge {
-      background: var(--accent);
-      color: #06120c;
+    .meebo-detail-pin.origin-pin .meebo-pin-badge {
+      background: #38bdf8;
+      color: #041b2d;
     }
 
     .places-grid {
@@ -1018,9 +878,8 @@
       background: rgba(11, 14, 12, 0.85);
       color: #e2eae4;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
       padding: 0;
     }
     .thumb-badge {
@@ -1333,8 +1192,7 @@
       color: inherit;
       cursor: pointer;
       padding: 0 2px;
-      display: inline-flex;
-      align-items: center;
+      font-size: 0.85rem;
       line-height: 1;
     }
     .chip { font-size: 0.78rem; color: var(--accent-ink); }
@@ -1386,7 +1244,7 @@
   <aside id="sidebar">
     <div class="side-top">
       <button id="clear" class="btn" type="button">+ New chat</button>
-      <button id="closeSideBtn" class="btn side-close" type="button" aria-label="Close chats"></button>
+      <button id="closeSideBtn" class="btn side-close" type="button" aria-label="Close chats">✕</button>
     </div>
     <input id="searchBox" class="side-search" placeholder="Search chats..." autocomplete="off" />
     <div class="filter-row" id="filterGroup">
@@ -1450,14 +1308,14 @@
     <header>
       <div class="brand">
         <button id="menuBtn" class="btn" type="button">Chats</button>
-        <span class="spark" id="brandSpark"></span>
+        <span class="spark">✦</span>
         <span id="brandName">Meebo</span>
 
         <div class="mode-switcher" id="modeSwitcher">
           <button id="modeTrigger" class="mode-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
             <span id="modeTriggerIcon"></span>
             <span id="modeTriggerLabel">Everyday</span>
-            <span class="mode-caret" id="modeCaret"></span>
+            <span class="mode-caret">▾</span>
           </button>
           <div id="modeMenu" class="mode-menu hidden" role="listbox">
             <div class="mode-menu-head">
@@ -1565,7 +1423,7 @@
         <div class="setting">
           <div class="setting-info">
             <strong>Favorite color</strong>
-            <span class="sub">Adjusts accents, glows, active buttons, route lines, pins &amp; highlights to match your color.</span>
+            <span class="sub">Adjusts accents, glows, active buttons, map pins &amp; highlights to match your color.</span>
           </div>
           <div class="seg">
             <div id="colorSwatches" class="color-swatches"></div>
@@ -1677,7 +1535,7 @@
             </div>
             <span id="modeBadge" class="mode-pill hidden">
               <span id="modeBadgeLabel"></span>
-              <button id="clearModeBtn" type="button" title="Exit generator mode" aria-label="Exit generator mode"></button>
+              <button id="clearModeBtn" type="button" title="Exit generator mode" aria-label="Exit generator mode">×</button>
             </span>
             <span id="attachStatus" class="chip"></span>
           </div>
@@ -1733,15 +1591,11 @@
       plane: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
       car: '<path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>',
       calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
-      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 0 0 0 0 4h4v-4Z"/>',
       map: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',
       pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-      home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>',
       lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
       check: '<polyline points="20 6 9 17 4 12"/>',
-      close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-      chevronDown: '<polyline points="6 9 12 15 18 9"/>',
-      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
       coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/>',
       dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/>',
       file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
@@ -1759,7 +1613,7 @@
     };
 
     const CHIP_ICON_MAP = {
-      "Use current location": "home",
+      "Use current location": "pin",
       "Skip for now": "skip",
       "Tokyo & Kyoto": "plane",
       "Amalfi Coast, Italy": "pin",
@@ -1780,9 +1634,9 @@
       "Relaxation & Wellness": "heart",
       "Nightlife & Exploration": "sparkle",
       "Hotel": "bed",
-      "Airbnb": "home",
+      "Airbnb": "bed",
       "Boutique / Resort": "bed",
-      "Cabin / Villa": "home",
+      "Cabin / Villa": "bed",
       "Hostel": "bed",
       "No preference": "check",
       "Backpacker (<$1,000)": "wallet",
@@ -1808,19 +1662,6 @@
       return svg;
     }
 
-    function svgMarkup(name, extraCls = "") {
-      const cls = ("ico " + extraCls).trim();
-      return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.sparkle}</svg>`;
-    }
-
-    function makeCloseIcon(extraCls = "ico-sm") {
-      return svgIcon("close", extraCls);
-    }
-
-    function makeStarIcon(filled = true, extraCls = "ico-sm") {
-      return svgIcon("star", (filled ? "ico-star " : "") + extraCls);
-    }
-
     function makeRegenButton() {
       const regen = el("button", "regen-btn");
       regen.type = "button";
@@ -1829,10 +1670,6 @@
       return regen;
     }
 
-    brandSpark.append(svgIcon("sparkle", "ico-lg"));
-    modeCaret.append(svgIcon("chevronDown", "ico-sm"));
-    closeSideBtn.append(makeCloseIcon("ico"));
-    clearModeBtn.append(makeCloseIcon("ico-sm"));
     tkHeadTitle.prepend(svgIcon("compass", "ico-sm"));
     modalTitle.prepend(svgIcon("lock", "ico-lg"));
     everydayOptTitle.prepend(svgIcon("sparkle", "ico-sm"));
@@ -1842,12 +1679,28 @@
     grpMemTitle.prepend(svgIcon("shield", "ico-sm"));
     grpDataTitle.prepend(svgIcon("file", "ico-sm"));
 
-    function getCurrentAccentHex() {
-      const val = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-      return /^#[0-9a-fA-F]{6}$/.test(val) ? val : DEFAULT_FAV_COLOR;
+    function hexToRgb(hex) {
+      const clean = String(hex || "").replace("#", "").trim();
+      const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+      if (!/^[0-9a-fA-F]{6}$/.test(full)) return { r: 52, g: 211, b: 153 };
+      return {
+        r: parseInt(full.slice(0, 2), 16),
+        g: parseInt(full.slice(2, 4), 16),
+        b: parseInt(full.slice(4, 6), 16),
+      };
     }
 
-    const activeRouteSyncCallbacks = new Set();
+    function rgbToHex(r, g, b) {
+      const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+      return "#" + [clamp(r), clamp(g), clamp(b)].map((v) => v.toString(16).padStart(2, "0")).join("");
+    }
+
+    function mixHex(hexA, hexB, weightB) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const w = Math.max(0, Math.min(1, weightB));
+      return rgbToHex(a.r * (1 - w) + b.r * w, a.g * (1 - w) + b.g * w, a.b * (1 - w) + b.b * w);
+    }
 
     function applyFavoriteColor(hex) {
       const baseHex = /^#[0-9a-fA-F]{6}$/.test(String(hex || "").trim()) ? hex.trim() : DEFAULT_FAV_COLOR;
@@ -1878,10 +1731,6 @@
       favColorPicker.value = baseHex;
       colorSwatches.querySelectorAll(".swatch-btn").forEach((sw) => {
         sw.classList.toggle("active", sw.dataset.hex.toLowerCase() === baseHex.toLowerCase());
-      });
-
-      activeRouteSyncCallbacks.forEach((fn) => {
-        try { fn(baseHex); } catch {}
       });
     }
 
@@ -1960,7 +1809,6 @@
         placeholder: "e.g., Weirton, WV or 155 Township Rd 431, Weirton, WV...",
         chips: ["Use current location", "Skip for now"],
         multi: false,
-        titleIcon: "home",
       },
       {
         key: "location",
@@ -2072,45 +1920,24 @@
       return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
     }
 
-    function getTravelMethod(miles, category = "") {
-      const c = String(category || "").toLowerCase();
-      if (c.includes("airport") || c.includes("flight")) return "Drive to airport";
+    function getTravelMethod(miles) {
       if (typeof miles !== "number" || !Number.isFinite(miles)) return "Drive";
       if (miles < 15) return "Local drive";
-      if (miles < 320) return "Road trip drive";
-      return "Long drive / flight";
+      if (miles < 320) return "Road trip";
+      return "Flight";
     }
 
-    function estimateMinutesFromMiles(miles, category = "") {
-      if (typeof miles !== "number" || !Number.isFinite(miles) || miles < 0) return 0;
-      const method = getTravelMethod(miles, category);
-      const speedMph = method === "Local drive" ? 28 : 54;
-      return Math.max(1, Math.round((miles / speedMph) * 60));
-    }
-
-    function formatDurationMinutes(totalMinutes) {
-      const mins = Math.max(0, Math.round(Number(totalMinutes) || 0));
-      const hours = Math.floor(mins / 60);
-      const rem = mins % 60;
-      if (!hours) return `${rem} min`;
-      return `${hours} hr ${rem} min`;
-    }
-
-    function formatMilesShort(miles) {
-      if (typeof miles !== "number" || !Number.isFinite(miles)) return "";
-      if (miles < 1) return `${Math.round(miles * 5280)} ft`;
-      if (miles < 100) return `${miles.toFixed(1)} mi`;
-      return `${Math.round(miles).toLocaleString()} mi`;
-    }
-
-    function formatTravelTimeFromMiles(miles, category = "") {
+    function formatTravelTimeFromMiles(miles) {
       if (typeof miles !== "number" || !Number.isFinite(miles) || miles < 0) return "";
-      const method = getTravelMethod(miles, category);
-      const dur = formatDurationMinutes(estimateMinutesFromMiles(miles, category));
-      return `~${dur} · ${method}`;
+      const method = getTravelMethod(miles);
+      const speedMph = method === "Local drive" ? 28 : method === "Road trip" ? 54 : 430;
+      const totalMinutes = Math.max(1, Math.round((miles / speedMph) * 60));
+      const hours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      return `~${hours} hr ${mins} min · ${method}`;
     }
 
-    function formatDistanceAndTime(miles, category = "") {
+    function formatDistanceAndTime(miles) {
       if (typeof miles !== "number" || !Number.isFinite(miles)) return "";
       const km = miles * 1.60934;
       const distStr =
@@ -2119,7 +1946,7 @@
           : miles < 100
             ? `${miles.toFixed(1)} mi (${km.toFixed(1)} km)`
             : `${Math.round(miles).toLocaleString()} mi (${Math.round(km).toLocaleString()} km)`;
-      const timeAndMethod = formatTravelTimeFromMiles(miles, category);
+      const timeAndMethod = formatTravelTimeFromMiles(miles);
       return timeAndMethod ? `${distStr} · ${timeAndMethod}` : distStr;
     }
 
@@ -2130,7 +1957,7 @@
         return {
           lat: Number(parenMatch[1]),
           lng: Number(parenMatch[2]),
-          label: q.replace(/\s*\([^)]+\)/, "").trim() || "Home",
+          label: q.replace(/\s*\([^)]+\)/, "").trim() || "Current Location",
         };
       }
       const hasStateOrComma = /,|\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b/i.test(q);
@@ -2186,7 +2013,7 @@
       return new Promise((resolve) => {
         if (!navigator.geolocation) return resolve(null);
         navigator.geolocation.getCurrentPosition(
-          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "Home" }),
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "Your Location" }),
           () => resolve(null),
           { timeout: 3000, maximumAge: 300000 }
         );
@@ -2348,7 +2175,6 @@
       if (!c.tripState) {
         c.tripState = {
           homeAddress: "",
-          routeStops: [],
           pins: [],
           budget: { flights: 450, lodging: 600, food: 300, activities: 200 },
           packing: [
@@ -2360,41 +2186,7 @@
           phrases: [],
         };
       }
-      if (!Array.isArray(c.tripState.routeStops)) c.tripState.routeStops = [];
       return c.tripState;
-    }
-
-    function mergeRouteStops(c, incomingPlaces = [], destinationHint = "") {
-      if (!c) return [];
-      const st = ensureTripState(c);
-      const list = Array.isArray(incomingPlaces) ? incomingPlaces : [];
-      for (const raw of list) {
-        if (!raw || !raw.name) continue;
-        const cleanName = String(raw.name).trim();
-        const existing = st.routeStops.find(
-          (item) => item.name.toLowerCase() === cleanName.toLowerCase()
-        );
-        if (existing) {
-          if (typeof raw.lat === "number") existing.lat = raw.lat;
-          if (typeof raw.lng === "number") existing.lng = raw.lng;
-          if (raw.category && !existing.category) existing.category = raw.category;
-          if (raw.note && !existing.note) existing.note = raw.note;
-          if (raw.cost && !existing.cost) existing.cost = raw.cost;
-          if (destinationHint && !existing.destination) existing.destination = destinationHint;
-        } else {
-          st.routeStops.push({
-            id: String(Date.now() + Math.random()),
-            name: cleanName,
-            category: raw.category || "Stop",
-            note: raw.note || "",
-            cost: raw.cost || "",
-            lat: typeof raw.lat === "number" ? raw.lat : undefined,
-            lng: typeof raw.lng === "number" ? raw.lng : undefined,
-            destination: destinationHint || "",
-          });
-        }
-      }
-      return st.routeStops;
     }
 
     function sendCircleBackPrompt(text) {
@@ -2429,7 +2221,6 @@
           if (!st.pins.some((x) => x.name === pinObj.name)) {
             st.pins.unshift(pinObj);
           }
-          mergeRouteStops(c, [item], "");
         }
         pinScopeTab = "chat";
       }
@@ -2481,10 +2272,9 @@
             const top = el("div", "tk-pin-top");
             const titleRow = el("div", "tk-pin-title");
             titleRow.append(svgIcon("pin", "ico-sm"), el("span", "", p.name));
-            const del = el("button", "icon-btn");
+            const del = el("button", "icon-btn", "×");
             del.type = "button";
             del.title = "Remove pin";
-            del.append(makeCloseIcon("ico-sm"));
             del.onclick = () => {
               list.splice(idx, 1);
               save();
@@ -2601,9 +2391,8 @@
             renderTravelToolkit();
           };
           lbl.append(cb, el("span", "", pk.text));
-          const del = el("button", "icon-btn");
+          const del = el("button", "icon-btn", "×");
           del.type = "button";
-          del.append(makeCloseIcon("ico-sm"));
           del.onclick = () => {
             st.packing.splice(idx, 1);
             save();
@@ -2650,19 +2439,13 @@
       renderTravelToolkit();
     };
 
-    function formatRatingBadge(val) {
-      const span = el("span", "rating-inline");
-      span.append(makeStarIcon(true, "ico-sm"), el("span", "", Number(val || 4.8).toFixed(1)));
-      return span;
-    }
-
     function openPlaceDetailModal(place, distAndTimeText = "") {
       modalCurrentPlace = place;
       detailTitle.textContent = place.name || "Place Details";
       detailMeta.textContent = [
         place.category || "Spot",
         place.cost || "",
-        place.rating ? Number(place.rating).toFixed(1) + " rating" : "",
+        place.rating ? "★ " + Number(place.rating).toFixed(1) : "",
         distAndTimeText || "",
       ]
         .filter(Boolean)
@@ -2695,7 +2478,10 @@
       revs.forEach((rv) => {
         const box = el("div", "detail-review-item");
         const top = el("div", "detail-review-top");
-        top.append(el("span", "", rv.author || "Traveler"), formatRatingBadge(rv.rating));
+        top.append(
+          el("span", "", rv.author || "Traveler"),
+          el("span", "", "★ " + Number(rv.rating || 4.8).toFixed(1))
+        );
         box.append(top, el("div", "", '"' + (rv.text || "") + '"'));
         detailReviews.append(box);
       });
@@ -2836,9 +2622,8 @@
           box.append(img);
           if (p.type === "video") box.append(el("span", "thumb-badge", "Video"));
           if (onRemove) {
-            const x = el("button", "thumb-x");
+            const x = el("button", "thumb-x", "×");
             x.type = "button";
-            x.append(makeCloseIcon("ico-sm"));
             x.onclick = () => onRemove(idx);
             box.append(x);
           }
@@ -2847,9 +2632,8 @@
           const pill = el("span", "file-pill");
           pill.append(svgIcon("file", "ico-sm"), el("span", "", p.name || "File"));
           if (onRemove) {
-            const x = el("button", "icon-btn");
+            const x = el("button", "icon-btn", "×");
             x.type = "button";
-            x.append(makeCloseIcon("ico-sm"));
             x.onclick = () => onRemove(idx);
             pill.append(x);
           }
@@ -3041,24 +2825,21 @@
       return code;
     }
 
-    function categoryIconName(cat) {
+    function categoryBadgeChar(cat) {
       const c = String(cat || "").toLowerCase();
-      if (c.includes("airport") || c.includes("flight")) return "plane";
-      if (c.includes("airbnb") || c.includes("stay") || c.includes("hotel") || c.includes("resort") || c.includes("cabin") || c.includes("home")) return "home";
-      if (c.includes("food") || c.includes("dining") || c.includes("cafe") || c.includes("restaurant")) return "food";
-      if (c.includes("park") || c.includes("hike") || c.includes("nature") || c.includes("trail") || c.includes("mountain")) return "mountain";
-      if (c.includes("museum") || c.includes("culture") || c.includes("art") || c.includes("historic")) return "landmark";
-      return "pin";
+      if (c.includes("food") || c.includes("dining") || c.includes("cafe") || c.includes("restaurant")) return "🍽";
+      if (c.includes("stay") || c.includes("hotel") || c.includes("resort") || c.includes("cabin")) return "🛏";
+      if (c.includes("park") || c.includes("hike") || c.includes("nature") || c.includes("trail")) return "⛰";
+      if (c.includes("museum") || c.includes("culture") || c.includes("art") || c.includes("historic")) return "🏛";
+      return "📍";
     }
 
-    function createDetailPinIcon(indexNum, labelText, categoryText, isHome = false) {
+    function createDetailPinIcon(indexNum, labelText, categoryText, isOrigin = false) {
       const shortLabel = String(labelText || "").split(",")[0].trim().slice(0, 18);
-      const badgeContent = isHome
-        ? `${svgMarkup("home", "ico-sm")}<span>Home</span>`
-        : `<span>#${indexNum}</span>${svgMarkup(categoryIconName(categoryText), "ico-sm")}`;
+      const badge = isOrigin ? "HOME" : `#${indexNum} ${categoryBadgeChar(categoryText)}`;
       return window.L.divIcon({
         className: "meebo-pin-wrap",
-        html: `<div class="meebo-detail-pin ${isHome ? "home-pin" : ""}"><span class="meebo-pin-badge">${badgeContent}</span><span class="meebo-pin-label">${escapeHtml(shortLabel)}</span></div>`,
+        html: `<div class="meebo-detail-pin ${isOrigin ? "origin-pin" : ""}"><span class="meebo-pin-badge">${escapeHtml(badge)}</span><span class="meebo-pin-label">${escapeHtml(shortLabel)}</span></div>`,
         iconSize: [0, 0],
         iconAnchor: [0, 0],
         popupAnchor: [0, -34],
@@ -3090,356 +2871,149 @@
         deck.append(ov);
       }
 
-      const conv = active();
-      const tripState = conv ? ensureTripState(conv) : null;
-      const initialPlaces = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
-      if (conv) {
-        mergeRouteStops(conv, initialPlaces, td.destination || "");
-        save();
-      }
-
-      const routeStops = tripState ? tripState.routeStops : initialPlaces;
+      const rawPlaces = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
       const distLineEls = new Map();
       const distTextMap = new Map();
-      const distHeadLabel = el("span", "sub", "Calculating route...");
+      const distHeadLabel = el("span", "sub", "Checking distance & time...");
+
+      const setAllDistances = (labelText, computeFn) => {
+        distHeadLabel.textContent = labelText;
+        rawPlaces.forEach((p) => {
+          const line = distLineEls.get(p);
+          if (!line) return;
+          const val = computeFn ? computeFn(p) : "";
+          const out = val || "Distance & time unavailable";
+          distTextMap.set(p, out);
+          line.textContent = out;
+        });
+      };
 
       let mapInstance = null;
       let mapWrap = null;
       let mapDiv = null;
-      let routeHaloLine = null;
-      let routeColorLine = null;
-      let routeVisible = true;
-      let currentPoints = [];
-      let originMarker = null;
-      const stopMarkers = [];
-      const markersByKey = new Map();
+      let routeLine = null;
+      const markersByPlace = new Map();
+      const bounds = [];
+      const latLngs = [];
 
-      const originLabelEl = el("span", "", "Home: Detecting...");
-      const originInput = el("input");
-      originInput.placeholder = "Set home or starting address...";
-      const savedOrigin = tripState?.homeAddress || surveyDraft.answers.homeAddress || "";
-      if (savedOrigin && savedOrigin !== "Skip for now" && savedOrigin !== "Use current location") {
-        originInput.value = savedOrigin;
-      }
-
-      const summaryMainEl = el("span", "gmaps-summary-main", "Building route legs...");
-      const summaryDestEl = el("span", "sub", "");
-      const legsListEl = el("div", "gmaps-legs-list");
-
-      const addStopInput = el("input");
-      addStopInput.placeholder = "Add stop to route (e.g., Airbnb, Airport, Diner)...";
-      const addStopBtn = el("button", "btn active", "+ Add stop");
-      addStopBtn.type = "button";
-
-      let currentOriginCoords = null;
-
-      const applyRouteLineLayers = (points, accentHex) => {
-        if (!mapInstance || !window.L) return;
-        if (routeHaloLine) { routeHaloLine.remove(); routeHaloLine = null; }
-        if (routeColorLine) { routeColorLine.remove(); routeColorLine = null; }
-        currentPoints = Array.isArray(points) ? points : [];
-        if (currentPoints.length > 1 && routeVisible) {
-          // High-contrast dark casing underneath so the route line stands out over light/green terrain
-          routeHaloLine = window.L.polyline(currentPoints, {
-            color: "#050907",
-            weight: 8,
-            opacity: 0.9,
-            lineCap: "round",
-            lineJoin: "round",
+      const mountOrInitMap = (focusLatLng = null, focusMarker = null) => {
+        if (!mapDiv || !window.L) return;
+        if (!mapInstance) {
+          mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
+          window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            attribution: "&copy; OpenStreetMap",
           }).addTo(mapInstance);
 
-          routeColorLine = window.L.polyline(currentPoints, {
-            color: accentHex || getCurrentAccentHex(),
-            weight: 4.5,
-            opacity: 1,
-            dashArray: "9, 7",
-            lineCap: "round",
-            lineJoin: "round",
-          }).addTo(mapInstance);
-        }
-      };
-
-      const onColorChange = (newHex) => {
-        applyRouteLineLayers(currentPoints, newHex);
-      };
-      activeRouteSyncCallbacks.add(onColorChange);
-
-      const rebuildMapAndLegs = async () => {
-        if (!currentOriginCoords) {
-          currentOriginCoords = await getDeviceCoords();
-        }
-        if (!currentOriginCoords) {
-          currentOriginCoords = await geocodePlaceQuery("Weirton, WV");
-        }
-
-        const originName = currentOriginCoords?.label || originInput.value.trim() || "Home";
-        originLabelEl.textContent = originName;
-
-        for (const st of routeStops) {
-          if (typeof st.lat !== "number" || typeof st.lng !== "number") {
-            const g = await geocodePlaceQuery(st.name + (st.destination ? " " + st.destination : ""));
-            if (g) {
-              st.lat = g.lat;
-              st.lng = g.lng;
-            }
-          }
-        }
-
-        const geoStops = routeStops.filter((s) => typeof s.lat === "number" && typeof s.lng === "number");
-        if (geoStops.length && mapWrap && mapWrap.classList.contains("hidden")) {
-          mapWrap.classList.remove("hidden");
-        }
-
-        if (mapDiv && window.L && geoStops.length) {
-          if (!mapInstance) {
-            mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
-            window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-              maxZoom: 18,
-              attribution: "&copy; OpenStreetMap",
+          rawPlaces.forEach((p, idx) => {
+            if (typeof p.lat !== "number" || typeof p.lng !== "number") return;
+            const latLng = [p.lat, p.lng];
+            latLngs.push(latLng);
+            bounds.push(latLng);
+            const mk = window.L.marker(latLng, {
+              icon: createDetailPinIcon(idx + 1, p.name, p.category, false),
             }).addTo(mapInstance);
-          }
-
-          if (originMarker) { originMarker.remove(); originMarker = null; }
-          stopMarkers.forEach((mObj) => mObj.remove());
-          stopMarkers.length = 0;
-          markersByKey.clear();
-
-          const allPoints = [];
-          if (currentOriginCoords && typeof currentOriginCoords.lat === "number" && typeof currentOriginCoords.lng === "number") {
-            const oLatLng = [currentOriginCoords.lat, currentOriginCoords.lng];
-            allPoints.push(oLatLng);
-            originMarker = window.L.marker(oLatLng, {
-              icon: createDetailPinIcon(0, originName, "Home", true),
-            })
-              .addTo(mapInstance)
-              .bindPopup("<strong>Home: " + escapeHtml(originName) + "</strong>");
-          }
-
-          geoStops.forEach((s, idx) => {
-            const sLatLng = [s.lat, s.lng];
-            allPoints.push(sLatLng);
-            const mk = window.L.marker(sLatLng, {
-              icon: createDetailPinIcon(idx + 1, s.name, s.category, false),
-            })
-              .addTo(mapInstance)
-              .bindPopup(
-                "<strong>#" + (idx + 1) + " " + escapeHtml(s.name) + "</strong><br/>" +
-                escapeHtml(s.category || "Stop") + (s.cost ? " · " + escapeHtml(s.cost) : "") +
-                (s.note ? "<br/><small>" + escapeHtml(s.note) + "</small>" : "")
-              );
-            stopMarkers.push(mk);
-            markersByKey.set(s.name.toLowerCase(), { marker: mk, latLng: sLatLng });
+            mk.bindPopup(
+              "<strong>" + escapeHtml(p.name) + "</strong><br/>" +
+              escapeHtml(p.category || "") + (p.cost ? " · " + escapeHtml(p.cost) : "") +
+              (p.note ? "<br/><small>" + escapeHtml(p.note) + "</small>" : "")
+            );
+            markersByPlace.set(p, { marker: mk, latLng });
           });
 
-          applyRouteLineLayers(allPoints, getCurrentAccentHex());
-
-          if (allPoints.length > 1) {
-            mapInstance.fitBounds(allPoints, { padding: [36, 36] });
-          } else if (allPoints.length === 1) {
-            mapInstance.setView(allPoints[0], 13);
+          if (latLngs.length > 1) {
+            routeLine = window.L.polyline(latLngs, {
+              color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#34d399",
+              weight: 3.5,
+              opacity: 0.9,
+              dashArray: "7, 8",
+            }).addTo(mapInstance);
           }
-          mapInstance.invalidateSize();
         }
-
-        // Compute legs: Home -> Stop 1 -> Stop 2 ...
-        legsListEl.innerHTML = "";
-        let totalMiles = 0;
-        let totalMins = 0;
-        let prevName = originName;
-        let prevCoords = currentOriginCoords;
-
-        routeStops.forEach((s, idx) => {
-          const hasCoords = typeof s.lat === "number" && typeof s.lng === "number";
-          const canMeasure =
-            hasCoords &&
-            prevCoords &&
-            typeof prevCoords.lat === "number" &&
-            typeof prevCoords.lng === "number";
-
-          const legRow = el("div", "gmaps-leg-item");
-          const legRoute = el("span", "gmaps-leg-route");
-          if (idx === 0) legRoute.append(svgIcon("home", "ico-sm"));
-          else legRoute.append(svgIcon("pin", "ico-sm"));
-          legRoute.append(el("span", "", `${idx + 1}. ${prevName} -> ${s.name}`));
-
-          const legMeta = el("span", "gmaps-leg-meta");
-          if (canMeasure) {
-            const miles = haversineMiles(prevCoords.lat, prevCoords.lng, s.lat, s.lng);
-            const mins = estimateMinutesFromMiles(miles, s.category);
-            const method = getTravelMethod(miles, s.category);
-            totalMiles += miles;
-            totalMins += mins;
-            legMeta.textContent = `${formatMilesShort(miles)} · ~${formatDurationMinutes(mins)} (${method})`;
-          } else {
-            legMeta.textContent = "Locating...";
-          }
-
-          legRow.append(legRoute, legMeta);
-          legsListEl.append(legRow);
-
-          if (currentOriginCoords && hasCoords) {
-            const fromStartMiles = haversineMiles(currentOriginCoords.lat, currentOriginCoords.lng, s.lat, s.lng);
-            const infoStr = formatDistanceAndTime(fromStartMiles, s.category);
-            distTextMap.set(s.name.toLowerCase(), infoStr);
-            const cardDistEl = distLineEls.get(s.name.toLowerCase());
-            if (cardDistEl) cardDistEl.textContent = infoStr;
-          }
-
-          prevName = s.name;
-          if (hasCoords) prevCoords = { lat: s.lat, lng: s.lng };
-        });
-
-        const finalDest = routeStops.length ? routeStops[routeStops.length - 1].name : (td.destination || "Destination");
-        if (routeStops.length > 0 && totalMiles > 0) {
-          summaryMainEl.textContent =
-            `Total Drive: ${formatMilesShort(totalMiles)} · Est. ~${formatDurationMinutes(totalMins)} (${routeStops.length} stop${routeStops.length === 1 ? "" : "s"})`;
-          summaryDestEl.textContent = `To ${finalDest}`;
-          distHeadLabel.textContent = `${formatMilesShort(totalMiles)} · ~${formatDurationMinutes(totalMins)}`;
-        } else if (routeStops.length > 0) {
-          summaryMainEl.textContent = `${routeStops.length} stop${routeStops.length === 1 ? "" : "s"} in route`;
-          summaryDestEl.textContent = `To ${finalDest}`;
-          distHeadLabel.textContent = `${routeStops.length} stops`;
-        } else {
-          summaryMainEl.textContent = "Add stops or chat to build your route";
-          summaryDestEl.textContent = "";
-          distHeadLabel.textContent = "Ready";
+        mapInstance.invalidateSize();
+        if (focusLatLng) {
+          mapInstance.setView(focusLatLng, 14, { animate: true });
+          if (focusMarker) focusMarker.openPopup();
+        } else if (bounds.length === 1) {
+          mapInstance.setView(bounds[0], 13);
+        } else if (bounds.length > 1) {
+          mapInstance.fitBounds(bounds, { padding: [36, 36] });
         }
       };
 
       const focusPlaceOnMap = async (place) => {
-        if (!place || !place.name) return;
-        const key = String(place.name).toLowerCase();
-        const stopObj = routeStops.find((s) => s.name.toLowerCase() === key) || place;
-        if (typeof stopObj.lat !== "number" || typeof stopObj.lng !== "number") {
-          const g = await geocodePlaceQuery(stopObj.name + (td.destination ? " " + td.destination : ""));
+        if (typeof place.lat !== "number" || typeof place.lng !== "number") {
+          const g = await geocodePlaceQuery(place.name + (td.destination ? " " + td.destination : ""));
           if (g) {
-            stopObj.lat = g.lat;
-            stopObj.lng = g.lng;
-            await rebuildMapAndLegs();
+            place.lat = g.lat;
+            place.lng = g.lng;
           }
         }
         if (mapWrap) {
           mapWrap.classList.remove("hidden");
           mapWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
-        const entry = markersByKey.get(key);
-        if (entry && mapInstance) {
-          mapInstance.setView(entry.latLng, 13, { animate: true });
-          entry.marker.openPopup();
+        const entry = markersByPlace.get(place);
+        if (entry) {
+          mountOrInitMap(entry.latLng, entry.marker);
+        } else if (typeof place.lat === "number" && typeof place.lng === "number") {
+          const ll = [place.lat, place.lng];
+          mountOrInitMap(ll, null);
+          if (mapInstance) {
+            const mk = window.L.marker(ll, {
+              icon: createDetailPinIcon("★", place.name, place.category, false),
+            }).addTo(mapInstance);
+            mk.bindPopup("<strong>" + escapeHtml(place.name) + "</strong>").openPopup();
+          }
         }
       };
 
-      const hasInitialGeo = routeStops.some((p) => typeof p.lat === "number" && typeof p.lng === "number");
-      if ((hasInitialGeo || routeStops.length || initialPlaces.length) && window.L) {
+      const hasInitialGeo = rawPlaces.some((p) => typeof p.lat === "number" && typeof p.lng === "number");
+      if ((hasInitialGeo || rawPlaces.length) && window.L) {
         mapWrap = el("div", "travel-map-wrap" + (hasInitialGeo ? "" : " hidden"));
         const mHead = el("div", "travel-map-head");
         const mTitle = el("span");
-        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Route & Trip Map"));
+        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Trip Map"));
 
         const controls = el("div", "travel-map-controls");
-        const fitBtn = el("button", "btn", "Fit route");
+        const fitBtn = el("button", "btn", "Fit all");
         fitBtn.type = "button";
         const routeBtn = el("button", "btn active", "Route line");
         routeBtn.type = "button";
         controls.append(distHeadLabel, fitBtn, routeBtn);
         mHead.append(mTitle, controls);
 
-        const routePanel = el("div", "gmaps-route-panel");
-        const originRow = el("div", "gmaps-origin-row");
-        const originBadge = el("div", "gmaps-origin-badge");
-        const homeBadge = el("span", "gmaps-origin-ico");
-        homeBadge.append(svgIcon("home", "ico-sm"));
-        originBadge.append(homeBadge, originLabelEl);
-
-        const originEdit = el("div", "gmaps-origin-edit");
-        const setOriginBtn = el("button", "btn", "Set home");
-        setOriginBtn.type = "button";
-        const gpsBtn = el("button", "btn", "GPS");
-        gpsBtn.type = "button";
-
-        const applyOriginQuery = async () => {
-          const q = originInput.value.trim();
-          if (!q) return;
-          originLabelEl.textContent = "Locating home...";
-          const g = await geocodePlaceQuery(q);
-          if (g) {
-            currentOriginCoords = g;
-            if (conv) {
-              ensureTripState(conv).homeAddress = q;
-              save();
-            }
-            await rebuildMapAndLegs();
-          } else {
-            originLabelEl.textContent = q;
-          }
-        };
-
-        setOriginBtn.onclick = applyOriginQuery;
-        originInput.onkeydown = (e) => {
-          if (e.key === "Enter") { e.preventDefault(); applyOriginQuery(); }
-        };
-        gpsBtn.onclick = async () => {
-          originLabelEl.textContent = "Getting GPS...";
-          const coords = await getDeviceCoords();
-          if (coords) {
-            currentOriginCoords = coords;
-            originInput.value = coords.label;
-            if (conv) {
-              ensureTripState(conv).homeAddress = coords.label;
-              save();
-            }
-            await rebuildMapAndLegs();
-          } else {
-            originLabelEl.textContent = "GPS unavailable — type home address";
-          }
-        };
-
-        originEdit.append(originInput, setOriginBtn, gpsBtn);
-        originRow.append(originBadge, originEdit);
-
-        const summaryStrip = el("div", "gmaps-summary-strip");
-        summaryStrip.append(summaryMainEl, summaryDestEl);
-
-        const addStopAction = async () => {
-          const val = addStopInput.value.trim();
-          if (!val || !conv) return;
-          addStopInput.value = "";
-          mergeRouteStops(conv, [{ name: val, category: "Custom Stop" }], td.destination || "");
-          save();
-          await rebuildMapAndLegs();
-        };
-        addStopBtn.onclick = addStopAction;
-        addStopInput.onkeydown = (e) => {
-          if (e.key === "Enter") { e.preventDefault(); addStopAction(); }
-        };
-        const addStopRow = el("div", "gmaps-add-stop-row");
-        addStopRow.append(addStopInput, addStopBtn);
-
-        routePanel.append(originRow, summaryStrip, legsListEl, addStopRow);
-
         mapDiv = el("div", "travel-map-canvas");
-        mapWrap.append(mHead, routePanel, mapDiv);
+        mapWrap.append(mHead, mapDiv);
         deck.append(mapWrap);
 
         routeBtn.onclick = () => {
-          routeVisible = !routeBtn.classList.contains("active");
+          if (!routeLine || !mapInstance) return;
+          const routeVisible = !routeBtn.classList.contains("active");
           routeBtn.classList.toggle("active", routeVisible);
-          applyRouteLineLayers(currentPoints, getCurrentAccentHex());
+          if (routeVisible) routeLine.addTo(mapInstance);
+          else routeLine.remove();
         };
-        fitBtn.onclick = () => rebuildMapAndLegs();
+        fitBtn.onclick = () => mountOrInitMap(null, null);
+
+        if (hasInitialGeo) {
+          setTimeout(() => {
+            if (mapDiv.isConnected) mountOrInitMap(null, null);
+          }, 40);
+        }
       }
 
-      if (initialPlaces.length) {
+      if (rawPlaces.length) {
         const grid = el("div", "places-grid");
-        initialPlaces.forEach((p) => {
+        rawPlaces.forEach((p) => {
           const card = el("div", "place-card");
           const top = el("div", "place-top");
           top.append(
             el("div", "place-name", p.name),
             el("span", "place-cat", p.category || "Spot")
           );
-          const distLine = el("div", "place-dist-line", "Checking drive & time...");
-          distLineEls.set(String(p.name).toLowerCase(), distLine);
+          const distLine = el("div", "place-dist-line", "Checking distance & time...");
+          distLineEls.set(p, distLine);
 
           card.append(top, distLine);
           if (p.note) card.append(el("div", "place-note", p.note));
@@ -3455,8 +3029,7 @@
 
           const revBtn = el("button", "btn", "Reviews");
           revBtn.type = "button";
-          revBtn.onclick = () =>
-            openPlaceDetailModal(p, distTextMap.get(String(p.name).toLowerCase()) || "");
+          revBtn.onclick = () => openPlaceDetailModal(p, distTextMap.get(p) || "");
           btns.append(revBtn);
 
           const pinBtn = el("button", "btn active", "+ Pin");
@@ -3475,10 +3048,55 @@
       }
 
       setTimeout(async () => {
-        if (savedOrigin && savedOrigin !== "Skip for now" && savedOrigin !== "Use current location") {
-          currentOriginCoords = await geocodePlaceQuery(savedOrigin);
+        const c = active();
+        const savedHome = c?.tripState?.homeAddress || surveyDraft.answers.homeAddress || "";
+        let originCoords = null;
+        if (savedHome && savedHome !== "Skip for now" && savedHome !== "Use current location") {
+          originCoords = await geocodePlaceQuery(savedHome);
         }
-        await rebuildMapAndLegs();
+        if (!originCoords) {
+          originCoords = await getDeviceCoords();
+        }
+        if (!originCoords) {
+          originCoords = await geocodePlaceQuery("Weirton, WV");
+        }
+
+        if (!originCoords) {
+          setAllDistances("Set home or allow location for distance & time", null);
+          return;
+        }
+
+        for (const p of rawPlaces) {
+          if (typeof p.lat !== "number" || typeof p.lng !== "number") {
+            const g = await geocodePlaceQuery(p.name + (td.destination ? " " + td.destination : ""));
+            if (g) {
+              p.lat = g.lat;
+              p.lng = g.lng;
+            }
+          }
+        }
+
+        const anyGeoNow = rawPlaces.some((p) => typeof p.lat === "number" && typeof p.lng === "number");
+        if (anyGeoNow && mapWrap && mapWrap.classList.contains("hidden")) {
+          mapWrap.classList.remove("hidden");
+        }
+        if (anyGeoNow && mapDiv && mapDiv.isConnected) {
+          mountOrInitMap(null, null);
+          if (mapInstance) {
+            window.L.marker([originCoords.lat, originCoords.lng], {
+              icon: createDetailPinIcon(0, originCoords.label || "Starting Point", "Home", true),
+            })
+              .addTo(mapInstance)
+              .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
+          }
+        }
+
+        setAllDistances("From: " + (originCoords.label || "Your Location"), (p) => {
+          if (typeof p.lat === "number" && typeof p.lng === "number") {
+            return formatDistanceAndTime(haversineMiles(originCoords.lat, originCoords.lng, p.lat, p.lng));
+          }
+          return "";
+        });
       }, 80);
 
       return deck;
@@ -3641,10 +3259,7 @@
 
       const body = el("div", "survey-step-body");
       const qHead = el("div", "survey-q-head");
-      const qTitle = el("h3", "survey-q");
-      if (st.titleIcon) qTitle.append(svgIcon(st.titleIcon, "ico-lg"));
-      qTitle.append(el("span", "", st.question));
-      qHead.append(qTitle, el("div", "survey-hint", st.hint));
+      qHead.append(el("h3", "survey-q", st.question), el("div", "survey-hint", st.hint));
       body.append(qHead);
 
       const input = el("input", "survey-input");
@@ -3687,7 +3302,7 @@
                 input.value = coords.label + " (" + coords.lat.toFixed(3) + ", " + coords.lng.toFixed(3) + ")";
               } else {
                 input.value = "";
-                input.placeholder = "Location unavailable — type your home city, state, or address...";
+                input.placeholder = "Location unavailable — type your city, state, or address...";
               }
             });
             return;
@@ -3725,7 +3340,7 @@
 
       const foot = el("div", "survey-foot");
       const leftFoot = el("div", "seg");
-      const backBtn = el("button", "btn", "Back");
+      const backBtn = el("button", "btn", "← Back");
       backBtn.type = "button";
       backBtn.disabled = surveyDraft.step === 0;
       backBtn.onclick = () => {
@@ -3748,13 +3363,8 @@
 
       const rightFoot = el("div", "seg");
       const isLast = surveyDraft.step === SURVEY_STEPS.length - 1;
-      const nextBtn = el("button", "btn active");
+      const nextBtn = el("button", "btn active", isLast ? "Build My Trip ✦" : "Next →");
       nextBtn.type = "button";
-      if (isLast) {
-        nextBtn.append(el("span", "", "Build My Trip"), svgIcon("sparkle", "ico-sm"));
-      } else {
-        nextBtn.append(el("span", "", "Next"));
-      }
       nextBtn.onclick = () => {
         if (st.multi) {
           const combined = [...selectedChips, input.value.trim()].filter(Boolean).join(", ");
@@ -3818,7 +3428,6 @@
     }
 
     function renderLog() {
-      activeRouteSyncCallbacks.clear();
       const c = active();
       log.innerHTML = "";
       if (!c) {
@@ -3898,10 +3507,8 @@
       const sorted = [...filtered].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
       for (const c of sorted) {
         const r = el("div", "row" + (c.id === getActiveId() ? " cur" : ""));
-        const b = el("button", "open");
+        const b = el("button", "open", (c.pinned ? "★ " : "") + (c.title || "Untitled"));
         b.type = "button";
-        if (c.pinned) b.append(makeStarIcon(true, "ico-sm"));
-        b.append(el("span", "open-label", c.title || "Untitled"));
         b.onclick = () => {
           setActiveId(c.id);
           visibleLimit = 12;
@@ -3911,10 +3518,9 @@
           renderLog();
           paintSaved();
         };
-        const pin = el("button", "icon-btn");
+        const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
         pin.type = "button";
         pin.title = c.pinned ? "Unpin" : "Pin to top";
-        pin.append(makeStarIcon(Boolean(c.pinned), "ico-sm"));
         pin.onclick = (e) => {
           e.stopPropagation();
           c.pinned = !c.pinned;
@@ -3934,10 +3540,9 @@
             paintSaved();
           }
         };
-        const x = el("button", "icon-btn");
+        const x = el("button", "icon-btn", "×");
         x.type = "button";
         x.title = "Delete";
-        x.append(makeCloseIcon("ico-sm"));
         x.onclick = (e) => {
           e.stopPropagation();
           const idx = list.findIndex((item) => item.id === c.id);
@@ -4064,7 +3669,7 @@
     function sparkSvg(points, cap) {
       const vals = (points && points.length ? points : [0]).map((v) => Number(v) || 0);
       const maxVal = Math.max(cap || 1, ...vals, 1);
-      const accentHex = getCurrentAccentHex();
+      const accentHex = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#34d399";
       const softHex = getComputedStyle(document.documentElement).getPropertyValue("--accent-soft").trim() || "#a7f3d0";
       const { r, g, b } = hexToRgb(accentHex);
       const w = 220;
@@ -4784,13 +4389,8 @@
         const travelData = res.travelData || extracted.travelData;
         const cleanText = extracted.cleanText || res.reply || "";
 
-        if (appMode === "travel" && travelData) {
-          if (Array.isArray(travelData.places) && travelData.places.length) {
-            mergeRouteStops(c, travelData.places, travelData.destination || "");
-          }
-          if (Array.isArray(travelData.phrases) && travelData.phrases.length) {
-            ensureTripState(c).phrases = travelData.phrases;
-          }
+        if (appMode === "travel" && travelData && Array.isArray(travelData.phrases) && travelData.phrases.length) {
+          ensureTripState(c).phrases = travelData.phrases;
         }
 
         c.messages.push({
