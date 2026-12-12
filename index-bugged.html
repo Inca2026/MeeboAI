@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Meebo</title>
   <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -36,6 +38,12 @@
         radial-gradient(circle at 78% 72%, rgba(167, 243, 208, 0.08), transparent 46%),
         radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14), transparent 52%);
     }
+    body.travel-bg::before {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.15), transparent 46%),
+        radial-gradient(circle at 80% 72%, rgba(52, 211, 153, 0.11), transparent 46%),
+        radial-gradient(circle at 52% 16%, rgba(3, 105, 161, 0.16), transparent 52%);
+    }
     body.no-bg::before { display: none; }
     @keyframes drift {
       0% { transform: translate3d(-4%, -3%, 0) scale(1); }
@@ -47,8 +55,8 @@
     }
     aside, main { position: relative; z-index: 1; }
     aside {
-      width: 280px;
-      background: rgba(18, 23, 20, 0.94);
+      width: 290px;
+      background: rgba(18, 23, 20, 0.95);
       backdrop-filter: blur(8px);
       padding: 12px;
       display: flex;
@@ -56,6 +64,7 @@
       gap: 8px;
       border-right: 1px solid #222b25;
       flex-shrink: 0;
+      overflow-y: auto;
     }
     aside.closed { display: none; }
     .drawer-backdrop {
@@ -79,6 +88,8 @@
       justify-content: space-between;
       padding: 12px 18px;
       gap: 10px;
+      position: relative;
+      z-index: 6;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; min-width: 0; }
     #brandName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -88,6 +99,135 @@
       color: transparent;
       flex-shrink: 0;
     }
+    body.travel-bg .spark {
+      background: linear-gradient(135deg, #38bdf8, #34d399, #bae6fd);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* Gemini-style Mode Switcher Dropdown */
+    .mode-switcher { position: relative; display: inline-flex; align-items: center; }
+    .mode-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #161d19;
+      border: 1px solid #2c3830;
+      color: #e2eae4;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mode-trigger:hover { border-color: #34d399; background: #1c2620; }
+    body.travel-bg .mode-trigger { border-color: rgba(56, 189, 248, 0.45); background: rgba(12, 74, 110, 0.35); color: #e0f2fe; }
+    .mode-caret { font-size: 0.7rem; opacity: 0.8; }
+    .mode-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 280px;
+      background: #131916;
+      border: 1px solid #2c3830;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 30;
+    }
+    .mode-menu-head {
+      padding: 4px 10px 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9cb0a3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mode-opt {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 10px;
+      color: #e2eae4;
+      cursor: pointer;
+    }
+    .mode-opt:hover { background: #1b221e; }
+    .mode-opt.selected { background: #143322; border-color: rgba(52, 211, 153, 0.45); }
+    .mode-opt.travel-opt.selected { background: rgba(12, 74, 110, 0.45); border-color: rgba(56, 189, 248, 0.5); }
+    .mode-opt-title { font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .mode-opt-desc { font-size: 0.75rem; color: #9cb0a3; margin-top: 2px; line-height: 1.35; }
+    .lock-pill {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .unlock-pill {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #bbf7d0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Super Unlock Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #131916;
+      border: 1px solid #2c3830;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+    }
+    .modal-card h3 { margin: 0; font-size: 1.12rem; color: #f8fafc; }
+    .modal-card p { margin: 0; font-size: 0.85rem; color: #9cb0a3; }
+    .modal-card input {
+      width: 100%;
+      background: #0b0e0c;
+      color: #e2eae4;
+      border: 1px solid #2c3830;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      outline: 0;
+    }
+    .modal-card input:focus { border-color: #38bdf8; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
     .btn {
       background: #1b221e;
       color: #e2eae4;
@@ -100,6 +240,7 @@
     }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
+    body.travel-bg .btn.active { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
     .hidden { display: none !important; }
     .side-top { display: flex; gap: 6px; align-items: center; }
     .side-top #clear { flex: 1; }
@@ -116,9 +257,10 @@
     }
     .filter-row { display: flex; gap: 4px; flex-wrap: wrap; }
     .filter-row .btn { padding: 4px 9px; font-size: 0.76rem; }
-    #saved { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    #saved { flex: 1; min-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .row { display: flex; align-items: center; gap: 4px; border-radius: 12px; padding: 6px 8px; }
     .row.cur { background: #14532d; }
+    body.travel-bg .row.cur { background: #0c4a6e; }
     .open {
       flex: 1;
       text-align: left;
@@ -156,11 +298,93 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    /* Sidebar Travel Toolkit */
+    .travel-toolkit {
+      border-top: 1px solid #222b25;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toolkit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+    }
+    .toolkit-tabs { display: flex; gap: 4px; }
+    .toolkit-tabs .btn { flex: 1; padding: 4px 6px; font-size: 0.74rem; text-align: center; }
+    .toolkit-body {
+      background: #0b0e0c;
+      border: 1px solid #222b25;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+    }
+    .tk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: #121714;
+      border: 1px solid #1e2722;
+    }
+    .tk-item label { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 1; }
+    .tk-item input[type="checkbox"] { accent-color: #38bdf8; }
+    .tk-item.done span { text-decoration: line-through; opacity: 0.55; }
+    .tk-row-input {
+      display: flex;
+      gap: 5px;
+    }
+    .tk-row-input input {
+      flex: 1;
+      min-width: 0;
+      background: #121714;
+      border: 1px solid #2c3830;
+      color: #e2eae4;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      outline: 0;
+    }
+    .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .budget-field { display: flex; flex-direction: column; gap: 2px; font-size: 0.72rem; color: #9cb0a3; }
+    .budget-field input {
+      width: 100%;
+      background: #121714;
+      border: 1px solid #2c3830;
+      color: #e2eae4;
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 0.8rem;
+    }
+    .budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid #222b25;
+      font-weight: 600;
+      color: #7dd3fc;
+    }
+
     .panel {
       flex: 1;
       overflow-y: auto;
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 8px 18px 20px;
       display: flex;
@@ -172,6 +396,145 @@
     .hero { margin: auto 0; padding: 24px 0; }
     .hero h2 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; }
     .hero p { margin: 0; color: #9cb0a3; }
+
+    /* Travel Onboarding Survey Card */
+    .survey-card {
+      background: linear-gradient(145deg, rgba(16, 26, 32, 0.96), rgba(14, 21, 18, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .survey-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .survey-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .survey-steps { display: flex; gap: 5px; }
+    .survey-dot {
+      width: 24px;
+      height: 5px;
+      border-radius: 999px;
+      background: #222b25;
+      transition: background 0.2s;
+    }
+    .survey-dot.active { background: #38bdf8; }
+    .survey-dot.done { background: #34d399; }
+    .survey-q { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0; }
+    .survey-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .survey-chip {
+      background: #131b18;
+      border: 1px solid #2c3830;
+      color: #d1fae5;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .survey-chip:hover { border-color: #38bdf8; }
+    .survey-chip.picked { background: #0c4a6e; border-color: #38bdf8; color: #f0f9ff; font-weight: 500; }
+    .survey-input {
+      width: 100%;
+      background: #0b0e0c;
+      border: 1px solid #2c3830;
+      color: #e2eae4;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font: inherit;
+      outline: 0;
+    }
+    .survey-input:focus { border-color: #38bdf8; }
+    .survey-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+    .survey-summary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .survey-pill {
+      font-size: 0.74rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    /* Travel Dynamic Map & Destination Cards */
+    .travel-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .travel-overview-card {
+      background: linear-gradient(135deg, #0c2d42, #102a22);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .travel-overview-title { font-size: 1.15rem; font-weight: 700; color: #f0f9ff; }
+    .travel-overview-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #bae6fd; }
+    .travel-map-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #2c3830;
+      background: #0b0e0c;
+    }
+    .travel-map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #131b18;
+      border-bottom: 1px solid #222b25;
+      font-size: 0.8rem;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .travel-map-canvas { width: 100%; height: 270px; z-index: 1; }
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .place-card {
+      background: #121815;
+      border: 1px solid #26332c;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .place-card:hover { border-color: #38bdf8; transform: translateY(-1px); }
+    .place-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .place-name { font-weight: 600; font-size: 0.92rem; color: #f8fafc; }
+    .place-cat {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .place-note { font-size: 0.8rem; color: #9cb0a3; line-height: 1.4; }
+    .place-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
+    .place-cost { font-size: 0.78rem; font-weight: 600; color: #34d399; }
+    .place-btns { display: flex; gap: 5px; }
+    .place-btns .btn { padding: 3px 9px; font-size: 0.73rem; }
+
     .msg { max-width: 88%; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
     .user {
       align-self: flex-end;
@@ -185,6 +548,7 @@
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .md-body { display: flex; flex-direction: column; gap: 8px; white-space: normal; }
     .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
+    body.travel-bg .md-body h2, body.travel-bg .md-body h3 { color: #7dd3fc; }
     .md-body p { margin: 0; }
     .md-body mark.ai-hl {
       background: rgba(52, 211, 153, 0.24);
@@ -316,6 +680,7 @@
       background: #34d399;
       animation: bounce 1.1s infinite ease-in-out;
     }
+    body.travel-bg .dot { background: #38bdf8; }
     .dot:nth-child(2) { animation-delay: 0.16s; }
     .dot:nth-child(3) { animation-delay: 0.32s; }
     @keyframes bounce {
@@ -453,7 +818,7 @@
     .stat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; color: #9cb0a3; }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
     .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .dock { width: 100%; max-width: 780px; margin: 0 auto; padding: 0 18px 16px; }
+    .dock { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 18px 16px; }
     .composer {
       background: rgba(18, 23, 20, 0.96);
       backdrop-filter: blur(8px);
@@ -516,7 +881,7 @@
       position: fixed;
       z-index: 12;
       inset: 0 auto 0 0;
-      width: min(84vw, 310px);
+      width: min(86vw, 320px);
       padding-top: calc(12px + env(safe-area-inset-top, 0px));
       padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
@@ -561,14 +926,71 @@
       <button class="btn" type="button" data-filter="media">Media</button>
     </div>
     <div id="saved"></div>
+
+    <!-- Travel Sidebar Toolkit (visible in Travel mode) -->
+    <div id="travelToolkit" class="travel-toolkit hidden">
+      <div class="toolkit-head">
+        <span>🧭 Trip Planner Tools</span>
+        <span id="tkTripBadge">Active Trip</span>
+      </div>
+      <div class="toolkit-tabs" id="tkTabs">
+        <button class="btn active" type="button" data-tktab="pins">Pins</button>
+        <button class="btn" type="button" data-tktab="budget">Budget</button>
+        <button class="btn" type="button" data-tktab="pack">Pack</button>
+        <button class="btn" type="button" data-tktab="phrases">Phrases</button>
+      </div>
+      <div id="tkBody" class="toolkit-body"></div>
+    </div>
   </aside>
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <!-- Super Unlock Modal for Travel / Deep Modes -->
+  <div id="unlockModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>🔒 Unlock Meebo Travel</h3>
+      <p>Travel Mode and Deep Think use Meebo Super (Gemini) for live itinerary building, interactive maps, and trip cards. Enter your Super access key to unlock.</p>
+      <input id="modalPassInput" type="password" placeholder="Enter Super access key..." autocomplete="off" />
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn" type="button">Cancel</button>
+        <button id="modalUnlockBtn" class="btn active" type="button">Unlock &amp; Switch</button>
+      </div>
+    </div>
+  </div>
+
   <main>
     <header>
       <div class="brand">
         <button id="menuBtn" class="btn" type="button">Chats</button>
         <span class="spark">✦</span>
         <span id="brandName">Meebo</span>
+
+        <!-- Gemini-style Model/Mode Selector Dropdown -->
+        <div class="mode-switcher" id="modeSwitcher">
+          <button id="modeTrigger" class="mode-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span id="modeTriggerLabel">Everyday</span>
+            <span class="mode-caret">▾</span>
+          </button>
+          <div id="modeMenu" class="mode-menu hidden" role="listbox">
+            <div class="mode-menu-head">
+              <span>Choose Meebo Mode</span>
+              <span id="superStatusBadge"></span>
+            </div>
+            <button class="mode-opt selected" type="button" data-appmode="everyday">
+              <div>
+                <div class="mode-opt-title">✦ Everyday</div>
+                <div class="mode-opt-desc">Fast, clear answers &amp; everyday tasks.</div>
+              </div>
+              <span class="unlock-pill">Default</span>
+            </button>
+            <button class="mode-opt travel-opt" type="button" data-appmode="travel">
+              <div>
+                <div class="mode-opt-title">🧭 Travel</div>
+                <div class="mode-opt-desc">Isolated trip chats, interactive map, trip survey &amp; sidebar planner tools.</div>
+              </div>
+              <span id="travelLockBadge" class="lock-pill">🔒 Super</span>
+            </button>
+          </div>
+        </div>
       </div>
       <button id="tabSet" class="btn" type="button">Settings</button>
     </header>
@@ -590,7 +1012,7 @@
       <div class="setting">
         <div>
           <strong>Meebo Super (Gemini)</strong>
-          <span class="sub">Uses your Gemini key. Password stays in this tab only.</span>
+          <span class="sub">Unlocks Gemini responses, Travel mode &amp; Deep Think. Password stays in this tab only.</span>
         </div>
         <div class="seg">
           <button id="superBtn" class="btn" type="button" aria-pressed="false">Off</button>
@@ -649,7 +1071,7 @@
       <div class="setting">
         <div>
           <strong>Dynamic replies</strong>
-          <span class="sub">Shows live weather, clock, timer, coin &amp; dice cards only when explicitly requested.</span>
+          <span class="sub">Shows live weather, clock, timer, coin &amp; dice cards when requested.</span>
         </div>
         <button id="dynReplyBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
@@ -682,7 +1104,7 @@
       <div class="setting">
         <div>
           <strong>Dynamic background</strong>
-          <span class="sub">Subtle drifting emerald glow behind the chat.</span>
+          <span class="sub">Subtle drifting glow behind the chat.</span>
         </div>
         <button id="bgBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
@@ -691,11 +1113,11 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div>
             <strong>Meebo personality</strong>
-            <span class="sub">Leave blank for default casual Meebo, or write custom instructions.</span>
+            <span class="sub">Leave blank for default clear &amp; concise Gemini-style Meebo, or write custom instructions.</span>
           </div>
           <span id="personaStatus" class="chip"></span>
         </div>
-        <textarea id="personaInput" placeholder="e.g. Talk like a chill skate shop clerk, keep answers under 3 sentences..."></textarea>
+        <textarea id="personaInput" placeholder="e.g. Give concise executive summaries, focus on actionable steps..."></textarea>
         <div class="seg">
           <button id="savePersona" class="btn active" type="button">Save personality</button>
           <button id="resetPersona" class="btn" type="button">Reset to default</button>
@@ -705,9 +1127,9 @@
       <div class="setting">
         <div>
           <strong>Saved chats</strong>
-          <span class="sub">Stored only in this browser.</span>
+          <span class="sub">Clears chats in the current mode (Everyday or Travel).</span>
         </div>
-        <button id="wipeAll" class="btn" type="button">Clear all</button>
+        <button id="wipeAll" class="btn" type="button">Clear mode chats</button>
       </div>
     </div>
 
@@ -726,12 +1148,6 @@
               type="file"
               accept="image/*,audio/*,video/*,application/pdf,text/*,.js,.ts,.py,.json,.md,.csv,.html,.css"
               multiple
-              class="hidden"
-            />
-            <input
-              id="iosScreenPick"
-              type="file"
-              accept="video/*,image/*"
               class="hidden"
             />
             <div class="tool-group" aria-label="Inputs">
@@ -755,7 +1171,8 @@
   </main>
   <script>
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
-    const STORE = "meebo_convos_v1";
+    const STORE_EVERYDAY = "meebo_convos_v1";
+    const STORE_TRAVEL = "meebo_travel_convos_v1";
     const TIERS = ["low", "medium", "high"];
     const MOBILE_MODES = ["auto", "on", "off"];
     const SUPER_DAILY_MAX = 500;
@@ -769,6 +1186,7 @@
     const SYNC_ON_KEY = "meebo_sync_on_v1";
     const SYNC_DATA_KEY = "meebo_sync_data_v1";
     const DYN_REPLY_KEY = "meebo_dyn_reply_v1";
+    const MAX_FILE_BYTES = 12 * 1024 * 1024;
     const CAP_TEXT =
       "(this message was cut off because Meebo is only allowed to be so smart sometimes)";
     const el = (tag, cls, txt) => {
@@ -778,13 +1196,22 @@
       return node;
     };
 
-    let convos = [];
-    try {
-      convos = JSON.parse(localStorage.getItem(STORE) || "[]");
-      if (!Array.isArray(convos)) convos = [];
-    } catch {}
+    function loadStore(key) {
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
 
-    let activeId = null;
+    let everydayConvos = loadStore(STORE_EVERYDAY);
+    let travelConvos = loadStore(STORE_TRAVEL);
+
+    let appMode = sessionStorage.getItem("meebo_app_mode") || "everyday"; // "everyday" | "travel"
+    let activeEverydayId = null;
+    let activeTravelId = null;
+
     let visibleLimit = 12;
     let searchQuery = "";
     let listFilter = "all";
@@ -804,6 +1231,66 @@
     let mobilePref = localStorage.getItem(MOBILE_KEY);
     if (!MOBILE_MODES.includes(mobilePref)) mobilePref = "auto";
 
+    // Ensure Travel mode is never unlocked without Super credentials
+    if (appMode === "travel" && (!superMode || !sessionStorage.getItem("meebo_super_pass"))) {
+      appMode = "everyday";
+      sessionStorage.setItem("meebo_app_mode", "everyday");
+    }
+
+    // Travel survey state for fresh travel chats
+    const SURVEY_STEPS = [
+      {
+        key: "location",
+        question: "1. What would be your ideal trip location?",
+        placeholder: "e.g., Kyoto, Japan · Amalfi Coast · Banff · Surprise me",
+        chips: ["Tokyo & Kyoto", "Amalfi Coast, Italy", "Reykjavik, Iceland", "Banff, Canada", "Costa Rica", "Surprise me"],
+        multi: false,
+      },
+      {
+        key: "activities",
+        question: "2. What do you like to do on your trips?",
+        placeholder: "Add custom interests (e.g., street food, museums, scuba)...",
+        chips: ["Food & Local Dining", "Hiking & Nature", "Museums & History", "Beaches & Relaxation", "Nightlife & Live Music", "Hidden Gems & Shopping"],
+        multi: true,
+      },
+      {
+        key: "budget",
+        question: "3. What is your ideal total budget?",
+        placeholder: "Or enter exact amount (e.g., $2,500 total)",
+        chips: ["Backpacker (<$1,000)", "Moderate ($1,000–$2,500)", "Comfortable ($2,500–$5,000)", "Luxury ($5,000+)"],
+        multi: false,
+      },
+      {
+        key: "distance",
+        question: "4. How far are you willing to travel?",
+        placeholder: "Or specify max flight/drive hours...",
+        chips: ["Road trip (<5 hrs)", "Short flight (<3 hrs)", "Cross-country (3–6 hrs)", "Long-haul / International"],
+        multi: false,
+      },
+      {
+        key: "group",
+        question: "5. How many people are going?",
+        placeholder: "Or specify exact group details (e.g., 2 adults, 2 kids)...",
+        chips: ["Solo (1)", "Couple (2)", "Small group (3–4)", "Family / Big group (5+)"],
+        multi: false,
+      },
+    ];
+
+    let surveyDraft = { step: 0, answers: {} };
+    let activeToolkitTab = "pins";
+
+    function resetSurveyDraft() {
+      surveyDraft = { step: 0, answers: {} };
+    }
+
+    const currentConvos = () => (appMode === "travel" ? travelConvos : everydayConvos);
+    const getActiveId = () => (appMode === "travel" ? activeTravelId : activeEverydayId);
+    const setActiveId = (id) => {
+      if (appMode === "travel") activeTravelId = id;
+      else activeEverydayId = id;
+    };
+    const active = () => currentConvos().find((c) => c.id === getActiveId()) || null;
+
     function isMobileActive() {
       if (mobilePref === "on") return true;
       if (mobilePref === "off") return false;
@@ -814,6 +1301,8 @@
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
+
+    const isSuperUnlocked = () => Boolean(superMode && passInput.value.trim());
 
     const STOP_WORDS = new Set([
       "the","and","for","that","this","with","you","your","are","was","were","have","has","had",
@@ -888,7 +1377,7 @@
       const avgWords = d.totalWords / d.count;
       if (avgWords <= 8) {
         traits.push("short punchy texts");
-        rules.push("keep replies extra brief and punchy like quick texts");
+        rules.push("keep replies extra brief and punchy");
       } else if (avgWords >= 22) {
         traits.push("detailed phrasing");
         rules.push("give fuller, descriptive responses");
@@ -924,7 +1413,7 @@
         : "";
 
       const prompt = rules.length
-        ? intensity + " the user's texting habits (" + pct + "% synced): " + rules.join("; ") + "." + samplePart
+        ? intensity + " the user's habits (" + pct + "% synced): " + rules.join("; ") + "." + samplePart
         : samplePart.trim();
 
       return { pct, count: d.count, traits, prompt };
@@ -952,17 +1441,165 @@
     }
 
     const save = () => {
+      const key = appMode === "travel" ? STORE_TRAVEL : STORE_EVERYDAY;
+      const list = currentConvos();
       try {
-        localStorage.setItem(STORE, JSON.stringify(convos.slice(0, 40)));
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 40)));
       } catch {
-        const trimmed = convos.slice(0, 20).map((c) => ({
+        const trimmed = list.slice(0, 20).map((c) => ({
           ...c,
           messages: c.messages.map(({ previews, ...rest }) => rest),
         }));
-        localStorage.setItem(STORE, JSON.stringify(trimmed));
+        localStorage.setItem(key, JSON.stringify(trimmed));
       }
     };
-    const active = () => convos.find((c) => c.id === activeId) || null;
+
+    function ensureTripState(c) {
+      if (!c.tripState) {
+        c.tripState = {
+          pins: [],
+          budget: { flights: 450, lodging: 600, food: 300, activities: 200 },
+          packing: [
+            { text: "Passport / Government ID", done: false },
+            { text: "Phone charger & power bank", done: false },
+            { text: "Comfortable walking shoes", done: false },
+            { text: "Weather-appropriate jacket", done: false },
+          ],
+          phrases: [],
+        };
+      }
+      return c.tripState;
+    }
+
+    function renderTravelToolkit() {
+      const isTravel = appMode === "travel";
+      travelToolkit.classList.toggle("hidden", !isTravel);
+      if (!isTravel) return;
+
+      const c = active();
+      tkTripBadge.textContent = c ? (c.title || "Trip").slice(0, 18) : "New Trip";
+      tkTabs.querySelectorAll("[data-tktab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tktab === activeToolkitTab);
+      });
+
+      tkBody.innerHTML = "";
+      if (!c) {
+        tkBody.append(el("div", "sub", "Start or select a trip chat to use pins, budget, packing & phrases."));
+        return;
+      }
+
+      const st = ensureTripState(c);
+
+      if (activeToolkitTab === "pins") {
+        if (!st.pins.length) {
+          tkBody.append(el("div", "sub", "Click '+ Pin' on any suggested place card to build your itinerary."));
+        } else {
+          st.pins.forEach((p, idx) => {
+            const item = el("div", "tk-item");
+            const info = el("div", "", "");
+            info.append(el("div", "", "📍 " + p.name), el("span", "sub", (p.category || "Spot") + (p.cost ? " · " + p.cost : "")));
+            const del = el("button", "icon-btn", "×");
+            del.type = "button";
+            del.onclick = () => {
+              st.pins.splice(idx, 1);
+              save();
+              renderTravelToolkit();
+            };
+            item.append(info, del);
+            tkBody.append(item);
+          });
+        }
+      } else if (activeToolkitTab === "budget") {
+        const grid = el("div", "budget-grid");
+        const fields = [
+          ["flights", "Flights / Transit ($)"],
+          ["lodging", "Lodging ($)"],
+          ["food", "Food & Dining ($)"],
+          ["activities", "Activities ($)"],
+        ];
+        const totalEl = el("span", "", "");
+        const updateTotal = () => {
+          const sum = Object.values(st.budget).reduce((a, b) => a + (Number(b) || 0), 0);
+          totalEl.textContent = "$" + sum.toLocaleString();
+        };
+        fields.forEach(([k, label]) => {
+          const wrap = el("label", "budget-field", label);
+          const inp = el("input");
+          inp.type = "number";
+          inp.min = "0";
+          inp.value = st.budget[k] ?? 0;
+          inp.oninput = () => {
+            st.budget[k] = Math.max(0, Number(inp.value) || 0);
+            updateTotal();
+            save();
+          };
+          wrap.append(inp);
+          grid.append(wrap);
+        });
+        updateTotal();
+        const totRow = el("div", "budget-total");
+        totRow.append(el("span", "", "Estimated Total"), totalEl);
+        tkBody.append(grid, totRow);
+      } else if (activeToolkitTab === "pack") {
+        st.packing.forEach((pk, idx) => {
+          const item = el("div", "tk-item" + (pk.done ? " done" : ""));
+          const lbl = el("label");
+          const cb = el("input");
+          cb.type = "checkbox";
+          cb.checked = Boolean(pk.done);
+          cb.onchange = () => {
+            pk.done = cb.checked;
+            save();
+            renderTravelToolkit();
+          };
+          lbl.append(cb, el("span", "", pk.text));
+          const del = el("button", "icon-btn", "×");
+          del.type = "button";
+          del.onclick = () => {
+            st.packing.splice(idx, 1);
+            save();
+            renderTravelToolkit();
+          };
+          item.append(lbl, del);
+          tkBody.append(item);
+        });
+        const addRow = el("div", "tk-row-input");
+        const inp = el("input");
+        inp.placeholder = "Add packing item...";
+        const addBtn = el("button", "btn", "+");
+        addBtn.type = "button";
+        const addItem = () => {
+          const v = inp.value.trim();
+          if (!v) return;
+          st.packing.push({ text: v, done: false });
+          save();
+          renderTravelToolkit();
+        };
+        addBtn.onclick = addItem;
+        inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addItem(); } };
+        addRow.append(inp, addBtn);
+        tkBody.append(addRow);
+      } else if (activeToolkitTab === "phrases") {
+        if (!st.phrases.length) {
+          tkBody.append(el("div", "sub", "Ask Meebo about a destination to auto-load helpful local phrases."));
+        } else {
+          st.phrases.forEach((ph) => {
+            const item = el("div", "tk-item");
+            const box = el("div");
+            box.append(el("strong", "", ph.local), el("span", "sub", ph.meaning));
+            item.append(box);
+            tkBody.append(item);
+          });
+        }
+      }
+    }
+
+    tkTabs.onclick = (e) => {
+      const t = e.target.dataset?.tktab;
+      if (!t) return;
+      activeToolkitTab = t;
+      renderTravelToolkit();
+    };
 
     function canvasThumb(source, w, h, maxW = 320, q = 0.68) {
       const scale = Math.min(1, maxW / (w || maxW));
@@ -1038,6 +1675,9 @@
     }
 
     async function prepareFile(file) {
+      if (file.size > MAX_FILE_BYTES) {
+        throw new Error("Keep files under 12 MB so inline upload works.");
+      }
       const isText =
         file.type.startsWith("text/") ||
         /\.(js|ts|py|json|md|csv|html|css|txt|xml|yml|yaml)$/i.test(file.name);
@@ -1278,6 +1918,120 @@
       return code;
     }
 
+    function renderTravelDeck(td) {
+      if (!td || typeof td !== "object") return null;
+      const deck = el("div", "travel-deck");
+
+      // Destination Overview Banner Card
+      if (td.destination || td.dailyBudgetEst || td.bestTime) {
+        const ov = el("div", "travel-overview-card");
+        ov.append(el("div", "travel-overview-title", "✈️ " + (td.destination || "Trip Overview")));
+        const meta = el("div", "travel-overview-meta");
+        if (td.bestTime) meta.append(el("span", "survey-pill", "🗓 Best time: " + td.bestTime));
+        if (td.dailyBudgetEst) meta.append(el("span", "survey-pill", "💵 ~" + (td.currency || "$") + td.dailyBudgetEst + "/day"));
+        ov.append(meta);
+        deck.append(ov);
+      }
+
+      const places = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
+      let mapInstance = null;
+      const markers = [];
+
+      // Interactive Leaflet Map View for Suggested Locations
+      const geoPlaces = places.filter((p) => typeof p.lat === "number" && typeof p.lng === "number");
+      if (geoPlaces.length && window.L) {
+        const mapWrap = el("div", "travel-map-wrap");
+        const mHead = el("div", "travel-map-head");
+        mHead.append(
+          el("span", "", "🗺️ Interactive Trip Map (" + geoPlaces.length + " locations)"),
+          el("span", "sub", "Click a pin or card to inspect")
+        );
+        const mapDiv = el("div", "travel-map-canvas");
+        mapWrap.append(mHead, mapDiv);
+        deck.append(mapWrap);
+
+        setTimeout(() => {
+          if (!mapDiv.isConnected) return;
+          mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
+          window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          }).addTo(mapInstance);
+
+          const bounds = [];
+          geoPlaces.forEach((p, idx) => {
+            const mk = window.L.marker([p.lat, p.lng]).addTo(mapInstance);
+            mk.bindPopup(
+              "<strong>" + escapeHtml(p.name) + "</strong><br/>" +
+              escapeHtml(p.category || "") + (p.cost ? " · " + escapeHtml(p.cost) : "") +
+              (p.note ? "<br/><small>" + escapeHtml(p.note) + "</small>" : "")
+            );
+            markers[idx] = mk;
+            bounds.push([p.lat, p.lng]);
+          });
+
+          if (bounds.length === 1) {
+            mapInstance.setView(bounds[0], 13);
+          } else {
+            mapInstance.fitBounds(bounds, { padding: [28, 28] });
+          }
+        }, 40);
+      }
+
+      // Dynamic Suggested Location Cards
+      if (places.length) {
+        const grid = el("div", "places-grid");
+        places.forEach((p) => {
+          const card = el("div", "place-card");
+          const top = el("div", "place-top");
+          top.append(
+            el("div", "place-name", p.name),
+            el("span", "place-cat", p.category || "Spot")
+          );
+          const note = el("div", "place-note", p.note || "");
+          const foot = el("div", "place-foot");
+          foot.append(el("span", "place-cost", p.cost || ""));
+
+          const btns = el("div", "place-btns");
+          const geoIdx = geoPlaces.indexOf(p);
+          if (geoIdx >= 0) {
+            const locBtn = el("button", "btn", "Map");
+            locBtn.type = "button";
+            locBtn.onclick = () => {
+              if (mapInstance && markers[geoIdx]) {
+                mapInstance.flyTo([p.lat, p.lng], 15);
+                markers[geoIdx].openPopup();
+              }
+            };
+            btns.append(locBtn);
+          }
+
+          const pinBtn = el("button", "btn active", "+ Pin");
+          pinBtn.type = "button";
+          pinBtn.onclick = () => {
+            const c = active();
+            if (!c) return;
+            const st = ensureTripState(c);
+            if (!st.pins.some((x) => x.name === p.name)) {
+              st.pins.push({ name: p.name, category: p.category, cost: p.cost });
+              save();
+              activeToolkitTab = "pins";
+              renderTravelToolkit();
+            }
+            pinBtn.textContent = "Pinned ✓";
+          };
+          btns.append(pinBtn);
+          foot.append(btns);
+
+          card.append(top, note, foot);
+          grid.append(card);
+        });
+        deck.append(grid);
+      }
+
+      return deck;
+    }
+
     function renderWidget(w) {
       if (!w || !dynamicReplies) return null;
       const card = el("div", "dyn-card");
@@ -1401,7 +2155,7 @@
     }
 
     function escapeHtml(s) {
-      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
     function formatInline(s) {
@@ -1453,10 +2207,13 @@
       return wrap;
     }
 
-    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null) {
+    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null, travelData = null) {
       box.innerHTML = "";
       const wNode = renderWidget(widget);
       if (wNode) box.append(wNode);
+
+      const tNode = renderTravelDeck(travelData);
+      if (tNode) box.append(tNode);
 
       const parts = splitFences(txt);
 
@@ -1540,9 +2297,11 @@
       const label =
         mediaMode === "image"
           ? "Meebo is drawing"
-          : superMode
-            ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
-            : "Meebo is thinking";
+          : appMode === "travel"
+            ? "Meebo Travel is mapping your itinerary"
+            : superMode
+              ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
+              : "Meebo is thinking";
       wrap.append(el("span", "", label));
       box.append(wrap);
       log.scrollTop = log.scrollHeight;
@@ -1555,10 +2314,10 @@
       return box;
     }
 
-    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null) => {
+    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null, travelData = null) => {
       const div = el("div", "msg " + who);
       if (who === "bot") {
-        renderBot(div, txt, truncated, image, canRegen, widget);
+        renderBot(div, txt, truncated, image, canRegen, widget, travelData);
       } else {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
@@ -1584,8 +2343,10 @@
 
     function drawSaved() {
       saved.innerHTML = "";
+      const list = currentConvos();
+      const curId = getActiveId();
       const q = searchQuery.trim().toLowerCase();
-      const filtered = convos.filter((c) => {
+      const filtered = list.filter((c) => {
         if (listFilter === "pinned" && !c.pinned) return false;
         if (listFilter === "super" && !c.hasSuper) return false;
         if (listFilter === "media" && !c.hasMedia) return false;
@@ -1596,18 +2357,21 @@
       });
 
       if (!filtered.length) {
-        saved.append(el("div", "sub", convos.length ? "No matching chats." : "No saved chats yet."));
+        const emptyMsg = appMode === "travel"
+          ? (list.length ? "No matching trips." : "No trip chats yet.")
+          : (list.length ? "No matching chats." : "No saved chats yet.");
+        saved.append(el("div", "sub", emptyMsg));
         return;
       }
 
       filtered.forEach((c) => {
-        const row = el("div", "row" + (c.id === activeId ? " cur" : ""));
+        const row = el("div", "row" + (c.id === curId ? " cur" : ""));
         const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
         pin.type = "button";
         pin.title = "Pin chat";
         pin.onclick = () => {
           c.pinned = !c.pinned;
-          convos.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+          list.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
           save();
           drawSaved();
         };
@@ -1615,7 +2379,7 @@
         const open = el("button", "open", c.title || "Untitled");
         open.type = "button";
         open.onclick = () => {
-          activeId = c.id;
+          setActiveId(c.id);
           visibleLimit = 12;
           showSettings = false;
           if (isMobileActive()) sidebar.classList.add("closed");
@@ -1641,8 +2405,10 @@
         del.type = "button";
         del.title = "Delete";
         del.onclick = () => {
-          convos = convos.filter((k) => k.id !== c.id);
-          if (activeId === c.id) activeId = null;
+          const updated = list.filter((k) => k.id !== c.id);
+          if (appMode === "travel") travelConvos = updated;
+          else everydayConvos = updated;
+          if (getActiveId() === c.id) setActiveId(null);
           save();
           drawSaved();
           drawChat();
@@ -1653,14 +2419,172 @@
       });
     }
 
+    function renderTravelSurveyCard() {
+      const card = el("div", "survey-card");
+      const stepIdx = surveyDraft.step;
+      const stepObj = SURVEY_STEPS[stepIdx];
+
+      const top = el("div", "survey-top");
+      top.append(el("span", "survey-badge", "🧭 Trip Designer Survey · Step " + (stepIdx + 1) + " of " + SURVEY_STEPS.length));
+
+      const dots = el("div", "survey-steps");
+      SURVEY_STEPS.forEach((_, idx) => {
+        const d = el("span", "survey-dot" + (idx === stepIdx ? " active" : idx < stepIdx ? " done" : ""));
+        dots.append(d);
+      });
+      top.append(dots);
+      card.append(top);
+
+      // Summary pills of previous answers
+      const answeredEntries = Object.entries(surveyDraft.answers).filter(([, v]) =>
+        Array.isArray(v) ? v.length > 0 : Boolean(v)
+      );
+      if (answeredEntries.length) {
+        const pills = el("div", "survey-summary-pills");
+        answeredEntries.forEach(([k, v]) => {
+          const valStr = Array.isArray(v) ? v.join(", ") : v;
+          pills.append(el("span", "survey-pill", k + ": " + valStr));
+        });
+        card.append(pills);
+      }
+
+      card.append(el("h3", "survey-q", stepObj.question));
+
+      const chipsWrap = el("div", "survey-chips");
+      const curVal = surveyDraft.answers[stepObj.key] || (stepObj.multi ? [] : "");
+
+      stepObj.chips.forEach((chipLabel) => {
+        const isPicked = stepObj.multi ? curVal.includes(chipLabel) : curVal === chipLabel;
+        const ch = el("button", "survey-chip" + (isPicked ? " picked" : ""), chipLabel);
+        ch.type = "button";
+        ch.onclick = () => {
+          if (stepObj.multi) {
+            const arr = Array.isArray(surveyDraft.answers[stepObj.key]) ? [...surveyDraft.answers[stepObj.key]] : [];
+            const i = arr.indexOf(chipLabel);
+            if (i >= 0) arr.splice(i, 1);
+            else arr.push(chipLabel);
+            surveyDraft.answers[stepObj.key] = arr;
+          } else {
+            surveyDraft.answers[stepObj.key] = isPicked ? "" : chipLabel;
+          }
+          drawChat();
+        };
+        chipsWrap.append(ch);
+      });
+      card.append(chipsWrap);
+
+      const inp = el("input", "survey-input");
+      inp.placeholder = stepObj.placeholder;
+      if (!stepObj.multi && typeof curVal === "string" && !stepObj.chips.includes(curVal)) {
+        inp.value = curVal;
+      }
+      inp.oninput = () => {
+        if (stepObj.multi) {
+          surveyDraft.answers.customActivities = inp.value;
+        } else {
+          surveyDraft.answers[stepObj.key] = inp.value;
+        }
+      };
+      inp.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          advanceSurvey(false);
+        }
+      };
+      card.append(inp);
+
+      const foot = el("div", "survey-foot");
+      const leftNav = el("div", "seg");
+      if (stepIdx > 0) {
+        const backBtn = el("button", "btn", "← Back");
+        backBtn.type = "button";
+        backBtn.onclick = () => {
+          surveyDraft.step = Math.max(0, stepIdx - 1);
+          drawChat();
+        };
+        leftNav.append(backBtn);
+      }
+
+      const skipStepBtn = el("button", "btn", "Skip question");
+      skipStepBtn.type = "button";
+      skipStepBtn.onclick = () => {
+        delete surveyDraft.answers[stepObj.key];
+        advanceSurvey(true);
+      };
+      leftNav.append(skipStepBtn);
+
+      const rightNav = el("div", "seg");
+      const skipAllBtn = el("button", "btn", "Skip survey");
+      skipAllBtn.type = "button";
+      skipAllBtn.onclick = () => {
+        submitSurveyPrompt(true);
+      };
+
+      const isLast = stepIdx === SURVEY_STEPS.length - 1;
+      const nextBtn = el("button", "btn active", isLast ? "✨ Build My Trip" : "Next →");
+      nextBtn.type = "button";
+      nextBtn.onclick = () => advanceSurvey(false);
+
+      rightNav.append(skipAllBtn, nextBtn);
+      foot.append(leftNav, rightNav);
+      card.append(foot);
+      return card;
+    }
+
+    function advanceSurvey(skipped) {
+      if (surveyDraft.step < SURVEY_STEPS.length - 1) {
+        surveyDraft.step += 1;
+        drawChat();
+      } else {
+        submitSurveyPrompt(false);
+      }
+    }
+
+    function submitSurveyPrompt(skippedAll) {
+      if (skippedAll) {
+        m.value = "Help me brainstorm a great trip and show suggested places on the map.";
+        f.requestSubmit();
+        return;
+      }
+      const a = surveyDraft.answers;
+      const acts = [
+        ...(Array.isArray(a.activities) ? a.activities : []),
+        ...(a.customActivities ? [a.customActivities.trim()] : []),
+      ].filter(Boolean);
+
+      const parts = [];
+      if (a.location) parts.push("• Ideal Location: " + a.location);
+      if (acts.length) parts.push("• Activities & Interests: " + acts.join(", "));
+      if (a.budget) parts.push("• Ideal Budget: " + a.budget);
+      if (a.distance) parts.push("• Travel Distance: " + a.distance);
+      if (a.group) parts.push("• Group Size: " + a.group);
+
+      const prompt = parts.length
+        ? "Plan a tailored trip based on my preferences:\n" + parts.join("\n") + "\n\nInclude top recommended locations with map coordinates, estimated daily budget, and a practical itinerary."
+        : "Suggest 3 diverse trip ideas with map locations, highlights, and estimated budgets.";
+
+      resetSurveyDraft();
+      m.value = prompt;
+      f.requestSubmit();
+    }
+
     function drawChat() {
       log.innerHTML = "";
       const c = active();
       if (!c || !c.messages.length) {
         const hero = el("div", "hero");
         const h2 = el("h2");
-        h2.append(el("span", "spark", "what's good"));
-        hero.append(h2, el("p", "", "ask meebo anything, drop media, generate images, or share your screen."));
+        if (appMode === "travel") {
+          h2.append(el("span", "spark", "where to next?"));
+          hero.append(
+            h2,
+            el("p", "", "Answer a few quick preferences below or type your dream destination directly."),
+            renderTravelSurveyCard()
+          );
+        } else {
+          h2.append(el("span", "spark", "what's good"));
+          hero.append(h2, el("p", "", "Ask Meebo anything, drop media, generate images, or share your screen."));
+        }
         log.append(hero);
         return;
       }
@@ -1687,7 +2611,8 @@
           x.image || "",
           x.previews || null,
           isLastBot,
-          x.widget || null
+          x.widget || null,
+          x.travelData || null
         );
       });
     }
@@ -1870,6 +2795,63 @@
       quotaFill.style.width = ((left / SUPER_DAILY_MAX) * 100) + "%";
     }
 
+    function switchAppMode(nextMode) {
+      if (nextMode === "travel" && !isSuperUnlocked()) {
+        modeMenu.classList.add("hidden");
+        modalPassInput.value = passInput.value || "";
+        unlockModal.classList.remove("hidden");
+        setTimeout(() => modalPassInput.focus(), 30);
+        return;
+      }
+      appMode = nextMode;
+      sessionStorage.setItem("meebo_app_mode", appMode);
+      modeMenu.classList.add("hidden");
+      showSettings = false;
+      visibleLimit = 12;
+      syncUI();
+      drawSaved();
+      drawChat();
+      renderTravelToolkit();
+    }
+
+    modeTrigger.onclick = (e) => {
+      e.stopPropagation();
+      const open = modeMenu.classList.toggle("hidden");
+      modeTrigger.setAttribute("aria-expanded", String(!open));
+    };
+
+    document.addEventListener("click", (e) => {
+      if (!modeSwitcher.contains(e.target)) {
+        modeMenu.classList.add("hidden");
+        modeTrigger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    modeMenu.querySelectorAll("[data-appmode]").forEach((btn) => {
+      btn.onclick = () => switchAppMode(btn.dataset.appmode);
+    });
+
+    modalCancelBtn.onclick = () => unlockModal.classList.add("hidden");
+    modalUnlockBtn.onclick = () => {
+      const key = modalPassInput.value.trim();
+      if (!key) {
+        modalPassInput.focus();
+        return;
+      }
+      passInput.value = key;
+      sessionStorage.setItem("meebo_super_pass", key);
+      superMode = true;
+      sessionStorage.setItem("meebo_super_on", "1");
+      unlockModal.classList.add("hidden");
+      switchAppMode("travel");
+    };
+    modalPassInput.onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        modalUnlockBtn.click();
+      }
+    };
+
     function syncUI() {
       const mobileActive = isMobileActive();
       document.body.classList.toggle("mobile-ui", mobileActive);
@@ -1884,11 +2866,31 @@
             ? "Forced on · touch targets, slide-over drawer & safe-area padding active."
             : "Forced off · using standard desktop layout.";
 
-      brandName.textContent = superMode
-        ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
-        : "Meebo";
-      document.body.classList.toggle("super-bg", superMode && dynamicBg);
+      const isTravel = appMode === "travel";
+      const unlocked = isSuperUnlocked();
+
+      brandName.textContent = isTravel
+        ? "Meebo"
+        : superMode
+          ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
+          : "Meebo";
+
+      modeTriggerLabel.textContent = isTravel ? "🧭 Travel" : "✦ Everyday";
+      superStatusBadge.textContent = unlocked ? "Super Active" : "Super Locked";
+      travelLockBadge.textContent = unlocked ? "Unlocked" : "🔒 Super";
+      travelLockBadge.className = unlocked ? "unlock-pill" : "lock-pill";
+
+      modeMenu.querySelectorAll("[data-appmode]").forEach((opt) => {
+        opt.classList.toggle("selected", opt.dataset.appmode === appMode);
+      });
+
+      clear.textContent = isTravel ? "+ New trip" : "+ New chat";
+      searchBox.placeholder = isTravel ? "Search trips..." : "Search chats...";
+
+      document.body.classList.toggle("travel-bg", isTravel && dynamicBg);
+      document.body.classList.toggle("super-bg", !isTravel && superMode && dynamicBg);
       document.body.classList.toggle("no-bg", !dynamicBg);
+
       log.classList.toggle("hidden", showSettings);
       dock.classList.toggle("hidden", showSettings);
       settings.classList.toggle("hidden", !showSettings);
@@ -1907,9 +2909,11 @@
       m.placeholder =
         mediaMode === "image"
           ? "Describe a picture to generate..."
-          : superMode
-            ? "Ask Meebo Super..."
-            : "Ask Meebo...";
+          : isTravel
+            ? "Ask Meebo Travel about destinations, routes, hotels, or budgets..."
+            : superMode
+              ? "Ask Meebo Super..."
+              : "Ask Meebo...";
 
       superBtn.classList.toggle("active", superMode);
       superBtn.setAttribute("aria-pressed", String(superMode));
@@ -1932,13 +2936,13 @@
       dynReplyBtn.textContent = dynamicReplies ? "On" : "Off";
 
       quotaBox.classList.toggle("hidden", !superMode);
-      tierSetting.classList.toggle("muted", superMode);
-      tierSub.textContent = superMode
-        ? "Disabled while Meebo Super is on (Super has no reply cap)"
+      tierSetting.classList.toggle("muted", superMode || isTravel);
+      tierSub.textContent = (superMode || isTravel)
+        ? "Disabled while Meebo Super / Travel is active"
         : "Low (220) · Medium (500) · High (900) tokens";
       tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
-        btn.disabled = superMode;
-        btn.classList.toggle("active", !superMode && btn.dataset.tier === tokenTier);
+        btn.disabled = superMode || isTravel;
+        btn.classList.toggle("active", !superMode && !isTravel && btn.dataset.tier === tokenTier);
       });
 
       riddleBtn.classList.toggle("active", riddleMode);
@@ -1956,6 +2960,7 @@
       paintSyncUI();
       paintQuota();
       drawStats();
+      renderTravelToolkit();
     }
 
     function getSuperHits() {
@@ -1991,7 +2996,7 @@
     }
 
     function paintCooldown() {
-      const activeCool = superMode && !mediaMode && !showSettings;
+      const activeCool = (superMode || appMode === "travel") && !mediaMode && !showSettings;
       const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
       coolWrap.classList.toggle("hidden", ms <= 0);
       if (ms > 0) {
@@ -2096,12 +3101,21 @@
 
     passInput.oninput = () => {
       sessionStorage.setItem("meebo_super_pass", passInput.value);
+      if (!passInput.value.trim() && appMode === "travel") {
+        appMode = "everyday";
+        sessionStorage.setItem("meebo_app_mode", "everyday");
+      }
+      syncUI();
       if (showSettings) pollStats();
     };
 
     superBtn.onclick = () => {
       superMode = !superMode;
       sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
+      if (!superMode && appMode === "travel") {
+        appMode = "everyday";
+        sessionStorage.setItem("meebo_app_mode", "everyday");
+      }
       if (superMode) statBucket = "super";
       syncUI();
       paintCooldown();
@@ -2152,9 +3166,9 @@
       setTimeout(() => { personaStatus.textContent = ""; }, 1400);
     };
 
-    async function handlePickedFiles(inputEl) {
-      const list = Array.from(inputEl.files || []).slice(0, 4);
-      inputEl.value = "";
+    filePick.onchange = async () => {
+      const list = Array.from(filePick.files || []).slice(0, 4);
+      filePick.value = "";
       if (!list.length) return;
       attachStatus.textContent = "Loading...";
       try {
@@ -2167,13 +3181,11 @@
       } catch (err) {
         attachStatus.textContent = err.message;
       }
-    }
-
-    filePick.onchange = () => handlePickedFiles(filePick);
-    iosScreenPick.onchange = () => handlePickedFiles(iosScreenPick);
+    };
 
     clear.onclick = () => {
-      activeId = null;
+      setActiveId(null);
+      resetSurveyDraft();
       visibleLimit = 12;
       showSettings = false;
       if (isMobileActive()) sidebar.classList.add("closed");
@@ -2190,7 +3202,7 @@
     };
 
     tierGroup.onclick = (e) => {
-      if (superMode) return;
+      if (superMode || appMode === "travel") return;
       const tier = e.target.dataset?.tier;
       if (!TIERS.includes(tier)) return;
       tokenTier = tier;
@@ -2199,8 +3211,13 @@
     };
 
     wipeAll.onclick = () => {
-      convos = [];
-      activeId = null;
+      if (appMode === "travel") {
+        travelConvos = [];
+        activeTravelId = null;
+      } else {
+        everydayConvos = [];
+        activeEverydayId = null;
+      }
       save();
       showSettings = false;
       syncUI();
@@ -2230,14 +3247,9 @@
         stopScreenShare();
         return;
       }
-      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function") {
-        attachStatus.textContent = "Pick a screen recording or image";
-        iosScreenPick.click();
-        return;
-      }
       try {
         screenStream = await navigator.mediaDevices.getDisplayMedia({
-          video: true,
+          video: { frameRate: 5 },
           audio: false,
         });
         screenVideo = document.createElement("video");
@@ -2246,16 +3258,12 @@
         screenVideo.srcObject = screenStream;
         await screenVideo.play();
 
-        const track = screenStream.getVideoTracks()[0];
-        if (track) track.onended = stopScreenShare;
+        screenStream.getVideoTracks()[0].onended = stopScreenShare;
         screenBtn.classList.add("active");
         screenBtn.setAttribute("aria-pressed", "true");
         screenBtn.textContent = "Screen: Live";
-        attachStatus.textContent = "";
       } catch {
         stopScreenShare();
-        attachStatus.textContent = "Screen capture unavailable — pick a recording";
-        iosScreenPick.click();
       }
     };
 
@@ -2273,14 +3281,15 @@
       send.disabled = true;
       setThinking(waitBox);
 
-      const sliceForAI = c.messages.slice(superMode ? -12 : -8).map((msg, idx, arr) =>
+      const isTravel = appMode === "travel";
+      const sliceForAI = c.messages.slice((superMode || isTravel) ? -12 : -8).map((msg, idx, arr) =>
         idx === arr.length - 1
           ? { role: "user", content: promptForAI }
           : { role: msg.role, content: msg.content }
       );
 
       try {
-        if (superMode && !specialMode) {
+        if ((superMode || isTravel) && !specialMode) {
           recordSuperHit();
           if (!deepThink) bumpDailySuper(false);
           paintCooldown();
@@ -2293,7 +3302,8 @@
               riddleMode,
               tokenTier,
               files,
-              superMode,
+              superMode: superMode || isTravel,
+              travelMode: isTravel,
               deepThink: superMode && deepThink,
               persona: localStorage.getItem(PERSONA_KEY) || "",
               syncProfile: buildSyncSummary().prompt,
@@ -2313,7 +3323,34 @@
 
         const reply = d.reply || d.error || "No reply.";
         const truncated = Boolean(d.truncated);
-        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null);
+        const td = d.travelData || null;
+
+        // Populate sidebar trip tools automatically when Travel data arrives
+        if (isTravel && td) {
+          const st = ensureTripState(c);
+          if (td.destination && (!c.title || c.title.startsWith("Plan a tailored"))) {
+            c.title = td.destination.slice(0, 42);
+          }
+          if (typeof td.dailyBudgetEst === "number") {
+            st.budget.lodging = Math.round(td.dailyBudgetEst * 0.45 * 3);
+            st.budget.food = Math.round(td.dailyBudgetEst * 0.3 * 3);
+            st.budget.activities = Math.round(td.dailyBudgetEst * 0.25 * 3);
+          }
+          if (Array.isArray(td.packing) && td.packing.length) {
+            td.packing.forEach((item) => {
+              if (!st.packing.some((p) => p.text.toLowerCase() === String(item).toLowerCase())) {
+                st.packing.push({ text: String(item), done: false });
+              }
+            });
+          }
+          if (Array.isArray(td.phrases) && td.phrases.length) {
+            st.phrases = td.phrases;
+          }
+          renderTravelToolkit();
+          drawSaved();
+        }
+
+        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null, td);
         if (d.reply || d.image) {
           c.messages.push({
             role: "assistant",
@@ -2321,11 +3358,12 @@
             truncated,
             wasMode: specialMode || null,
             widget: d.widget || null,
+            travelData: td,
           });
           save();
         }
       } catch (err) {
-        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true, null);
+        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true, null, null);
       }
 
       send.disabled = false;
@@ -2343,7 +3381,7 @@
       const lastUser = [...c.messages].reverse().find((msg) => msg.role === "user");
       if (!lastUser) return;
 
-      if (superMode && !prevMode && getSuperCooldown().ms > 0) {
+      if ((superMode || appMode === "travel") && !prevMode && getSuperCooldown().ms > 0) {
         paintCooldown();
         return;
       }
@@ -2362,7 +3400,7 @@
 
       if (!txt && !pendingItems.length && !screenStream) return;
 
-      if (superMode && !specialMode && getSuperCooldown().ms > 0) {
+      if ((superMode || appMode === "travel") && !specialMode && getSuperCooldown().ms > 0) {
         paintCooldown();
         return;
       }
@@ -2391,16 +3429,17 @@
       if (!c) {
         c = {
           id: String(Date.now()),
-          title: (txt || previews[0]?.name || "Media chat").slice(0, 42),
+          title: (txt || previews[0]?.name || (appMode === "travel" ? "New Trip" : "Media chat")).slice(0, 42),
           messages: [],
         };
-        convos.unshift(c);
-        activeId = c.id;
+        currentConvos().unshift(c);
+        setActiveId(c.id);
         visibleLimit = 12;
         drawChat();
+        renderTravelToolkit();
       }
 
-      if (superMode && !specialMode) c.hasSuper = true;
+      if ((superMode || appMode === "travel") && !specialMode) c.hasSuper = true;
       if (previews.length || specialMode) c.hasMedia = true;
 
       document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
