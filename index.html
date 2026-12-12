@@ -26,38 +26,68 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.08), transparent 44%),
-        radial-gradient(circle at 78% 72%, rgba(52, 211, 153, 0.06), transparent 46%),
-        radial-gradient(circle at 55% 18%, rgba(20, 83, 45, 0.14), transparent 50%);
+        radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.09), transparent 44%),
+        radial-gradient(circle at 78% 72%, rgba(52, 211, 153, 0.07), transparent 46%),
+        radial-gradient(circle at 55% 18%, rgba(20, 83, 45, 0.16), transparent 50%);
       animation: drift 18s ease-in-out infinite alternate;
       will-change: transform;
     }
-    body.super-bg::before {
-      background:
-        radial-gradient(circle at 22% 28%, rgba(52, 211, 153, 0.13), transparent 45%),
-        radial-gradient(circle at 78% 72%, rgba(167, 243, 208, 0.08), transparent 46%),
-        radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14), transparent 52%);
-    }
+    body.super-bg::before,
     body.travel-bg::before {
       background:
-        radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.15), transparent 46%),
-        radial-gradient(circle at 80% 72%, rgba(52, 211, 153, 0.11), transparent 46%),
-        radial-gradient(circle at 52% 16%, rgba(3, 105, 161, 0.16), transparent 52%);
+        radial-gradient(circle at 20% 24%, rgba(52, 211, 153, 0.15), transparent 45%),
+        radial-gradient(circle at 80% 74%, rgba(16, 185, 129, 0.12), transparent 46%),
+        radial-gradient(circle at 50% 18%, rgba(6, 78, 59, 0.22), transparent 52%);
     }
     body.no-bg::before { display: none; }
+
     @keyframes drift {
       0% { transform: translate3d(-4%, -3%, 0) scale(1); }
       50% { transform: translate3d(3%, 4%, 0) scale(1.06); }
       100% { transform: translate3d(-2%, 5%, 0) scale(1.02); }
     }
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes stepSlide {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes menuDrop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, .msg, .survey-card, .survey-step-body, .travel-deck, .mode-menu, .modal-backdrop {
+        animation: none !important;
+      }
+    }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: -2px;
+    }
+    .ico-sm { width: 13px; height: 13px; }
+    .ico-lg { width: 18px; height: 18px; }
+
     aside, main { position: relative; z-index: 1; }
     aside {
-      width: 290px;
-      background: rgba(18, 23, 20, 0.95);
-      backdrop-filter: blur(8px);
+      width: 292px;
+      background: rgba(15, 20, 17, 0.96);
+      backdrop-filter: blur(10px);
       padding: 12px;
       display: flex;
       flex-direction: column;
@@ -71,7 +101,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.62);
       backdrop-filter: blur(2px);
       z-index: 9;
     }
@@ -99,19 +129,14 @@
       color: transparent;
       flex-shrink: 0;
     }
-    body.travel-bg .spark {
-      background: linear-gradient(135deg, #38bdf8, #34d399, #bae6fd);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
 
     /* Gemini-style Mode Switcher Dropdown */
     .mode-switcher { position: relative; display: inline-flex; align-items: center; }
     .mode-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #161d19;
+      gap: 7px;
+      background: #141b17;
       border: 1px solid #2c3830;
       color: #e2eae4;
       border-radius: 999px;
@@ -121,30 +146,35 @@
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .mode-trigger:hover { border-color: #34d399; background: #1c2620; }
-    body.travel-bg .mode-trigger { border-color: rgba(56, 189, 248, 0.45); background: rgba(12, 74, 110, 0.35); color: #e0f2fe; }
+    .mode-trigger:hover { border-color: #34d399; background: #19241e; }
+    body.travel-bg .mode-trigger {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(20, 83, 45, 0.35);
+      color: #d1fae5;
+    }
     .mode-caret { font-size: 0.7rem; opacity: 0.8; }
     .mode-menu {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      width: 280px;
-      background: #131916;
+      width: 286px;
+      background: #111714;
       border: 1px solid #2c3830;
       border-radius: 18px;
       padding: 8px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
       gap: 4px;
       z-index: 30;
+      animation: menuDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .mode-menu-head {
       padding: 4px 10px 6px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: #9cb0a3;
       display: flex;
       justify-content: space-between;
@@ -163,28 +193,34 @@
       padding: 9px 10px;
       color: #e2eae4;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .mode-opt:hover { background: #1b221e; }
-    .mode-opt.selected { background: #143322; border-color: rgba(52, 211, 153, 0.45); }
-    .mode-opt.travel-opt.selected { background: rgba(12, 74, 110, 0.45); border-color: rgba(56, 189, 248, 0.5); }
-    .mode-opt-title { font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .mode-opt:hover { background: #19211d; }
+    .mode-opt.selected { background: rgba(20, 83, 45, 0.45); border-color: rgba(52, 211, 153, 0.45); }
+    .mode-opt-title { font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 6px; color: #f0fdf4; }
     .mode-opt-desc { font-size: 0.75rem; color: #9cb0a3; margin-top: 2px; line-height: 1.35; }
     .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
       color: #fde68a;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .unlock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
       color: #bbf7d0;
       white-space: nowrap;
       flex-shrink: 0;
@@ -194,26 +230,28 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(4px);
       display: grid;
       place-items: center;
       padding: 16px;
       z-index: 50;
+      animation: modalFade 0.18s ease-out;
     }
     .modal-card {
       width: 100%;
       max-width: 390px;
-      background: #131916;
+      background: #111714;
       border: 1px solid #2c3830;
       border-radius: 20px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-card h3 { margin: 0; font-size: 1.12rem; color: #f8fafc; }
+    .modal-card h3 { margin: 0; font-size: 1.1rem; color: #f0fdf4; display: flex; align-items: center; gap: 8px; }
     .modal-card p { margin: 0; font-size: 0.85rem; color: #9cb0a3; }
     .modal-card input {
       width: 100%;
@@ -225,22 +263,30 @@
       font-size: 0.92rem;
       outline: 0;
     }
-    .modal-card input:focus { border-color: #38bdf8; }
+    .modal-card input:focus { border-color: #34d399; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
     .btn {
-      background: #1b221e;
+      background: #19211d;
       color: #e2eae4;
       border: 1px solid #2c3830;
       border-radius: 999px;
       padding: 6px 12px;
       cursor: pointer;
       font-size: 0.84rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       touch-action: manipulation;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
     }
+    .btn:hover:not(:disabled) { border-color: #3d5245; background: #202b25; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
-    body.travel-bg .btn.active { background: #0c4a6e; border-color: #38bdf8; color: #e0f2fe; }
     .hidden { display: none !important; }
     .side-top { display: flex; gap: 6px; align-items: center; }
     .side-top #clear { flex: 1; }
@@ -255,12 +301,12 @@
       font-size: 0.84rem;
       outline: 0;
     }
+    .side-search:focus { border-color: #34d399; }
     .filter-row { display: flex; gap: 4px; flex-wrap: wrap; }
     .filter-row .btn { padding: 4px 9px; font-size: 0.76rem; }
-    #saved { flex: 1; min-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    #saved { flex: 1; min-height: 100px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .row { display: flex; align-items: center; gap: 4px; border-radius: 12px; padding: 6px 8px; }
     .row.cur { background: #14532d; }
-    body.travel-bg .row.cur { background: #0c4a6e; }
     .open {
       flex: 1;
       text-align: left;
@@ -289,33 +335,36 @@
       flex-shrink: 0;
     }
     .icon-btn:hover { background: #222b25; color: #e2eae4; }
-    .icon-btn svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
 
-    /* Sidebar Travel Toolkit */
+    /* Sidebar Travel Toolkit (Emerald & Obsidian) */
     .travel-toolkit {
       border-top: 1px solid #222b25;
       padding-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      animation: fadeSlideUp 0.25s ease-out;
     }
     .toolkit-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
+      gap: 6px;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #7dd3fc;
+      color: #34d399;
+    }
+    .toolkit-head span:first-child { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    #tkTripBadge {
+      color: #9cb0a3;
+      font-size: 0.72rem;
+      text-transform: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 110px;
     }
     .toolkit-tabs { display: flex; gap: 4px; }
     .toolkit-tabs .btn { flex: 1; padding: 4px 6px; font-size: 0.74rem; text-align: center; }
@@ -336,18 +385,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 5px 7px;
-      border-radius: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
       background: #121714;
       border: 1px solid #1e2722;
     }
+    .tk-pin-title { display: flex; align-items: center; gap: 5px; font-weight: 500; color: #e2eae4; }
     .tk-item label { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 1; }
-    .tk-item input[type="checkbox"] { accent-color: #38bdf8; }
+    .tk-item input[type="checkbox"] { accent-color: #34d399; }
     .tk-item.done span { text-decoration: line-through; opacity: 0.55; }
-    .tk-row-input {
-      display: flex;
-      gap: 5px;
-    }
+    .tk-row-input { display: flex; gap: 5px; }
     .tk-row-input input {
       flex: 1;
       min-width: 0;
@@ -377,7 +424,7 @@
       padding-top: 6px;
       border-top: 1px solid #222b25;
       font-weight: 600;
-      color: #7dd3fc;
+      color: #34d399;
     }
 
     .panel {
@@ -393,87 +440,112 @@
       -webkit-overflow-scrolling: touch;
     }
     .load-more { align-self: center; }
-    .hero { margin: auto 0; padding: 24px 0; }
-    .hero h2 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; }
-    .hero p { margin: 0; color: #9cb0a3; }
+    .hero { margin: auto 0; padding: 18px 0; animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .hero h2 { margin: 0 0 6px; font-size: clamp(1.75rem, 3.8vw, 2.35rem); font-weight: 500; }
+    .hero > p { margin: 0 0 14px; color: #9cb0a3; }
 
-    /* Travel Onboarding Survey Card */
+    /* Upgraded Glassmorphic Emerald Survey UI */
     .survey-card {
-      background: linear-gradient(145deg, rgba(16, 26, 32, 0.96), rgba(14, 21, 18, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 22px;
-      padding: 20px;
+      background: linear-gradient(155deg, rgba(18, 25, 21, 0.96), rgba(11, 15, 13, 0.98));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      gap: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .survey-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .survey-badge {
-      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: #7dd3fc;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 10px;
+      color: #a7f3d0;
+      background: rgba(20, 83, 45, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 11px;
       border-radius: 999px;
     }
-    .survey-steps { display: flex; gap: 5px; }
+    .survey-steps { display: flex; gap: 6px; align-items: center; }
     .survey-dot {
-      width: 24px;
+      width: 22px;
       height: 5px;
       border-radius: 999px;
-      background: #222b25;
-      transition: background 0.2s;
+      background: #1f2923;
+      transition: background 0.25s, width 0.25s;
     }
-    .survey-dot.active { background: #38bdf8; }
-    .survey-dot.done { background: #34d399; }
-    .survey-q { font-size: 1.15rem; font-weight: 600; color: #f8fafc; margin: 0; }
-    .survey-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .survey-dot.active { background: #34d399; width: 30px; }
+    .survey-dot.done { background: #10b981; }
+    .survey-step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: stepSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .survey-q-head { display: flex; flex-direction: column; gap: 3px; }
+    .survey-q { font-size: 1.18rem; font-weight: 600; color: #f0fdf4; margin: 0; }
+    .survey-hint { font-size: 0.8rem; color: #8ca396; }
+    .survey-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .survey-chip {
-      background: #131b18;
-      border: 1px solid #2c3830;
+      background: #141c18;
+      border: 1px solid #2a3830;
       color: #d1fae5;
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.83rem;
+      padding: 7px 14px;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    .survey-chip:hover { border-color: #38bdf8; }
-    .survey-chip.picked { background: #0c4a6e; border-color: #38bdf8; color: #f0f9ff; font-weight: 500; }
+    .survey-chip:hover { border-color: #34d399; background: #19261f; transform: translateY(-1px); }
+    .survey-chip.picked {
+      background: #14532d;
+      border-color: #34d399;
+      color: #ecfdf5;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+    }
     .survey-input {
       width: 100%;
       background: #0b0e0c;
       border: 1px solid #2c3830;
       color: #e2eae4;
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       font: inherit;
       outline: 0;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .survey-input:focus { border-color: #38bdf8; }
-    .survey-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
-    .survey-summary-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .survey-pill {
-      font-size: 0.74rem;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #bae6fd;
-      border-radius: 999px;
-      padding: 2px 9px;
+    .survey-input:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+    }
+    .survey-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid rgba(44, 56, 48, 0.6);
     }
 
-    /* Travel Dynamic Map & Destination Cards */
+    /* Travel Dynamic Map & Destination Cards (Emerald & Obsidian) */
     .travel-deck {
       display: flex;
       flex-direction: column;
       gap: 12px;
       margin-bottom: 4px;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .travel-overview-card {
-      background: linear-gradient(135deg, #0c2d42, #102a22);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, #112219, #0b110e);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 18px;
       padding: 14px 16px;
       display: flex;
@@ -482,8 +554,27 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .travel-overview-title { font-size: 1.15rem; font-weight: 700; color: #f0f9ff; }
-    .travel-overview-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: #bae6fd; }
+    .travel-overview-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ecfdf5;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .travel-overview-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      background: rgba(20, 83, 45, 0.5);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #bbf7d0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
     .travel-map-wrap {
       border-radius: 18px;
       overflow: hidden;
@@ -494,51 +585,75 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 14px;
-      background: #131b18;
+      padding: 9px 14px;
+      background: #131a16;
       border-bottom: 1px solid #222b25;
       font-size: 0.8rem;
-      color: #7dd3fc;
+      color: #34d399;
       font-weight: 600;
     }
+    .travel-map-head span:first-child { display: inline-flex; align-items: center; gap: 6px; }
     .travel-map-canvas { width: 100%; height: 270px; z-index: 1; }
     .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 10px;
     }
     .place-card {
-      background: #121815;
+      background: #111714;
       border: 1px solid #26332c;
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       transition: border-color 0.15s, transform 0.15s;
     }
-    .place-card:hover { border-color: #38bdf8; transform: translateY(-1px); }
-    .place-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-    .place-name { font-weight: 600; font-size: 0.92rem; color: #f8fafc; }
+    .place-card:hover { border-color: #34d399; transform: translateY(-2px); }
+    .place-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .place-name { font-weight: 600; font-size: 0.93rem; color: #f0fdf4; line-height: 1.3; }
     .place-cat {
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.15);
-      color: #7dd3fc;
+      background: rgba(20, 83, 45, 0.55);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #a7f3d0;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .place-note { font-size: 0.8rem; color: #9cb0a3; line-height: 1.4; }
-    .place-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 2px; }
-    .place-cost { font-size: 0.78rem; font-weight: 600; color: #34d399; }
-    .place-btns { display: flex; gap: 5px; }
-    .place-btns .btn { padding: 3px 9px; font-size: 0.73rem; }
+    .place-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(38, 51, 44, 0.65);
+    }
+    .place-cost {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #34d399;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .place-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .place-btns .btn { padding: 4px 10px; font-size: 0.73rem; white-space: nowrap; }
 
-    .msg { max-width: 88%; line-height: 1.55; word-break: break-word; white-space: pre-wrap; }
+    .msg {
+      max-width: 88%;
+      line-height: 1.55;
+      word-break: break-word;
+      white-space: pre-wrap;
+      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
     .user {
       align-self: flex-end;
-      background: #1b221e;
+      background: #19211d;
+      border: 1px solid #26332c;
       padding: 11px 16px;
       border-radius: 20px 20px 6px 20px;
       display: flex;
@@ -548,7 +663,6 @@
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .md-body { display: flex; flex-direction: column; gap: 8px; white-space: normal; }
     .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
-    body.travel-bg .md-body h2, body.travel-bg .md-body h3 { color: #7dd3fc; }
     .md-body p { margin: 0; }
     .md-body mark.ai-hl {
       background: rgba(52, 211, 153, 0.24);
@@ -680,7 +794,6 @@
       background: #34d399;
       animation: bounce 1.1s infinite ease-in-out;
     }
-    body.travel-bg .dot { background: #38bdf8; }
     .dot:nth-child(2) { animation-delay: 0.16s; }
     .dot:nth-child(3) { animation-delay: 0.32s; }
     @keyframes bounce {
@@ -765,30 +878,30 @@
       gap: 6px;
       margin-bottom: 4px;
     }
-    .dyn-card.sky-clear.day { background: linear-gradient(135deg, #0c4a6e, #0284c7 65%, #38bdf8); color: #f8fafc; border-color: rgba(255,255,255,0.25); }
-    .dyn-card.sky-clear.night { background: linear-gradient(135deg, #090d16, #1e1b4b 70%, #312e81); color: #e0e7ff; border-color: rgba(165,180,252,0.25); }
-    .dyn-card.sky-cloud { background: linear-gradient(135deg, #1e293b, #334155 70%, #475569); color: #f1f5f9; border-color: rgba(255,255,255,0.18); }
-    .dyn-card.sky-rain { background: linear-gradient(135deg, #0f172a, #1e3a5f 70%, #1d4ed8); color: #e0f2fe; border-color: rgba(125,211,252,0.25); }
-    .dyn-card.sky-snow { background: linear-gradient(135deg, #1e293b, #3b4d63 65%, #64748b); color: #f8fafc; border-color: rgba(255,255,255,0.3); }
+    .dyn-card.sky-clear.day { background: linear-gradient(135deg, #064e3b, #059669 65%, #34d399); color: #ecfdf5; border-color: rgba(167,243,208,0.3); }
+    .dyn-card.sky-clear.night { background: linear-gradient(135deg, #090d0b, #112219 70%, #14532d); color: #d1fae5; border-color: rgba(52,211,153,0.28); }
+    .dyn-card.sky-cloud { background: linear-gradient(135deg, #141c18, #1f2d26 70%, #2d4037); color: #e2eae4; border-color: rgba(167,243,208,0.2); }
+    .dyn-card.sky-rain { background: linear-gradient(135deg, #0b1511, #132e24 70%, #065f46); color: #d1fae5; border-color: rgba(52,211,153,0.28); }
+    .dyn-card.sky-snow { background: linear-gradient(135deg, #16221c, #24362d 65%, #385245); color: #f0fdf4; border-color: rgba(167,243,208,0.3); }
     .dyn-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .dyn-sun {
       position: absolute; top: -18px; right: -18px; width: 92px; height: 92px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(253,224,71,0.85), rgba(253,224,71,0) 70%);
+      background: radial-gradient(circle, rgba(167,243,208,0.75), rgba(52,211,153,0) 70%);
       animation: pulseSun 4s ease-in-out infinite alternate;
     }
     .dyn-cloud {
       position: absolute; top: 14px; left: -30%; width: 130px; height: 38px; border-radius: 999px;
-      background: rgba(255,255,255,0.14); filter: blur(4px);
+      background: rgba(255,255,255,0.12); filter: blur(4px);
       animation: driftCloud 16s linear infinite;
     }
     .dyn-drop {
       position: absolute; top: -12px; width: 2px; height: 14px;
-      background: rgba(186,230,253,0.65); border-radius: 2px;
+      background: rgba(110,231,183,0.65); border-radius: 2px;
       animation: fallDrop 0.9s linear infinite;
     }
     .dyn-flake {
       position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 50%;
-      background: rgba(255,255,255,0.85);
+      background: rgba(236,253,245,0.85);
       animation: fallSnow 3.2s linear infinite;
     }
     @keyframes pulseSun { from { transform: scale(0.95); opacity: 0.75; } to { transform: scale(1.15); opacity: 1; } }
@@ -796,7 +909,7 @@
     @keyframes fallDrop { to { transform: translateY(150px); } }
     @keyframes fallSnow { to { transform: translateY(150px) translateX(18px); } }
     .dyn-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .dyn-temp { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+    .dyn-temp { font-size: 2rem; font-weight: 700; line-height: 1.1; display: inline-flex; align-items: center; gap: 8px; }
     .dyn-clock { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .dyn-meta { position: relative; z-index: 1; font-size: 0.82rem; opacity: 0.9; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .stats-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
@@ -889,15 +1002,15 @@
     body.mobile-ui aside:not(.closed) + .drawer-backdrop { display: block; }
     body.mobile-ui .side-close { display: inline-flex; align-items: center; justify-content: center; }
     body.mobile-ui .panel { padding: 8px 12px 16px; gap: 12px; }
-    body.mobile-ui .hero { padding: 16px 4px; }
-    body.mobile-ui .hero h2 { font-size: 1.75rem; }
+    body.mobile-ui .hero { padding: 14px 4px; }
+    body.mobile-ui .hero h2 { font-size: 1.7rem; }
     body.mobile-ui .msg { max-width: 94%; }
     body.mobile-ui .user { padding: 10px 14px; border-radius: 18px 18px 5px 18px; }
     body.mobile-ui .setting { padding: 14px; border-radius: 14px; flex-direction: column; align-items: stretch; }
     body.mobile-ui .setting > .seg, body.mobile-ui .setting > button.btn { width: 100%; }
     body.mobile-ui .setting > .seg .btn, body.mobile-ui .setting > button.btn { flex: 1; text-align: center; }
     body.mobile-ui .setting input { width: 100%; min-height: 40px; font-size: 16px; }
-    body.mobile-ui .setting textarea, body.mobile-ui .side-search, body.mobile-ui .composer textarea { font-size: 16px; }
+    body.mobile-ui .setting textarea, body.mobile-ui .side-search, body.mobile-ui .composer textarea, body.mobile-ui .survey-input { font-size: 16px; }
     body.mobile-ui .stat-card { flex: 1 1 100%; }
     body.mobile-ui .dock { padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
     body.mobile-ui .composer { border-radius: 22px; padding: 10px 12px; }
@@ -927,10 +1040,10 @@
     </div>
     <div id="saved"></div>
 
-    <!-- Travel Sidebar Toolkit (visible in Travel mode) -->
+    <!-- Travel Sidebar Toolkit (Emerald & Obsidian) -->
     <div id="travelToolkit" class="travel-toolkit hidden">
       <div class="toolkit-head">
-        <span>🧭 Trip Planner Tools</span>
+        <span id="tkHeadTitle">Trip Planner</span>
         <span id="tkTripBadge">Active Trip</span>
       </div>
       <div class="toolkit-tabs" id="tkTabs">
@@ -944,11 +1057,11 @@
   </aside>
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
-  <!-- Super Unlock Modal for Travel / Deep Modes -->
+  <!-- Super Unlock Modal for Travel Mode -->
   <div id="unlockModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3>🔒 Unlock Meebo Travel</h3>
-      <p>Travel Mode and Deep Think use Meebo Super (Gemini) for live itinerary building, interactive maps, and trip cards. Enter your Super access key to unlock.</p>
+      <h3 id="modalTitle">Unlock Meebo Travel</h3>
+      <p>Travel Mode uses Meebo Super (Gemini) for live itinerary building, interactive maps, and trip cards. Enter your Super access key to unlock.</p>
       <input id="modalPassInput" type="password" placeholder="Enter Super access key..." autocomplete="off" />
       <div class="modal-actions">
         <button id="modalCancelBtn" class="btn" type="button">Cancel</button>
@@ -967,6 +1080,7 @@
         <!-- Gemini-style Model/Mode Selector Dropdown -->
         <div class="mode-switcher" id="modeSwitcher">
           <button id="modeTrigger" class="mode-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span id="modeTriggerIcon"></span>
             <span id="modeTriggerLabel">Everyday</span>
             <span class="mode-caret">▾</span>
           </button>
@@ -977,17 +1091,17 @@
             </div>
             <button class="mode-opt selected" type="button" data-appmode="everyday">
               <div>
-                <div class="mode-opt-title">✦ Everyday</div>
+                <div class="mode-opt-title" id="everydayOptTitle">Everyday</div>
                 <div class="mode-opt-desc">Fast, clear answers &amp; everyday tasks.</div>
               </div>
               <span class="unlock-pill">Default</span>
             </button>
-            <button class="mode-opt travel-opt" type="button" data-appmode="travel">
+            <button class="mode-opt" type="button" data-appmode="travel">
               <div>
-                <div class="mode-opt-title">🧭 Travel</div>
+                <div class="mode-opt-title" id="travelOptTitle">Travel</div>
                 <div class="mode-opt-desc">Isolated trip chats, interactive map, trip survey &amp; sidebar planner tools.</div>
               </div>
-              <span id="travelLockBadge" class="lock-pill">🔒 Super</span>
+              <span id="travelLockBadge" class="lock-pill">Super</span>
             </button>
           </div>
         </div>
@@ -1104,7 +1218,7 @@
       <div class="setting">
         <div>
           <strong>Dynamic background</strong>
-          <span class="sub">Subtle drifting glow behind the chat.</span>
+          <span class="sub">Subtle drifting emerald glow behind the chat.</span>
         </div>
         <button id="bgBtn" class="btn active" type="button" aria-pressed="true">On</button>
       </div>
@@ -1196,6 +1310,37 @@
       return node;
     };
 
+    /* Clean Crisp Inline SVG Icons */
+    const ICONS = {
+      sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/>',
+      compass: '<circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
+      plane: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+      map: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',
+      pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/>',
+      dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+      pencil: '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    };
+
+    function svgIcon(name, extraCls = "") {
+      const span = document.createElement("span");
+      span.style.display = "inline-flex";
+      span.style.alignItems = "center";
+      span.innerHTML = `<svg class="ico ${extraCls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+      return span.firstChild;
+    }
+
+    // Inject SVG icons into static header/sidebar/modal elements
+    tkHeadTitle.prepend(svgIcon("compass", "ico-sm"));
+    modalTitle.prepend(svgIcon("lock", "ico-lg"));
+    everydayOptTitle.prepend(svgIcon("sparkle", "ico-sm"));
+    travelOptTitle.prepend(svgIcon("compass", "ico-sm"));
+
     function loadStore(key) {
       try {
         const arr = JSON.parse(localStorage.getItem(key) || "[]");
@@ -1208,7 +1353,7 @@
     let everydayConvos = loadStore(STORE_EVERYDAY);
     let travelConvos = loadStore(STORE_TRAVEL);
 
-    let appMode = sessionStorage.getItem("meebo_app_mode") || "everyday"; // "everyday" | "travel"
+    let appMode = sessionStorage.getItem("meebo_app_mode") || "everyday";
     let activeEverydayId = null;
     let activeTravelId = null;
 
@@ -1218,7 +1363,7 @@
     let statBucket = "super";
     let liveStats = null;
     let showSettings = false;
-    let mediaMode = null; // null | "image"
+    let mediaMode = null;
     let pendingItems = [];
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
@@ -1231,45 +1376,57 @@
     let mobilePref = localStorage.getItem(MOBILE_KEY);
     if (!MOBILE_MODES.includes(mobilePref)) mobilePref = "auto";
 
-    // Ensure Travel mode is never unlocked without Super credentials
     if (appMode === "travel" && (!superMode || !sessionStorage.getItem("meebo_super_pass"))) {
       appMode = "everyday";
       sessionStorage.setItem("meebo_app_mode", "everyday");
     }
 
-    // Travel survey state for fresh travel chats
+    // 6-step Travel Survey including "When would you like the trip to be?"
     const SURVEY_STEPS = [
       {
         key: "location",
-        question: "1. What would be your ideal trip location?",
-        placeholder: "e.g., Kyoto, Japan · Amalfi Coast · Banff · Surprise me",
+        question: "What would be your ideal trip location?",
+        hint: "Pick a popular region or type any city, country, or vibe.",
+        placeholder: "e.g., Kyoto, Japan · Breckenridge · Amalfi Coast · Surprise me",
         chips: ["Tokyo & Kyoto", "Amalfi Coast, Italy", "Reykjavik, Iceland", "Banff, Canada", "Costa Rica", "Surprise me"],
         multi: false,
       },
       {
+        key: "timing",
+        question: "When would you like the trip to be?",
+        hint: "Choose a season or enter specific months, dates, or trip length.",
+        placeholder: "e.g., Late February for 5 days · Next summer · Flexible",
+        chips: ["This Winter", "Spring Break", "Summer", "Fall Foliage", "Next 30 Days", "Flexible"],
+        multi: false,
+      },
+      {
         key: "activities",
-        question: "2. What do you like to do on your trips?",
-        placeholder: "Add custom interests (e.g., street food, museums, scuba)...",
-        chips: ["Food & Local Dining", "Hiking & Nature", "Museums & History", "Beaches & Relaxation", "Nightlife & Live Music", "Hidden Gems & Shopping"],
+        question: "What do you like to do on your trips?",
+        hint: "Select as many interests as you want or add your own.",
+        placeholder: "Add custom interests (e.g., snowboarding, street food, museums)...",
+        chips: ["Food & Local Dining", "Hiking & Nature", "Skiing & Snowsports", "Museums & History", "Beaches & Relaxation", "Hidden Gems"],
         multi: true,
       },
       {
         key: "budget",
-        question: "3. What is your ideal total budget?",
-        placeholder: "Or enter exact amount (e.g., $2,500 total)",
+        question: "What is your ideal total budget?",
+        hint: "Helps tailor lodging, dining, and activity tiers.",
+        placeholder: "Or enter an exact amount (e.g., $2,500 total)",
         chips: ["Backpacker (<$1,000)", "Moderate ($1,000–$2,500)", "Comfortable ($2,500–$5,000)", "Luxury ($5,000+)"],
         multi: false,
       },
       {
         key: "distance",
-        question: "4. How far are you willing to travel?",
+        question: "How far are you willing to travel?",
+        hint: "Select your preferred travel range.",
         placeholder: "Or specify max flight/drive hours...",
         chips: ["Road trip (<5 hrs)", "Short flight (<3 hrs)", "Cross-country (3–6 hrs)", "Long-haul / International"],
         multi: false,
       },
       {
         key: "group",
-        question: "5. How many people are going?",
+        question: "How many people are going?",
+        hint: "Who is joining this trip?",
         placeholder: "Or specify exact group details (e.g., 2 adults, 2 kids)...",
         chips: ["Solo (1)", "Couple (2)", "Small group (3–4)", "Family / Big group (5+)"],
         multi: false,
@@ -1496,8 +1653,10 @@
         } else {
           st.pins.forEach((p, idx) => {
             const item = el("div", "tk-item");
-            const info = el("div", "", "");
-            info.append(el("div", "", "📍 " + p.name), el("span", "sub", (p.category || "Spot") + (p.cost ? " · " + p.cost : "")));
+            const info = el("div");
+            const titleRow = el("div", "tk-pin-title");
+            titleRow.append(svgIcon("pin", "ico-sm"), el("span", "", p.name));
+            info.append(titleRow, el("span", "sub", (p.category || "Spot") + (p.cost ? " · " + p.cost : "")));
             const del = el("button", "icon-btn", "×");
             del.type = "button";
             del.onclick = () => {
@@ -1517,7 +1676,7 @@
           ["food", "Food & Dining ($)"],
           ["activities", "Activities ($)"],
         ];
-        const totalEl = el("span", "", "");
+        const totalEl = el("span");
         const updateTotal = () => {
           const sum = Object.values(st.budget).reduce((a, b) => a + (Number(b) || 0), 0);
           totalEl.textContent = "$" + sum.toLocaleString();
@@ -1714,7 +1873,7 @@
           img.src = p.src;
           img.alt = p.name || "attachment";
           box.append(img);
-          if (p.type === "video") box.append(el("span", "thumb-badge", "▶ Video"));
+          if (p.type === "video") box.append(el("span", "thumb-badge", "Video"));
           if (onRemove) {
             const x = el("button", "thumb-x", "×");
             x.type = "button";
@@ -1723,7 +1882,8 @@
           }
           container.append(box);
         } else {
-          const pill = el("span", "file-pill", (p.type === "video" ? "▶ " : "📄 ") + (p.name || "File"));
+          const pill = el("span", "file-pill");
+          pill.append(svgIcon("file", "ico-sm"), el("span", "", p.name || "File"));
           if (onRemove) {
             const x = el("button", "icon-btn", "×");
             x.type = "button";
@@ -1922,13 +2082,24 @@
       if (!td || typeof td !== "object") return null;
       const deck = el("div", "travel-deck");
 
-      // Destination Overview Banner Card
+      // Destination Overview Banner Card (Emerald & Obsidian + SVG icons)
       if (td.destination || td.dailyBudgetEst || td.bestTime) {
         const ov = el("div", "travel-overview-card");
-        ov.append(el("div", "travel-overview-title", "✈️ " + (td.destination || "Trip Overview")));
+        const titleBox = el("div", "travel-overview-title");
+        titleBox.append(svgIcon("plane", "ico-lg"), el("span", "", td.destination || "Trip Overview"));
+        ov.append(titleBox);
+
         const meta = el("div", "travel-overview-meta");
-        if (td.bestTime) meta.append(el("span", "survey-pill", "🗓 Best time: " + td.bestTime));
-        if (td.dailyBudgetEst) meta.append(el("span", "survey-pill", "💵 ~" + (td.currency || "$") + td.dailyBudgetEst + "/day"));
+        if (td.bestTime) {
+          const p1 = el("span", "meta-pill");
+          p1.append(svgIcon("calendar", "ico-sm"), el("span", "", "Best time: " + td.bestTime));
+          meta.append(p1);
+        }
+        if (td.dailyBudgetEst) {
+          const p2 = el("span", "meta-pill");
+          p2.append(svgIcon("wallet", "ico-sm"), el("span", "", "~" + (td.currency || "$") + td.dailyBudgetEst + "/day"));
+          meta.append(p2);
+        }
         ov.append(meta);
         deck.append(ov);
       }
@@ -1937,15 +2108,14 @@
       let mapInstance = null;
       const markers = [];
 
-      // Interactive Leaflet Map View for Suggested Locations
+      // Interactive Leaflet Map View
       const geoPlaces = places.filter((p) => typeof p.lat === "number" && typeof p.lng === "number");
       if (geoPlaces.length && window.L) {
         const mapWrap = el("div", "travel-map-wrap");
         const mHead = el("div", "travel-map-head");
-        mHead.append(
-          el("span", "", "🗺️ Interactive Trip Map (" + geoPlaces.length + " locations)"),
-          el("span", "sub", "Click a pin or card to inspect")
-        );
+        const mTitle = el("span");
+        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Trip Map (" + geoPlaces.length + " locations)"));
+        mHead.append(mTitle, el("span", "sub", "Click a pin or card to inspect"));
         const mapDiv = el("div", "travel-map-canvas");
         mapWrap.append(mHead, mapDiv);
         deck.append(mapWrap);
@@ -2018,7 +2188,7 @@
               activeToolkitTab = "pins";
               renderTravelToolkit();
             }
-            pinBtn.textContent = "Pinned ✓";
+            pinBtn.textContent = "Pinned";
           };
           btns.append(pinBtn);
           foot.append(btns);
@@ -2115,11 +2285,15 @@
         }, 1000);
       } else if (w.type === "coin") {
         const top = el("div", "dyn-top");
-        top.append(el("span", "dyn-temp", w.result === "Heads" ? "🪙 Heads" : "🪙 Tails"), el("span", "sub", "Coin Flip"));
+        const res = el("span", "dyn-temp");
+        res.append(svgIcon("coin", "ico-lg"), el("span", "", w.result));
+        top.append(res, el("span", "sub", "Coin Flip"));
         card.append(top);
       } else if (w.type === "dice") {
         const top = el("div", "dyn-top");
-        top.append(el("span", "dyn-temp", "🎲 " + w.total), el("span", "sub", w.notation || "Dice Roll"));
+        const res = el("span", "dyn-temp");
+        res.append(svgIcon("dice", "ico-lg"), el("span", "", String(w.total)));
+        top.append(res, el("span", "sub", w.notation || "Dice Roll"));
         const meta = el("div", "dyn-meta");
         meta.append(el("span", "", "Rolls: " + (w.rolls || []).join(", ")));
         card.append(top, meta);
@@ -2331,16 +2505,6 @@
       return div;
     };
 
-    function pencilIcon() {
-      const ns = "http://" + "www.w3.org" + "/2000/svg";
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      const path = document.createElementNS(ns, "path");
-      path.setAttribute("d", "M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z");
-      svg.append(path);
-      return svg;
-    }
-
     function drawSaved() {
       saved.innerHTML = "";
       const list = currentConvos();
@@ -2391,7 +2555,7 @@
         const ren = el("button", "icon-btn");
         ren.type = "button";
         ren.title = "Rename";
-        ren.append(pencilIcon());
+        ren.append(svgIcon("pencil", "ico-sm"));
         ren.onclick = () => {
           const next = prompt("Rename chat:", c.title || "");
           if (next && next.trim()) {
@@ -2425,7 +2589,9 @@
       const stepObj = SURVEY_STEPS[stepIdx];
 
       const top = el("div", "survey-top");
-      top.append(el("span", "survey-badge", "🧭 Trip Designer Survey · Step " + (stepIdx + 1) + " of " + SURVEY_STEPS.length));
+      const badge = el("span", "survey-badge");
+      badge.append(svgIcon("compass", "ico-sm"), el("span", "", "Trip Designer · Step " + (stepIdx + 1) + " of " + SURVEY_STEPS.length));
+      top.append(badge);
 
       const dots = el("div", "survey-steps");
       SURVEY_STEPS.forEach((_, idx) => {
@@ -2435,28 +2601,24 @@
       top.append(dots);
       card.append(top);
 
-      // Summary pills of previous answers
-      const answeredEntries = Object.entries(surveyDraft.answers).filter(([, v]) =>
-        Array.isArray(v) ? v.length > 0 : Boolean(v)
+      // Animated step container (no variables shown at top)
+      const stepBody = el("div", "survey-step-body");
+      const qHead = el("div", "survey-q-head");
+      qHead.append(
+        el("h3", "survey-q", stepObj.question),
+        el("span", "survey-hint", stepObj.hint)
       );
-      if (answeredEntries.length) {
-        const pills = el("div", "survey-summary-pills");
-        answeredEntries.forEach(([k, v]) => {
-          const valStr = Array.isArray(v) ? v.join(", ") : v;
-          pills.append(el("span", "survey-pill", k + ": " + valStr));
-        });
-        card.append(pills);
-      }
-
-      card.append(el("h3", "survey-q", stepObj.question));
+      stepBody.append(qHead);
 
       const chipsWrap = el("div", "survey-chips");
       const curVal = surveyDraft.answers[stepObj.key] || (stepObj.multi ? [] : "");
 
       stepObj.chips.forEach((chipLabel) => {
         const isPicked = stepObj.multi ? curVal.includes(chipLabel) : curVal === chipLabel;
-        const ch = el("button", "survey-chip" + (isPicked ? " picked" : ""), chipLabel);
+        const ch = el("button", "survey-chip" + (isPicked ? " picked" : ""));
         ch.type = "button";
+        if (isPicked) ch.append(svgIcon("check", "ico-sm"));
+        ch.append(el("span", "", chipLabel));
         ch.onclick = () => {
           if (stepObj.multi) {
             const arr = Array.isArray(surveyDraft.answers[stepObj.key]) ? [...surveyDraft.answers[stepObj.key]] : [];
@@ -2471,11 +2633,13 @@
         };
         chipsWrap.append(ch);
       });
-      card.append(chipsWrap);
+      stepBody.append(chipsWrap);
 
       const inp = el("input", "survey-input");
       inp.placeholder = stepObj.placeholder;
-      if (!stepObj.multi && typeof curVal === "string" && !stepObj.chips.includes(curVal)) {
+      if (stepObj.multi) {
+        inp.value = surveyDraft.answers.customActivities || "";
+      } else if (typeof curVal === "string" && !stepObj.chips.includes(curVal)) {
         inp.value = curVal;
       }
       inp.oninput = () => {
@@ -2488,10 +2652,11 @@
       inp.onkeydown = (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
-          advanceSurvey(false);
+          advanceSurvey();
         }
       };
-      card.append(inp);
+      stepBody.append(inp);
+      card.append(stepBody);
 
       const foot = el("div", "survey-foot");
       const leftNav = el("div", "seg");
@@ -2509,21 +2674,25 @@
       skipStepBtn.type = "button";
       skipStepBtn.onclick = () => {
         delete surveyDraft.answers[stepObj.key];
-        advanceSurvey(true);
+        if (stepObj.multi) delete surveyDraft.answers.customActivities;
+        advanceSurvey();
       };
       leftNav.append(skipStepBtn);
 
       const rightNav = el("div", "seg");
       const skipAllBtn = el("button", "btn", "Skip survey");
       skipAllBtn.type = "button";
-      skipAllBtn.onclick = () => {
-        submitSurveyPrompt(true);
-      };
+      skipAllBtn.onclick = () => submitSurveyPrompt(true);
 
       const isLast = stepIdx === SURVEY_STEPS.length - 1;
-      const nextBtn = el("button", "btn active", isLast ? "✨ Build My Trip" : "Next →");
+      const nextBtn = el("button", "btn active");
       nextBtn.type = "button";
-      nextBtn.onclick = () => advanceSurvey(false);
+      if (isLast) {
+        nextBtn.append(svgIcon("sparkle", "ico-sm"), el("span", "", "Build My Trip"));
+      } else {
+        nextBtn.textContent = "Next →";
+      }
+      nextBtn.onclick = () => advanceSurvey();
 
       rightNav.append(skipAllBtn, nextBtn);
       foot.append(leftNav, rightNav);
@@ -2531,7 +2700,7 @@
       return card;
     }
 
-    function advanceSurvey(skipped) {
+    function advanceSurvey() {
       if (surveyDraft.step < SURVEY_STEPS.length - 1) {
         surveyDraft.step += 1;
         drawChat();
@@ -2540,32 +2709,54 @@
       }
     }
 
-    function submitSurveyPrompt(skippedAll) {
-      if (skippedAll) {
-        m.value = "Help me brainstorm a great trip and show suggested places on the map.";
-        f.requestSubmit();
-        return;
+    // Submits the survey prompt invisibly so the long prompt bubble is never shown in chat
+    async function submitSurveyPrompt(skippedAll) {
+      let prompt = "Suggest 3 diverse trip ideas with map locations, highlights, and estimated budgets.";
+      let chatTitle = "Trip Ideas";
+
+      if (!skippedAll) {
+        const a = surveyDraft.answers;
+        const acts = [
+          ...(Array.isArray(a.activities) ? a.activities : []),
+          ...(a.customActivities ? [a.customActivities.trim()] : []),
+        ].filter(Boolean);
+
+        const parts = [];
+        if (a.location) {
+          parts.push("• Ideal Location: " + a.location);
+          chatTitle = a.location.slice(0, 42);
+        }
+        if (a.timing) parts.push("• Trip Timing: " + a.timing);
+        if (acts.length) parts.push("• Activities & Interests: " + acts.join(", "));
+        if (a.budget) parts.push("• Ideal Budget: " + a.budget);
+        if (a.distance) parts.push("• Travel Distance: " + a.distance);
+        if (a.group) parts.push("• Group Size: " + a.group);
+
+        if (parts.length) {
+          prompt = "Plan a tailored trip based on my preferences:\n" + parts.join("\n") + "\n\nInclude top recommended locations with map coordinates, estimated daily budget, and a practical itinerary.";
+        }
       }
-      const a = surveyDraft.answers;
-      const acts = [
-        ...(Array.isArray(a.activities) ? a.activities : []),
-        ...(a.customActivities ? [a.customActivities.trim()] : []),
-      ].filter(Boolean);
-
-      const parts = [];
-      if (a.location) parts.push("• Ideal Location: " + a.location);
-      if (acts.length) parts.push("• Activities & Interests: " + acts.join(", "));
-      if (a.budget) parts.push("• Ideal Budget: " + a.budget);
-      if (a.distance) parts.push("• Travel Distance: " + a.distance);
-      if (a.group) parts.push("• Group Size: " + a.group);
-
-      const prompt = parts.length
-        ? "Plan a tailored trip based on my preferences:\n" + parts.join("\n") + "\n\nInclude top recommended locations with map coordinates, estimated daily budget, and a practical itinerary."
-        : "Suggest 3 diverse trip ideas with map locations, highlights, and estimated budgets.";
 
       resetSurveyDraft();
-      m.value = prompt;
-      f.requestSubmit();
+
+      const c = {
+        id: String(Date.now()),
+        title: chatTitle,
+        messages: [
+          { role: "user", content: prompt, fullPrompt: prompt, hiddenUser: true },
+        ],
+        hasSuper: true,
+      };
+      currentConvos().unshift(c);
+      setActiveId(c.id);
+      visibleLimit = 12;
+      save();
+      drawSaved();
+      renderTravelToolkit();
+
+      log.innerHTML = "";
+      const wait = addThinking();
+      await requestReply(c, wait, prompt, [], null);
     }
 
     function drawChat() {
@@ -2603,6 +2794,7 @@
 
       const visible = c.messages.slice(start);
       visible.forEach((x, i) => {
+        if (x.hiddenUser) return; // Keep survey submission prompt invisible in UI
         const isLastBot = x.role !== "user" && i === visible.length - 1;
         add(
           x.content,
@@ -2875,10 +3067,19 @@
           ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
           : "Meebo";
 
-      modeTriggerLabel.textContent = isTravel ? "🧭 Travel" : "✦ Everyday";
+      modeTriggerIcon.innerHTML = "";
+      modeTriggerIcon.append(svgIcon(isTravel ? "compass" : "sparkle", "ico-sm"));
+      modeTriggerLabel.textContent = isTravel ? "Travel" : "Everyday";
       superStatusBadge.textContent = unlocked ? "Super Active" : "Super Locked";
-      travelLockBadge.textContent = unlocked ? "Unlocked" : "🔒 Super";
-      travelLockBadge.className = unlocked ? "unlock-pill" : "lock-pill";
+
+      travelLockBadge.innerHTML = "";
+      if (unlocked) {
+        travelLockBadge.className = "unlock-pill";
+        travelLockBadge.textContent = "Unlocked";
+      } else {
+        travelLockBadge.className = "lock-pill";
+        travelLockBadge.append(svgIcon("lock", "ico-sm"), el("span", "", "Super"));
+      }
 
       modeMenu.querySelectorAll("[data-appmode]").forEach((opt) => {
         opt.classList.toggle("selected", opt.dataset.appmode === appMode);
@@ -2900,9 +3101,7 @@
       imgModeBtn.classList.toggle("active", mediaMode === "image");
       imgModeBtn.setAttribute("aria-pressed", String(mediaMode === "image"));
 
-      const modeLabels = {
-        image: "Image mode",
-      };
+      const modeLabels = { image: "Image mode" };
       modeBadge.classList.toggle("hidden", !mediaMode);
       if (mediaMode) modeBadgeLabel.textContent = modeLabels[mediaMode] || "";
 
@@ -3325,10 +3524,9 @@
         const truncated = Boolean(d.truncated);
         const td = d.travelData || null;
 
-        // Populate sidebar trip tools automatically when Travel data arrives
         if (isTravel && td) {
           const st = ensureTripState(c);
-          if (td.destination && (!c.title || c.title.startsWith("Plan a tailored"))) {
+          if (td.destination && (!c.title || c.title === "Trip Ideas" || c.title.startsWith("Plan a tailored"))) {
             c.title = td.destination.slice(0, 42);
           }
           if (typeof td.dailyBudgetEst === "number") {
