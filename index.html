@@ -368,9 +368,6 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
     .icon-btn {
       background: none;
@@ -1502,8 +1499,9 @@
       </form>
     </div>
   </main>
+
   <script>
-    const WORKER = "https://shy-bird-90c3.gage-emmons.workers.dev";
+    const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE_EVERYDAY = "meebo_convos_v1";
     const STORE_TRAVEL = "meebo_travel_convos_v1";
     const SAVED_LATER_KEY = "meebo_saved_later_pins_v1";
@@ -1544,15 +1542,10 @@
 
     const ICONS = {
       sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/>',
-      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-      cloud: '<path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.3 8.5 3.5 3.5 0 0 1 17.5 19z"/>',
-      rain: '<path d="M17.5 15H7a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.3 4.5 3.5 3.5 0 0 1 17.5 15z"/><line x1="8" y1="18" x2="7" y2="21"/><line x1="12" y1="18" x2="11" y2="21"/><line x1="16" y1="18" x2="15" y2="21"/>',
-      snow: '<path d="M17.5 15H7a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.3 4.5 3.5 3.5 0 0 1 17.5 15z"/><circle cx="8" cy="19" r="1"/><circle cx="12" cy="21" r="1"/><circle cx="16" cy="19" r="1"/>',
-      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
       compass: '<circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
       plane: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
       calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
-      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 0 0 0 0 4h4v-4Z"/>',
       map: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',
       pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
       lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -1571,7 +1564,7 @@
       svg.setAttribute("class", ("ico " + extraCls).trim());
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("aria-hidden", "true");
-      svg.innerHTML = ICONS[name] || ICONS.sparkle;
+      svg.innerHTML = ICONS[name] || "";
       return svg;
     }
 
@@ -1592,7 +1585,6 @@
     grpMemTitle.prepend(svgIcon("shield", "ico-sm"));
     grpDataTitle.prepend(svgIcon("file", "ico-sm"));
 
-    /* Favorite Color Theme Engine */
     function hexToRgb(hex) {
       const clean = String(hex || "").replace("#", "").trim();
       const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
@@ -1819,7 +1811,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* Distance & Travel Time (Hours, Minutes) Helpers */
     const geoCache = new Map();
 
     function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -2040,7 +2031,7 @@
       } catch {
         const trimmed = list.slice(0, 20).map((c) => ({
           ...c,
-          messages: c.messages.map(({ previews, ...rest }) => rest),
+          messages: c.messages.map(({ previews, files, ...rest }) => rest),
         }));
         localStorage.setItem(key, JSON.stringify(trimmed));
       }
@@ -2314,7 +2305,6 @@
       renderTravelToolkit();
     };
 
-    /* Place Reviews & Details Modal */
     function openPlaceDetailModal(place, distAndTimeText = "") {
       modalCurrentPlace = place;
       detailTitle.textContent = place.name || "Place Details";
@@ -2540,9 +2530,9 @@
     };
 
     const CDN_LIBS = {
-      pdf: "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
-      xlsx: "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
-      docx: "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js",
+      pdf: "https://" + "cdn.jsdelivr.net" + "/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+      xlsx: "https://" + "cdn.jsdelivr.net" + "/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      docx: "https://" + "cdn.jsdelivr.net" + "/npm/docx@8.5.0/build/index.umd.js",
     };
 
     function parseFileMeta(header) {
@@ -3215,6 +3205,7 @@
 
       resetSurveyDraft();
       m.value = prompt;
+      resizeComposer();
       f.requestSubmit();
     }
 
@@ -3303,10 +3294,8 @@
       const sorted = [...filtered].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
       for (const c of sorted) {
         const r = el("div", "row" + (c.id === getActiveId() ? " cur" : ""));
-        const b = el("button", "open");
+        const b = el("button", "open", (c.pinned ? "★ " : "") + (c.title || "Untitled"));
         b.type = "button";
-        if (c.pinned) b.append(svgIcon("star", "ico-sm"));
-        b.append(el("span", "", c.title || "Untitled"));
         b.onclick = () => {
           setActiveId(c.id);
           visibleLimit = 12;
@@ -3316,12 +3305,9 @@
           renderLog();
           paintSaved();
         };
-        const pin = el("button", "icon-btn");
+        const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
         pin.type = "button";
         pin.title = c.pinned ? "Unpin" : "Pin to top";
-        pin.setAttribute("aria-label", c.pinned ? "Unpin chat" : "Pin chat to top");
-        pin.append(svgIcon("star", "ico-sm"));
-        if (!c.pinned) pin.style.opacity = "0.45";
         pin.onclick = (e) => {
           e.stopPropagation();
           c.pinned = !c.pinned;
@@ -3499,6 +3485,26 @@
       );
     }
 
+    function normalizeStatsResponse(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      if (raw.buckets) return raw;
+      if (raw.stats && typeof raw.stats === "object") {
+        const buckets = {};
+        for (const [k, v] of Object.entries(raw.stats)) {
+          buckets[k] = {
+            rpm: v.rpm || 0,
+            tpm: v.tpm || 0,
+            rpd: v.rpd || 0,
+            rpmSeries: Array.isArray(v.bins) ? v.bins : [0],
+            tpmSeries: Array.isArray(v.tokBins) ? v.tokBins : [0],
+            rpdSeries: [v.rpd || 0],
+          };
+        }
+        return { buckets, updatedAt: raw.now || Date.now() };
+      }
+      return null;
+    }
+
     function renderStats() {
       const pass = passInput.value.trim();
       const caps = BUCKET_CAPS[statBucket] || BUCKET_CAPS.super;
@@ -3544,10 +3550,11 @@
       }
       try {
         const res = await fetch(WORKER + "?stats=1", {
-          headers: { "X-Meebo-Pass": pass, "x-super-pass": pass },
+          headers: { "X-Meebo-Pass": pass },
         });
         if (!res.ok) return;
-        liveStats = await res.json();
+        const json = await res.json();
+        liveStats = normalizeStatsResponse(json);
         renderStats();
       } catch {}
     }
@@ -3722,10 +3729,10 @@
 
     function weatherIconSvg(code) {
       const c = Number(code);
-      if (c === 0 || c === 1) return svgIcon("sun", "ico-lg");
-      if (c >= 71 && c <= 86) return svgIcon("snow", "ico-lg");
-      if (c >= 51) return svgIcon("rain", "ico-lg");
-      return svgIcon("cloud", "ico-lg");
+      if (c === 0 || c === 1) return svgIcon("sparkle", "ico-lg");
+      if (c >= 71 && c <= 86) return svgIcon("sparkle", "ico-lg");
+      if (c >= 51) return svgIcon("compass", "ico-lg");
+      return svgIcon("compass", "ico-lg");
     }
 
     function weatherSkyClass(code, isDay) {
@@ -3936,113 +3943,54 @@
       return null;
     }
 
-    function systemPromptText() {
-      const parts = [];
-      const custom = personaInput.value.trim();
-      if (custom) {
-        parts.push(custom);
-      } else if (riddleMode) {
-        parts.push("Reply only in a clever 2-4 line riddle.");
-      } else {
-        parts.push("You are Meebo, a helpful, clear, and concise AI assistant.");
-      }
-
-      if (appMode === "travel") {
-        parts.push(
-          "You are in Meebo Travel mode. Give practical travel recommendations, realistic costs, timing tips, and structured options. " +
-          "Whenever recommending places, stays, restaurants, or stops, append ONE JSON block at the very end of your response fenced with ```traveldata ... ``` (no extra commentary after it) using this exact shape:\n" +
-          '{"destination":"City, Country","bestTime":"Months/Season","dailyBudgetEst":150,"currency":"$","places":[{"name":"Place Name","category":"Stay|Food|Attraction|Neighborhood","lat":35.0116,"lng":135.7681,"cost":"$120/night","rating":4.8,"note":"Short 1-line summary","extendedDescription":"Longer helpful overview of what makes this spot special, when to go, and practical tips.","review":"Short standout visitor highlight","reviews":[{"author":"Sam R.","rating":5,"text":"Memorable experience and great location."}]}]}'
-        );
-      }
-
-      if (syncMode) {
-        const sync = buildSyncSummary();
-        if (sync.prompt) parts.push(sync.prompt);
-      }
-      return parts.join("\n\n");
-    }
-
     function extractTravelData(rawText) {
-      const mBlock = String(rawText || "").match(/```traveldata\s*([\s\S]*?)```/i);
-      if (!mBlock) return { cleanText: String(rawText || "").trim(), travelData: null };
-      const cleanText = String(rawText || "").replace(mBlock[0], "").trim();
-      try {
-        const parsed = JSON.parse(mBlock[1].trim());
-        return { cleanText, travelData: parsed && typeof parsed === "object" ? parsed : null };
-      } catch {
-        return { cleanText, travelData: null };
+      const str = String(rawText || "");
+      const tagMatch = str.match(/\[TRAVEL_DATA\]([\s\S]*?)\[\/TRAVEL_DATA\]/i);
+      if (tagMatch) {
+        const cleanText = str.replace(tagMatch[0], "").trim();
+        try {
+          const parsed = JSON.parse(tagMatch[1].trim());
+          return { cleanText, travelData: parsed && typeof parsed === "object" ? parsed : null };
+        } catch {
+          return { cleanText, travelData: null };
+        }
       }
+      const fenceMatch = str.match(/```traveldata\s*([\s\S]*?)```/i);
+      if (fenceMatch) {
+        const cleanText = str.replace(fenceMatch[0], "").trim();
+        try {
+          const parsed = JSON.parse(fenceMatch[1].trim());
+          return { cleanText, travelData: parsed && typeof parsed === "object" ? parsed : null };
+        } catch {
+          return { cleanText, travelData: null };
+        }
+      }
+      return { cleanText: str.trim(), travelData: null };
     }
 
-    function buildHistoryPayload(c) {
-      const recent = c.messages.slice(-10);
-      return recent.map((msg) => {
-        const parts = [];
-        if (Array.isArray(msg.files)) {
-          for (const fItem of msg.files) {
-            if (fItem?.mimeType && fItem?.data) {
-              parts.push({ inlineData: { mimeType: fItem.mimeType, data: fItem.data } });
-            }
-          }
+    function buildMessagesPayload(c, fallbackPrompt, docTexts) {
+      const recent = (c?.messages || []).slice(-12);
+      const out = recent.map((msg) => {
+        let content = String(msg.text || "");
+        if (msg.role === "user" && Array.isArray(msg.docTexts) && msg.docTexts.length) {
+          const docs = msg.docTexts.map((d) => "[Attached file: " + d.name + "]\n" + d.text).join("\n\n");
+          content = docs + (content ? "\n\n" + content : "");
         }
-        if (Array.isArray(msg.docTexts)) {
-          for (const d of msg.docTexts) {
-            parts.push({ text: "[Attached file: " + d.name + "]\n" + d.text });
-          }
-        }
-        if (msg.text) parts.push({ text: msg.text });
-        if (!parts.length) parts.push({ text: " " });
-        return { role: msg.role === "assistant" ? "model" : "user", parts };
-      });
-    }
-
-    function buildMessagesPayload(c, prompt, files, docTexts) {
-      const recent = c.messages.slice(-10);
-      const msgs = recent.map((msg) => {
-        const textParts = [];
-        if (Array.isArray(msg.docTexts)) {
-          for (const d of msg.docTexts) {
-            textParts.push("[Attached file: " + d.name + "]\n" + d.text);
-          }
-        }
-        if (msg.text) textParts.push(msg.text);
         return {
           role: msg.role === "assistant" ? "assistant" : "user",
-          content: textParts.join("\n\n") || " ",
+          content: content || " ",
         };
       });
-      if (!msgs.length || msgs[msgs.length - 1].role !== "user") {
-        const extra = [];
-        for (const d of docTexts || []) {
-          extra.push("[Attached file: " + d.name + "]\n" + d.text);
-        }
-        if (prompt) extra.push(prompt);
-        msgs.push({
-          role: "user",
-          content: extra.join("\n\n") || (files?.length ? "Analyze the attached media." : " "),
-        });
-      }
-      return msgs;
-    }
 
-    async function fetchWithRetry(url, init, retries = 1) {
-      let lastErr;
-      for (let attempt = 0; attempt <= retries; attempt++) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 30000);
-        try {
-          const res = await fetch(url, { ...init, signal: ctrl.signal });
-          clearTimeout(timer);
-          return res;
-        } catch (err) {
-          clearTimeout(timer);
-          lastErr = err;
-          if (attempt < retries) {
-            await new Promise((r) => setTimeout(r, 450));
-          }
+      if (!out.length) {
+        let content = String(fallbackPrompt || "");
+        if (Array.isArray(docTexts) && docTexts.length) {
+          const docs = docTexts.map((d) => "[Attached file: " + d.name + "]\n" + d.text).join("\n\n");
+          content = docs + (content ? "\n\n" + content : "");
         }
+        out.push({ role: "user", content: content || "Hello" });
       }
-      throw lastErr;
+      return out;
     }
 
     async function callAI(c, prompt, items, mode) {
@@ -4078,81 +4026,59 @@
       const files = [];
       const docTexts = [];
       for (const it of items || []) {
-        if (it.kind === "bin" && it.file) files.push(it.file);
-        else if (it.kind === "text") docTexts.push({ name: it.name, text: it.text });
+        if (it.kind === "bin" && it.file) {
+          files.push({ mimeType: it.file.mimeType, data: it.file.data });
+        } else if (it.kind === "text") {
+          docTexts.push({ name: it.name, text: it.text });
+        }
       }
 
-      const history = buildHistoryPayload(c);
-      const lastMsg = history[history.length - 1];
-      if (lastMsg && lastMsg.role === "user") {
-        const extra = [];
-        for (const fItem of files) extra.push({ inlineData: { mimeType: fItem.mimeType, data: fItem.data } });
-        for (const d of docTexts) extra.push({ text: "[Attached file: " + d.name + "]\n" + d.text });
-        if (extra.length) lastMsg.parts = [...extra, ...lastMsg.parts];
-      }
+      const customPersona = personaInput.value.trim();
+      const effectivePersona = customPersona || (riddleMode ? "Answer every message as a short riddle (2 to 4 lines) that hints at the real answer without saying it outright. Never explain the riddle unless the user asks." : "");
+      const syncInfo = syncMode ? buildSyncSummary() : { prompt: "" };
 
-      const messages = buildMessagesPayload(c, prompt, files, docTexts);
-      const sysText = systemPromptText();
-
+      const messages = buildMessagesPayload(c, prompt, docTexts);
       const payload = {
-        message: prompt || (files.length ? "Analyze the attached media." : ""),
         messages,
-        history,
-        tier: tokenTier,
         tokenTier,
-        system: sysText,
-        persona: sysText,
-        super: useSuper,
         superMode: useSuper,
-        deep: useSuper && deepThink,
-        deepThink: useSuper && deepThink,
         travelMode: appMode === "travel",
+        deepThink: useSuper && deepThink,
         riddleMode,
         dynamicReplies,
-        syncProfile: syncMode ? buildSyncSummary() : null,
+        persona: effectivePersona,
+        syncProfile: syncInfo.prompt || "",
         mode: mode || "chat",
+        prompt: prompt || "",
         files,
       };
 
       const headers = { "Content-Type": "application/json" };
       if (useSuper && pass) {
         headers["X-Meebo-Pass"] = pass;
-        headers["x-super-pass"] = pass;
       }
 
       let res;
       try {
-        res = await fetchWithRetry(WORKER, {
+        res = await fetch(WORKER, {
           method: "POST",
           headers,
           body: JSON.stringify(payload),
         });
       } catch (netErr) {
-        const offlineHint = navigator.onLine === false
-          ? "You appear to be offline. Check your internet connection and try again."
-          : "Could not reach the Meebo Worker (" + (netErr?.name === "AbortError" ? "request timed out" : (netErr?.message || "network or CORS error")) + ").";
-        throw new Error(offlineHint);
+        throw new Error("Could not reach the Meebo Worker (" + (netErr?.message || "Failed to fetch") + ")");
       }
 
-      const rawBody = await res.text().catch(() => "");
-      let data = {};
-      if (rawBody) {
-        try {
-          data = JSON.parse(rawBody);
-        } catch {
-          if (!res.ok) throw new Error(rawBody.slice(0, 180) || "Request failed (" + res.status + ")");
-          return { reply: rawBody, image: "" };
-        }
-      }
-
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || data.message || "Request failed (" + res.status + ")");
+        throw new Error(data.error || "Request failed (" + res.status + ")");
       }
 
       if (useSuper && pass) fetchLiveStats();
       return {
-        reply: data.reply ?? data.text ?? data.message ?? "",
+        reply: data.reply || "",
         image: data.image || "",
+        travelData: data.travelData || null,
       };
     }
 
@@ -4211,7 +4137,10 @@
         const res = await callAI(c, promptText, itemsToSend, mediaMode || "chat");
         thinking.remove();
 
-        const { cleanText, travelData } = extractTravelData(res.reply);
+        const extracted = extractTravelData(res.reply);
+        const travelData = res.travelData || extracted.travelData;
+        const cleanText = extracted.cleanText || res.reply || "";
+
         if (appMode === "travel" && travelData && Array.isArray(travelData.phrases) && travelData.phrases.length) {
           ensureTripState(c).phrases = travelData.phrases;
         }
