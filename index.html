@@ -85,7 +85,7 @@
 
     aside, main { position: relative; z-index: 1; }
     aside {
-      width: 292px;
+      width: 298px;
       background: rgba(15, 20, 17, 0.96);
       backdrop-filter: blur(10px);
       padding: 12px;
@@ -228,8 +228,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(5px);
       display: grid;
       place-items: center;
       padding: 16px;
@@ -249,7 +249,8 @@
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
       animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-card h3 { margin: 0; font-size: 1.1rem; color: #f0fdf4; display: flex; align-items: center; gap: 8px; }
+    .modal-card.wide-modal { max-width: 600px; max-height: 88dvh; overflow-y: auto; }
+    .modal-card h3 { margin: 0; font-size: 1.12rem; color: #f0fdf4; display: flex; align-items: center; gap: 8px; }
     .modal-card p { margin: 0; font-size: 0.85rem; color: #9cb0a3; }
     .modal-card input {
       width: 100%;
@@ -262,7 +263,49 @@
       outline: 0;
     }
     .modal-card input:focus { border-color: #34d399; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+    .detail-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+    .detail-gallery img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #26332c;
+      display: block;
+    }
+    .detail-ext-desc {
+      background: #0b0f0d;
+      border: 1px solid #1f2b24;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.85rem;
+      color: #dce6e0;
+      line-height: 1.5;
+    }
+    .detail-source-note { font-size: 0.72rem; color: #8ca396; margin-top: 6px; }
+    .detail-reviews-list { display: flex; flex-direction: column; gap: 8px; }
+    .detail-review-item {
+      background: #0b0f0d;
+      border: 1px solid #1f2b24;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: #cbd5cf;
+    }
+    .detail-review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 600;
+      color: #34d399;
+      font-size: 0.78rem;
+    }
 
     .btn {
       background: #19211d;
@@ -374,10 +417,26 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 250px;
+      max-height: 280px;
       overflow-y: auto;
       font-size: 0.8rem;
     }
+    .tk-sub-tabs { display: flex; gap: 4px; }
+    .tk-sub-tabs .btn { flex: 1; padding: 3px 7px; font-size: 0.71rem; }
+    .tk-pin-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 11px;
+      background: #121714;
+      border: 1px solid #222e27;
+    }
+    .tk-pin-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .tk-pin-title { display: flex; align-items: center; gap: 5px; font-weight: 600; color: #f0fdf4; font-size: 0.8rem; }
+    .tk-pin-note { font-size: 0.73rem; color: #9cb0a3; line-height: 1.35; }
+    .tk-pin-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tk-pin-actions .btn { padding: 3px 8px; font-size: 0.7rem; }
     .tk-item {
       display: flex;
       align-items: center;
@@ -388,7 +447,6 @@
       background: #121714;
       border: 1px solid #1e2722;
     }
-    .tk-pin-title { display: flex; align-items: center; gap: 5px; font-weight: 500; color: #e2eae4; }
     .tk-item label { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 1; }
     .tk-item input[type="checkbox"] { accent-color: #34d399; }
     .tk-item.done span { text-decoration: line-through; opacity: 0.55; }
@@ -532,7 +590,6 @@
       border-top: 1px solid rgba(44, 56, 48, 0.6);
     }
 
-    /* Cleaner Map + Distance + Reviews + Photos inside Chat */
     .travel-deck {
       display: flex;
       flex-direction: column;
@@ -595,9 +652,8 @@
     .travel-map-head span:first-child { display: inline-flex; align-items: center; gap: 6px; }
     .travel-map-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .travel-map-controls .btn { padding: 3px 9px; font-size: 0.72rem; }
-    .travel-map-canvas { width: 100%; height: 290px; z-index: 1; background: #080c0a; }
+    .travel-map-canvas { width: 100%; height: 280px; z-index: 1; background: #080c0a; }
 
-    /* Clean dark-mode map tiles + crisp floating controls */
     .travel-map-canvas .leaflet-tile-pane {
       filter: invert(100%) hue-rotate(178deg) brightness(86%) contrast(106%) saturate(75%);
     }
@@ -643,7 +699,7 @@
 
     .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 12px;
     }
     .place-card {
@@ -654,14 +710,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
       transition: border-color 0.15s, transform 0.15s;
     }
     .place-card:hover { border-color: #34d399; transform: translateY(-2px); }
     .place-media {
       position: relative;
-      height: 136px;
-      background: linear-gradient(135deg, #10241a, #0b130f);
+      height: 138px;
+      background: #0b130f;
       overflow: hidden;
       border-bottom: 1px solid #202c25;
     }
@@ -671,29 +726,15 @@
       object-fit: cover;
       display: block;
     }
-    .place-media-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.18), rgba(11, 18, 14, 0.95));
-      color: #a7f3d0;
-      font-size: 0.78rem;
-    }
     .place-dist-badge {
       position: absolute;
       bottom: 8px;
       left: 8px;
-      background: rgba(8, 12, 10, 0.86);
+      background: rgba(8, 12, 10, 0.88);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      border: 1px solid rgba(52, 211, 153, 0.42);
       color: #d1fae5;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
@@ -702,7 +743,7 @@
       gap: 4px;
     }
     .place-body {
-      padding: 0 13px 13px;
+      padding: 12px 13px 13px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -725,36 +766,20 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #fde68a;
       font-weight: 600;
     }
     .place-rating-row span.rev-count { color: #9cb0a3; font-weight: 400; }
-    .place-note { font-size: 0.8rem; color: #9cb0a3; line-height: 1.4; }
-    .place-review-box {
-      background: #0b0f0d;
-      border: 1px solid #1f2b24;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      color: #cbd5cf;
-      line-height: 1.38;
-      font-style: italic;
-    }
-    .place-review-author {
-      font-style: normal;
-      font-size: 0.7rem;
-      color: #34d399;
-      margin-top: 4px;
-      font-weight: 600;
-    }
+    .place-note { font-size: 0.81rem; color: #b7c6bd; line-height: 1.42; }
     .place-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding-top: 6px;
+      gap: 6px;
+      padding-top: 8px;
       border-top: 1px solid rgba(38, 51, 44, 0.65);
+      flex-wrap: wrap;
     }
     .place-cost {
       font-size: 0.78rem;
@@ -764,8 +789,8 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .place-btns { display: flex; gap: 5px; flex-shrink: 0; }
-    .place-btns .btn { padding: 4px 10px; font-size: 0.73rem; white-space: nowrap; }
+    .place-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .place-btns .btn { padding: 4px 9px; font-size: 0.72rem; white-space: nowrap; }
 
     .msg {
       max-width: 88%;
@@ -1205,6 +1230,7 @@
   </aside>
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
 
+  <!-- Super Unlock Modal -->
   <div id="unlockModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 id="modalTitle">Unlock Meebo Travel</h3>
@@ -1213,6 +1239,30 @@
       <div class="modal-actions">
         <button id="modalCancelBtn" class="btn" type="button">Cancel</button>
         <button id="modalUnlockBtn" class="btn active" type="button">Unlock &amp; Switch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location Reviews, Gallery & Extended Description Modal -->
+  <div id="placeDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card wide-modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div>
+          <h3 id="detailTitle">Place Details</h3>
+          <span class="sub" id="detailMeta"></span>
+        </div>
+        <button id="detailCloseBtn" class="btn" type="button">Close</button>
+      </div>
+      <div id="detailGallery" class="detail-gallery"></div>
+      <div id="detailExtDesc" class="detail-ext-desc">
+        <div id="detailExtText"></div>
+        <div id="detailSourceNote" class="detail-source-note"></div>
+      </div>
+      <div id="detailReviews" class="detail-reviews-list"></div>
+      <div class="modal-actions">
+        <button id="detailAskBtn" class="btn" type="button">Circle back in chat</button>
+        <button id="detailLaterBtn" class="btn" type="button">Save for later</button>
+        <button id="detailPinBtn" class="btn active" type="button">+ Pin to chat</button>
       </div>
     </div>
   </div>
@@ -1449,6 +1499,8 @@
     const WORKER = "https://" + "shy-bird-90c3" + "." + "gage-emmons" + ".workers.dev";
     const STORE_EVERYDAY = "meebo_convos_v1";
     const STORE_TRAVEL = "meebo_travel_convos_v1";
+    const SAVED_LATER_KEY = "meebo_saved_later_pins_v1";
+    const WIKI_CACHE_KEY = "meebo_wiki_commons_cache_v1";
     const TIERS = ["low", "medium", "high"];
     const MOBILE_MODES = ["auto", "on", "off"];
     const SUPER_DAILY_MAX = 500;
@@ -1489,8 +1541,6 @@
       sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>',
       shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-      route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
-      image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
     };
 
     function svgIcon(name, extraCls = "") {
@@ -1521,6 +1571,7 @@
 
     let everydayConvos = loadStore(STORE_EVERYDAY);
     let travelConvos = loadStore(STORE_TRAVEL);
+    let savedForLaterPins = loadStore(SAVED_LATER_KEY);
 
     let appMode = sessionStorage.getItem("meebo_app_mode") || "everyday";
     let activeEverydayId = null;
@@ -1550,7 +1601,6 @@
       sessionStorage.setItem("meebo_app_mode", "everyday");
     }
 
-    // Survey with home address, ideal experience, and ideal place to stay
     const SURVEY_STEPS = [
       {
         key: "homeAddress",
@@ -1620,6 +1670,9 @@
 
     let surveyDraft = { step: 0, answers: {} };
     let activeToolkitTab = "pins";
+    let pinScopeTab = "chat";
+    let modalCurrentPlace = null;
+    let modalCurrentDist = "";
 
     function resetSurveyDraft() {
       surveyDraft = { step: 0, answers: {} };
@@ -1646,7 +1699,164 @@
 
     const isSuperUnlocked = () => Boolean(superMode && passInput.value.trim());
 
-    /* Distance & Geocoding Helpers (Haversine + Nominatim) */
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Fallback Thumbnail SVG when no external/Wikimedia image is found */
+    function makeScenicThumb(title, category, variant = 0) {
+      const palettes = [
+        ["#064e3b", "#10b981", "#a7f3d0"],
+        ["#0f2922", "#34d399", "#ecfdf5"],
+        ["#132a20", "#059669", "#6ee7b7"],
+      ];
+      const [c1, c2, fg] = palettes[variant % palettes.length];
+      const safeTitle = String(title || "Destination").slice(0, 26).replace(/[<>&"]/g, "");
+      const safeCat = String(category || "Spot").slice(0, 18).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="#0b130f"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="240" fill="url(#bg)"/>
+        <circle cx="395" cy="52" r="46" fill="${c2}" fill-opacity="0.22"/>
+        <polygon points="0,240 135,115 245,185 355,100 480,240" fill="${c2}" fill-opacity="0.18"/>
+        <polygon points="90,240 230,130 370,240" fill="${c2}" fill-opacity="0.26"/>
+        <rect x="20" y="20" width="${Math.max(76, safeCat.length * 8 + 24)}" height="26" rx="13" fill="${c2}" fill-opacity="0.22"/>
+        <text x="32" y="38" fill="${fg}" font-family="system-ui,sans-serif" font-size="13" font-weight="700">${safeCat}</text>
+        <text x="20" y="208" fill="#f0fdf4" font-family="system-ui,sans-serif" font-size="20" font-weight="700">${safeTitle}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    /* Direct Browser Fetch: Wikimedia Commons Photos + Wikipedia Summary (No Key, No Worker Edit) */
+    const wikiMemoryCache = new Map();
+    let wikiPersistentCache = null;
+
+    function loadWikiPersistentCache() {
+      if (wikiPersistentCache) return wikiPersistentCache;
+      try {
+        wikiPersistentCache = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}");
+      } catch {
+        wikiPersistentCache = {};
+      }
+      return wikiPersistentCache;
+    }
+
+    function saveWikiPersistentCache() {
+      try {
+        const cache = loadWikiPersistentCache();
+        const keys = Object.keys(cache);
+        if (keys.length > 60) {
+          keys.slice(0, keys.length - 60).forEach((k) => delete cache[k]);
+        }
+        localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(cache));
+      } catch {}
+    }
+
+    async function fetchPlaceMediaAndInfo(place, destinationContext = "") {
+      const queryName = String(place.name || "").trim();
+      const cacheKey = (queryName + "|" + destinationContext).toLowerCase();
+      if (!queryName) return null;
+
+      if (wikiMemoryCache.has(cacheKey)) return wikiMemoryCache.get(cacheKey);
+      const disk = loadWikiPersistentCache();
+      if (disk[cacheKey]) {
+        wikiMemoryCache.set(cacheKey, disk[cacheKey]);
+        return disk[cacheKey];
+      }
+
+      const result = { images: [], wikiExtract: "", wikiTitle: "" };
+      const searchTerm = destinationContext && !queryName.toLowerCase().includes(destinationContext.toLowerCase())
+        ? queryName + " " + destinationContext
+        : queryName;
+
+      // 1. Wikimedia Commons photo search (CORS enabled with origin=*)
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const commonsUrl =
+          "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6" +
+          "&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*" +
+          "&gsrsearch=" + encodeURIComponent(searchTerm);
+        const res = await fetch(commonsUrl, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          const pages = Object.values(data?.query?.pages || {});
+          for (const pg of pages) {
+            const imgUrl = pg?.imageinfo?.[0]?.thumburl || pg?.imageinfo?.[0]?.url || "";
+            if (
+              imgUrl &&
+              /^https?:\/\//i.test(imgUrl) &&
+              !/\.(svg|ogg|ogv|webm|wav|flac|pdf)$/i.test(imgUrl) &&
+              !result.images.includes(imgUrl)
+            ) {
+              result.images.push(imgUrl);
+              if (result.images.length >= 3) break;
+            }
+          }
+        }
+      } catch {}
+
+      // 2. Wikipedia intro extract + page image (CORS enabled with origin=*)
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const wikiUrl =
+          "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1" +
+          "&prop=extracts|pageimages&exintro=1&explaintext=1&exsentences=4&piprop=thumbnail&pithumbsize=640" +
+          "&format=json&origin=*&gsrsearch=" + encodeURIComponent(searchTerm);
+        const res = await fetch(wikiUrl, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          const pages = Object.values(data?.query?.pages || {});
+          const best = pages.sort((a, b) => (a.index ?? 99) - (b.index ?? 99))[0];
+          if (best) {
+            result.wikiTitle = best.title || "";
+            result.wikiExtract = String(best.extract || "").trim();
+            const pThumb = best?.thumbnail?.source || "";
+            if (pThumb && /^https?:\/\//i.test(pThumb) && !result.images.includes(pThumb)) {
+              result.images.unshift(pThumb);
+              result.images = result.images.slice(0, 3);
+            }
+          }
+        }
+      } catch {}
+
+      wikiMemoryCache.set(cacheKey, result);
+      disk[cacheKey] = result;
+      saveWikiPersistentCache();
+      return result;
+    }
+
+    function buildGalleryUrls(place, fetchedInfo) {
+      const imgs = [];
+      if (place.image && /^https?:\/\//i.test(place.image)) imgs.push(place.image);
+      if (Array.isArray(place.images)) {
+        place.images.forEach((u) => {
+          if (typeof u === "string" && /^https?:\/\//i.test(u) && !imgs.includes(u)) imgs.push(u);
+        });
+      }
+      if (fetchedInfo && Array.isArray(fetchedInfo.images)) {
+        fetchedInfo.images.forEach((u) => {
+          if (typeof u === "string" && /^https?:\/\//i.test(u) && !imgs.includes(u)) imgs.push(u);
+        });
+      }
+      for (let i = imgs.length; i < 3; i++) {
+        imgs.push(makeScenicThumb(place.name + (i > 0 ? " · View " + (i + 1) : ""), place.category || "Highlight", i));
+      }
+      return imgs.slice(0, 3);
+    }
+
+    /* Distance & Geocoding Helpers */
     const geoCache = new Map();
 
     function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -1679,8 +1889,12 @@
       }
       if (geoCache.has(q.toLowerCase())) return geoCache.get(q.toLowerCase());
       try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3500);
         const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(q);
-        const res = await fetch(url, { headers: { Accept: "application/json" } });
+        const res = await fetch(url, { headers: { Accept: "application/json" }, signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
         const data = await res.json();
         if (Array.isArray(data) && data.length) {
           const coords = {
@@ -1688,8 +1902,10 @@
             lng: Number(data[0].lon),
             label: data[0].display_name ? data[0].display_name.split(",")[0] : q,
           };
-          geoCache.set(q.toLowerCase(), coords);
-          return coords;
+          if (Number.isFinite(coords.lat) && Number.isFinite(coords.lng)) {
+            geoCache.set(q.toLowerCase(), coords);
+            return coords;
+          }
         }
       } catch {}
       return null;
@@ -1701,7 +1917,7 @@
         navigator.geolocation.getCurrentPosition(
           (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "Your Location" }),
           () => resolve(null),
-          { timeout: 4500, maximumAge: 300000 }
+          { timeout: 3000, maximumAge: 300000 }
         );
       });
     }
@@ -1847,6 +2063,7 @@
       const list = currentConvos();
       try {
         localStorage.setItem(key, JSON.stringify(list.slice(0, 40)));
+        localStorage.setItem(SAVED_LATER_KEY, JSON.stringify(savedForLaterPins.slice(0, 50)));
       } catch {
         const trimmed = list.slice(0, 20).map((c) => ({
           ...c,
@@ -1874,6 +2091,46 @@
       return c.tripState;
     }
 
+    function sendCircleBackPrompt(text) {
+      const clean = String(text || "").trim();
+      if (!clean) return;
+      showSettings = false;
+      if (isMobileActive()) sidebar.classList.add("closed");
+      syncUI();
+      m.value = clean;
+      resizeComposer();
+      f.requestSubmit();
+    }
+
+    function pinItemToChat(item, forLater = false) {
+      const pinObj = {
+        id: String(Date.now() + Math.random()),
+        name: item.name || "Pinned item",
+        category: item.category || "Note",
+        note: item.note || "",
+        cost: item.cost || "",
+        prompt: item.prompt || ('Let\'s circle back to "' + (item.name || "this") + '" — give me tips, timing, and details.'),
+      };
+      if (forLater) {
+        if (!savedForLaterPins.some((x) => x.name === pinObj.name)) {
+          savedForLaterPins.unshift(pinObj);
+        }
+        pinScopeTab = "later";
+      } else {
+        const c = active();
+        if (c) {
+          const st = ensureTripState(c);
+          if (!st.pins.some((x) => x.name === pinObj.name)) {
+            st.pins.unshift(pinObj);
+          }
+        }
+        pinScopeTab = "chat";
+      }
+      activeToolkitTab = "pins";
+      save();
+      renderTravelToolkit();
+    }
+
     function renderTravelToolkit() {
       const isTravel = appMode === "travel";
       travelToolkit.classList.toggle("hidden", !isTravel);
@@ -1886,35 +2143,113 @@
       });
 
       tkBody.innerHTML = "";
+
+      if (activeToolkitTab === "pins") {
+        const st = c ? ensureTripState(c) : { pins: [] };
+        const subTabs = el("div", "tk-sub-tabs");
+        const chatTab = el("button", "btn" + (pinScopeTab === "chat" ? " active" : ""), "This Chat (" + st.pins.length + ")");
+        chatTab.type = "button";
+        chatTab.onclick = () => { pinScopeTab = "chat"; renderTravelToolkit(); };
+
+        const laterTab = el("button", "btn" + (pinScopeTab === "later" ? " active" : ""), "Later (" + savedForLaterPins.length + ")");
+        laterTab.type = "button";
+        laterTab.onclick = () => { pinScopeTab = "later"; renderTravelToolkit(); };
+        subTabs.append(chatTab, laterTab);
+        tkBody.append(subTabs);
+
+        const list = pinScopeTab === "later" ? savedForLaterPins : st.pins;
+        if (!list.length) {
+          tkBody.append(
+            el(
+              "div",
+              "sub",
+              pinScopeTab === "later"
+                ? "Save spots or ideas here to revisit across any trip later."
+                : "Pin places or add a quick note below to circle back to in chat."
+            )
+          );
+        } else {
+          list.forEach((p, idx) => {
+            const pCard = el("div", "tk-pin-card");
+            const top = el("div", "tk-pin-top");
+            const titleRow = el("div", "tk-pin-title");
+            titleRow.append(svgIcon("pin", "ico-sm"), el("span", "", p.name));
+            const del = el("button", "icon-btn", "×");
+            del.type = "button";
+            del.title = "Remove pin";
+            del.onclick = () => {
+              list.splice(idx, 1);
+              save();
+              renderTravelToolkit();
+            };
+            top.append(titleRow, del);
+            pCard.append(top);
+
+            if (p.note || p.cost) {
+              pCard.append(el("div", "tk-pin-note", [p.cost, p.note].filter(Boolean).join(" · ")));
+            }
+
+            const actions = el("div", "tk-pin-actions");
+            const askBtn = el("button", "btn active", "Circle back");
+            askBtn.type = "button";
+            askBtn.onclick = () => {
+              sendCircleBackPrompt(
+                p.prompt || ('Let\'s circle back to "' + p.name + '" — give me tips, timing, and details.')
+              );
+            };
+            actions.append(askBtn);
+
+            if (pinScopeTab === "chat") {
+              const saveLaterBtn = el("button", "btn", "Save for later");
+              saveLaterBtn.type = "button";
+              saveLaterBtn.onclick = () => {
+                if (!savedForLaterPins.some((x) => x.name === p.name)) {
+                  savedForLaterPins.unshift({ ...p, id: String(Date.now() + Math.random()) });
+                  save();
+                }
+                saveLaterBtn.textContent = "Saved";
+              };
+              actions.append(saveLaterBtn);
+            }
+
+            pCard.append(actions);
+            tkBody.append(pCard);
+          });
+        }
+
+        const addRow = el("div", "tk-row-input");
+        const inp = el("input");
+        inp.placeholder = "Pin a note or question to circle back to...";
+        const addBtn = el("button", "btn active", "+ Pin");
+        addBtn.type = "button";
+        const addQuickPin = () => {
+          const v = inp.value.trim();
+          if (!v) return;
+          pinItemToChat(
+            {
+              name: v.slice(0, 46),
+              category: pinScopeTab === "later" ? "Saved for later" : "Circle back",
+              note: v.length > 46 ? v : "",
+              prompt: v,
+            },
+            pinScopeTab === "later"
+          );
+        };
+        addBtn.onclick = addQuickPin;
+        inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addQuickPin(); } };
+        addRow.append(inp, addBtn);
+        tkBody.append(addRow);
+        return;
+      }
+
       if (!c) {
-        tkBody.append(el("div", "sub", "Start or select a trip chat to use pins, budget, packing & phrases."));
+        tkBody.append(el("div", "sub", "Start or select a trip chat to use budget, packing & phrases."));
         return;
       }
 
       const st = ensureTripState(c);
 
-      if (activeToolkitTab === "pins") {
-        if (!st.pins.length) {
-          tkBody.append(el("div", "sub", "Click '+ Pin' on any suggested place card to build your itinerary."));
-        } else {
-          st.pins.forEach((p, idx) => {
-            const item = el("div", "tk-item");
-            const info = el("div");
-            const titleRow = el("div", "tk-pin-title");
-            titleRow.append(svgIcon("pin", "ico-sm"), el("span", "", p.name));
-            info.append(titleRow, el("span", "sub", (p.category || "Spot") + (p.cost ? " · " + p.cost : "")));
-            const del = el("button", "icon-btn", "×");
-            del.type = "button";
-            del.onclick = () => {
-              st.pins.splice(idx, 1);
-              save();
-              renderTravelToolkit();
-            };
-            item.append(info, del);
-            tkBody.append(item);
-          });
-        }
-      } else if (activeToolkitTab === "budget") {
+      if (activeToolkitTab === "budget") {
         const grid = el("div", "budget-grid");
         const fields = [
           ["flights", "Flights / Transit ($)"],
@@ -2004,6 +2339,100 @@
       if (!t) return;
       activeToolkitTab = t;
       renderTravelToolkit();
+    };
+
+    /* Place Reviews, Gallery & Extended Description Modal */
+    async function openPlaceDetailModal(place, distText = "", destinationContext = "") {
+      modalCurrentPlace = place;
+      modalCurrentDist = distText;
+      detailTitle.textContent = place.name || "Place Details";
+      detailMeta.textContent = [
+        place.category || "Spot",
+        place.cost || "",
+        place.rating ? "★ " + Number(place.rating).toFixed(1) : "",
+        distText || "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      const fetched = await fetchPlaceMediaAndInfo(place, destinationContext);
+      const galleryUrls = buildGalleryUrls(place, fetched);
+
+      detailGallery.innerHTML = "";
+      galleryUrls.forEach((src, idx) => {
+        const img = document.createElement("img");
+        const fb = makeScenicThumb(place.name + " · View " + (idx + 1), place.category || "Spot", idx);
+        img.src = src;
+        img.alt = (place.name || "Location") + " photo " + (idx + 1);
+        img.onerror = () => {
+          if (img.src !== fb) img.src = fb;
+        };
+        detailGallery.append(img);
+      });
+
+      const baseExt =
+        place.extendedDescription ||
+        place.description ||
+        place.note ||
+        "A standout stop tailored to your trip preferences, offering great atmosphere, convenient access, and memorable local character.";
+      const combinedExt =
+        fetched && fetched.wikiExtract && !place.extendedDescription
+          ? baseExt + "\n\n" + fetched.wikiExtract
+          : baseExt;
+      detailExtText.textContent = combinedExt;
+      detailSourceNote.textContent =
+        fetched && (fetched.images.length || fetched.wikiExtract)
+          ? "Photos & overview enriched via Wikimedia Commons / Wikipedia (cached locally)."
+          : "Curated trip overview & fallback visuals (no external match needed).";
+
+      detailReviews.innerHTML = "";
+      const revs = Array.isArray(place.reviews) && place.reviews.length
+        ? place.reviews
+        : place.review
+          ? [{ author: place.reviewer || "Recent traveler", rating: place.rating || 4.9, text: place.review }]
+          : [
+              {
+                author: "Alex M.",
+                rating: place.rating || 4.9,
+                text: "Great atmosphere and super easy to work into a trip schedule. Would definitely visit again.",
+              },
+              {
+                author: "Jordan K.",
+                rating: place.rating || 4.8,
+                text: "Worth going early to beat crowds and enjoy the scenery and local vibe.",
+              },
+            ];
+
+      revs.forEach((rv) => {
+        const box = el("div", "detail-review-item");
+        const top = el("div", "detail-review-top");
+        top.append(
+          el("span", "", rv.author || "Traveler"),
+          el("span", "", "★ " + Number(rv.rating || 4.8).toFixed(1))
+        );
+        box.append(top, el("div", "", '"' + (rv.text || "") + '"'));
+        detailReviews.append(box);
+      });
+
+      placeDetailModal.classList.remove("hidden");
+    }
+
+    detailCloseBtn.onclick = () => placeDetailModal.classList.add("hidden");
+    detailAskBtn.onclick = () => {
+      if (!modalCurrentPlace) return;
+      const name = modalCurrentPlace.name;
+      placeDetailModal.classList.add("hidden");
+      sendCircleBackPrompt('Tell me more about "' + name + '" — best times to go, tips, and what to expect.');
+    };
+    detailLaterBtn.onclick = () => {
+      if (!modalCurrentPlace) return;
+      pinItemToChat(modalCurrentPlace, true);
+      placeDetailModal.classList.add("hidden");
+    };
+    detailPinBtn.onclick = () => {
+      if (!modalCurrentPlace) return;
+      pinItemToChat(modalCurrentPlace, false);
+      placeDetailModal.classList.add("hidden");
     };
 
     function canvasThumb(source, w, h, maxW = 320, q = 0.68) {
@@ -2359,15 +2788,28 @@
         deck.append(ov);
       }
 
-      const places = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
-      const geoPlaces = places.filter((p) => typeof p.lat === "number" && typeof p.lng === "number");
+      const rawPlaces = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
+      const distBadgeEls = new Map();
+      const distTextMap = new Map();
+      const thumbImgEls = new Map();
+      const distHeadLabel = el("span", "sub", "Checking distance...");
 
+      const setAllDistances = (labelText, computeFn) => {
+        distHeadLabel.textContent = labelText;
+        rawPlaces.forEach((p) => {
+          const badge = distBadgeEls.get(p);
+          if (!badge) return;
+          const val = computeFn ? computeFn(p) : "";
+          const out = val || "Distance unavailable";
+          distTextMap.set(p, out);
+          badge.textContent = out;
+        });
+      };
+
+      const geoPlaces = rawPlaces.filter((p) => typeof p.lat === "number" && typeof p.lng === "number");
       let mapInstance = null;
       let routeLine = null;
-      let originMarker = null;
       const markers = [];
-      const distBadgeEls = new Map();
-      const distHeadLabel = el("span", "sub", "Locating home/device...");
 
       if (geoPlaces.length && window.L) {
         const mapWrap = el("div", "travel-map-wrap");
@@ -2387,7 +2829,7 @@
         mapWrap.append(mHead, mapDiv);
         deck.append(mapWrap);
 
-        setTimeout(async () => {
+        setTimeout(() => {
           if (!mapDiv.isConnected) return;
           mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
           window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -2406,7 +2848,6 @@
             mk.bindPopup(
               "<strong>" + escapeHtml(p.name) + "</strong><br/>" +
               escapeHtml(p.category || "") + (p.cost ? " · " + escapeHtml(p.cost) : "") +
-              (p.rating ? " · ★ " + escapeHtml(String(p.rating)) : "") +
               (p.note ? "<br/><small>" + escapeHtml(p.note) + "</small>" : "")
             );
             markers[idx] = mk;
@@ -2433,66 +2874,27 @@
           };
           fitBtn.onclick = fitAllStops;
           fitAllStops();
-
-          // Resolve home address from active trip state or device geolocation to compute distances
-          const c = active();
-          const savedHome = c?.tripState?.homeAddress || surveyDraft.answers.homeAddress || "";
-          let originCoords = null;
-          if (savedHome && savedHome !== "Skip for now" && savedHome !== "Use current location") {
-            originCoords = await geocodePlaceQuery(savedHome);
-          }
-          if (!originCoords) {
-            originCoords = await getDeviceCoords();
-          }
-
-          if (originCoords && mapInstance.isConnected) {
-            distHeadLabel.textContent = "From: " + (originCoords.label || "Your Location");
-            originMarker = window.L.marker([originCoords.lat, originCoords.lng], {
-              icon: createPinDivIcon(0, true),
-            })
-              .addTo(mapInstance)
-              .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
-
-            geoPlaces.forEach((p) => {
-              const miles = haversineMiles(originCoords.lat, originCoords.lng, p.lat, p.lng);
-              const badge = distBadgeEls.get(p);
-              if (badge) {
-                badge.textContent = formatDistanceFromMiles(miles);
-              }
-            });
-          } else {
-            distHeadLabel.textContent = "Distance ready once location/home is set";
-          }
         }, 40);
       }
 
-      if (places.length) {
+      if (rawPlaces.length) {
         const grid = el("div", "places-grid");
-        places.forEach((p) => {
+        rawPlaces.forEach((p, idx) => {
           const card = el("div", "place-card");
 
-          // Photo banner + distance badge
           const media = el("div", "place-media");
-          const imgUrl = p.image || p.photo || "";
-          if (imgUrl && /^https?:\/\//i.test(imgUrl)) {
-            const img = document.createElement("img");
-            img.src = imgUrl;
-            img.alt = p.name;
-            img.loading = "lazy";
-            img.onerror = () => {
-              img.remove();
-              const fb = el("div", "place-media-fallback");
-              fb.append(svgIcon("image", "ico-lg"), el("span", "", p.category || "Destination Highlight"));
-              media.prepend(fb);
-            };
-            media.append(img);
-          } else {
-            const fb = el("div", "place-media-fallback");
-            fb.append(svgIcon("image", "ico-lg"), el("span", "", p.category || "Destination Highlight"));
-            media.append(fb);
-          }
+          const thumbImg = document.createElement("img");
+          const fallbackSrc = makeScenicThumb(p.name, p.category || "Spot", idx);
+          thumbImg.src = p.image && /^https?:\/\//i.test(p.image) ? p.image : fallbackSrc;
+          thumbImg.alt = p.name;
+          thumbImg.loading = "lazy";
+          thumbImg.onerror = () => {
+            if (thumbImg.src !== fallbackSrc) thumbImg.src = fallbackSrc;
+          };
+          thumbImgEls.set(p, { img: thumbImg, fallback: fallbackSrc });
+          media.append(thumbImg);
 
-          const distBadge = el("span", "place-dist-badge", "Calculating distance...");
+          const distBadge = el("span", "place-dist-badge", "Checking...");
           distBadgeEls.set(p, distBadge);
           media.append(distBadge);
           card.append(media);
@@ -2510,7 +2912,7 @@
             rRow.append(
               svgIcon("star", "ico-sm"),
               el("span", "", p.rating ? Number(p.rating).toFixed(1) : "4.8"),
-              el("span", "rev-count", p.reviewsCount ? "(" + p.reviewsCount + " reviews)" : "(Traveler picks)")
+              el("span", "rev-count", p.reviewsCount ? "(" + p.reviewsCount + " reviews)" : "(Reviews)")
             );
             body.append(rRow);
           }
@@ -2519,1014 +2921,758 @@
             body.append(el("div", "place-note", p.note));
           }
 
-          const reviewText = p.review || (Array.isArray(p.reviews) && p.reviews[0]?.text) || "";
-          const reviewAuthor = p.reviewer || (Array.isArray(p.reviews) && p.reviews[0]?.author) || "Visitor review";
-          if (reviewText) {
-            const revBox = el("div", "place-review-box", '"' + reviewText + '"');
-            revBox.append(el("div", "place-review-author", "— " + reviewAuthor));
-            body.append(revBox);
-          }
-
           const foot = el("div", "place-foot");
           foot.append(el("span", "place-cost", p.cost || ""));
 
           const btns = el("div", "place-btns");
-          const geoIdx = geoPlaces.indexOf(p);
-          if (geoIdx >= 0) {
-            const locBtn = el("button", "btn", "Map");
-            locBtn.type = "button";
-            locBtn.onclick = () => {
-              if (mapInstance && markers[geoIdx]) {
-                mapInstance.flyTo([p.lat, p.lng], 14);
-                markers[geoIdx].openPopup();
-              }
-            };
-            btns.append(locBtn);
-          }
+          const revBtn = el("button", "btn", "Reviews");
+          revBtn.type = "button";
+          revBtn.onclick = () => openPlaceDetailModal(p, distTextMap.get(p) || "", td.destination || "");
+          btns.append(revBtn);
 
           const pinBtn = el("button", "btn active", "+ Pin");
           pinBtn.type = "button";
           pinBtn.onclick = () => {
-            const c = active();
-            if (!c) return;
-            const st = ensureTripState(c);
-            if (!st.pins.some((x) => x.name === p.name)) {
-              st.pins.push({ name: p.name, category: p.category, cost: p.cost });
-              save();
-              activeToolkitTab = "pins";
-              renderTravelToolkit();
-            }
+            pinItemToChat(p, false);
             pinBtn.textContent = "Pinned";
           };
           btns.append(pinBtn);
+
           foot.append(btns);
           body.append(foot);
-
           card.append(body);
           grid.append(card);
         });
         deck.append(grid);
       }
 
+      // Async distance + Wikimedia Commons photo upgrade without blocking or getting stuck
+      setTimeout(async () => {
+        const c = active();
+        const savedHome = c?.tripState?.homeAddress || surveyDraft.answers.homeAddress || "";
+        let originCoords = null;
+        if (savedHome && savedHome !== "Skip for now" && savedHome !== "Use current location") {
+          originCoords = await geocodePlaceQuery(savedHome);
+        }
+        if (!originCoords) {
+          originCoords = await getDeviceCoords();
+        }
+
+        if (!originCoords) {
+          setAllDistances("Set home or allow location for distance", null);
+        } else {
+          if (mapInstance && mapInstance.isConnected) {
+            window.L.marker([originCoords.lat, originCoords.lng], {
+              icon: createPinDivIcon(0, true),
+            })
+              .addTo(mapInstance)
+              .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
+          }
+
+          for (const p of rawPlaces) {
+            if (typeof p.lat !== "number" || typeof p.lng !== "number") {
+              const g = await geocodePlaceQuery(p.name + (td.destination ? " " + td.destination : ""));
+              if (g) {
+                p.lat = g.lat;
+                p.lng = g.lng;
+              }
+            }
+          }
+
+          setAllDistances("From: " + (originCoords.label || "Your Location"), (p) => {
+            if (typeof p.lat === "number" && typeof p.lng === "number") {
+              return formatDistanceFromMiles(haversineMiles(originCoords.lat, originCoords.lng, p.lat, p.lng));
+            }
+            return "";
+          });
+        }
+
+        // Upgrade card thumbnails via Wikimedia Commons if no explicit image was provided
+        for (const p of rawPlaces) {
+          const entry = thumbImgEls.get(p);
+          if (!entry || !entry.img.isConnected) continue;
+          if (p.image && /^https?:\/\//i.test(p.image)) continue;
+          const info = await fetchPlaceMediaAndInfo(p, td.destination || "");
+          if (info && info.images && info.images[0]) {
+            const testImg = new Image();
+            testImg.onload = () => {
+              if (entry.img.isConnected) entry.img.src = info.images[0];
+            };
+            testImg.src = info.images[0];
+          }
+        }
+      }, 80);
+
       return deck;
     }
 
-    function renderWidget(w) {
-      if (!w || !dynamicReplies) return null;
-      const card = el("div", "dyn-card");
-      const fx = el("div", "dyn-fx");
-      card.append(fx);
+    function renderTextBlock(parent, text) {
+      const box = el("div", "md-body");
+      const lines = String(text || "").split("\n");
+      let i = 0;
 
-      let iv = null;
-      if (w.type === "weather") {
-        const c = Number(w.code || 0);
-        const isSnow = [71, 73, 75, 77, 85, 86].includes(c);
-        const isRain = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(c);
-        const isCloud = [2, 3, 45, 48].includes(c);
-        card.classList.add(isSnow ? "sky-snow" : isRain ? "sky-rain" : isCloud ? "sky-cloud" : "sky-clear");
-        card.classList.add(w.isDay ? "day" : "night");
-
-        if (!isSnow && !isRain && !isCloud && w.isDay) fx.append(el("div", "dyn-sun"));
-        if (isCloud || isRain || isSnow) fx.append(el("div", "dyn-cloud"));
-        if (isRain || isSnow) {
-          for (let i = 0; i < 14; i++) {
-            const p = el("div", isSnow ? "dyn-flake" : "dyn-drop");
-            p.style.left = (i * 7 + 3) + "%";
-            p.style.animationDelay = (i * 0.17) + "s";
-            fx.append(p);
+      const formatInline = (str) => {
+        const parts = String(str || "").split(/(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`|\^[^\s^]+|\$[^$\n]+\$)/g);
+        const frag = document.createDocumentFragment();
+        for (const pt of parts) {
+          if (!pt) continue;
+          if (pt.startsWith("**") && pt.endsWith("**")) {
+            frag.append(el("strong", "", pt.slice(2, -2)));
+          } else if (pt.startsWith("==") && pt.endsWith("==")) {
+            frag.append(el("mark", "ai-hl", pt.slice(2, -2)));
+          } else if (pt.startsWith("`") && pt.endsWith("`")) {
+            frag.append(el("code", "", pt.slice(1, -1)));
+          } else if (pt.startsWith("^") && pt.length > 1) {
+            const sup = document.createElement("sup");
+            sup.textContent = pt.slice(1);
+            frag.append(sup);
+          } else if (pt.startsWith("$") && pt.endsWith("$") && pt.length > 2) {
+            const math = pt.slice(1, -1);
+            if (/^\\overline\{(.+)\}$/.test(math)) {
+              const span = el("span", "overline", math.match(/^\\overline\{(.+)\}$/)[1]);
+              frag.append(span);
+            } else {
+              frag.append(el("code", "", math));
+            }
+          } else {
+            frag.append(document.createTextNode(pt));
           }
         }
+        return frag;
+      };
 
-        const top = el("div", "dyn-top");
-        top.append(el("span", "dyn-temp", w.temp + "°F"), el("span", "dyn-clock", ""));
-        const meta = el("div", "dyn-meta");
-        meta.append(
-          el("span", "", w.condition + " · Feels like " + w.feels + "°F · Wind " + w.wind + " mph"),
-          el("span", "", w.place || "")
-        );
-        card.append(top, meta);
-        const tick = () => {
-          if (!card.isConnected && iv) return clearInterval(iv);
-          const now = new Date();
-          const clk = card.querySelector(".dyn-clock");
-          if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
-        };
-        tick();
-        iv = setInterval(tick, 1000);
-      } else if (w.type === "clock") {
-        card.classList.add("sky-clear", "night");
-        const top = el("div", "dyn-top");
-        top.append(el("span", "dyn-clock", ""), el("span", "sub", w.place || ""));
-        const meta = el("div", "dyn-meta");
-        meta.append(el("span", "dyn-date", ""));
-        card.append(top, meta);
-        const tick = () => {
-          if (!card.isConnected && iv) return clearInterval(iv);
-          const now = new Date();
-          const clk = card.querySelector(".dyn-clock");
-          const dt = card.querySelector(".dyn-date");
-          if (clk) clk.textContent = now.toLocaleTimeString("en-US", { timeZone: w.tz || undefined, hour: "numeric", minute: "2-digit", second: "2-digit" });
-          if (dt) dt.textContent = now.toLocaleDateString("en-US", { timeZone: w.tz || undefined, weekday: "long", month: "long", day: "numeric", year: "numeric" });
-        };
-        tick();
-        iv = setInterval(tick, 1000);
-      } else if (w.type === "timer") {
-        let rem = Math.max(1, Number(w.seconds || 60));
-        let running = true;
-        const top = el("div", "dyn-top");
-        const disp = el("span", "dyn-clock", "");
-        const ctrl = el("div", "cactions");
-        const tog = el("button", "btn", "Pause");
-        tog.type = "button";
-        const rst = el("button", "btn", "Reset");
-        rst.type = "button";
-        tog.onclick = () => { running = !running; tog.textContent = running ? "Pause" : "Resume"; };
-        rst.onclick = () => { rem = Math.max(1, Number(w.seconds || 60)); running = true; tog.textContent = "Pause"; paint(); };
-        ctrl.append(tog, rst);
-        top.append(disp, ctrl);
-        card.append(top, el("div", "dyn-meta", "Countdown Timer"));
-        const fmt = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-        const paint = () => { disp.textContent = rem > 0 ? fmt(rem) : "Time's up!"; };
-        paint();
-        iv = setInterval(() => {
-          if (!card.isConnected) return clearInterval(iv);
-          if (running && rem > 0) { rem -= 1; paint(); }
-        }, 1000);
-      } else if (w.type === "coin") {
-        const top = el("div", "dyn-top");
-        const res = el("span", "dyn-temp");
-        res.append(svgIcon("coin", "ico-lg"), el("span", "", w.result));
-        top.append(res, el("span", "sub", "Coin Flip"));
-        card.append(top);
-      } else if (w.type === "dice") {
-        const top = el("div", "dyn-top");
-        const res = el("span", "dyn-temp");
-        res.append(svgIcon("dice", "ico-lg"), el("span", "", String(w.total)));
-        top.append(res, el("span", "sub", w.notation || "Dice Roll"));
-        const meta = el("div", "dyn-meta");
-        meta.append(el("span", "", "Rolls: " + (w.rolls || []).join(", ")));
-        card.append(top, meta);
+      while (i < lines.length) {
+        const line = lines[i];
+        const trim = line.trim();
+        if (!trim) { i++; continue; }
+        if (/^###\s+/.test(trim)) {
+          const h = el("h3");
+          h.append(formatInline(trim.replace(/^###\s+/, "")));
+          box.append(h);
+          i++;
+        } else if (/^##\s+/.test(trim)) {
+          const h = el("h2");
+          h.append(formatInline(trim.replace(/^##\s+/, "")));
+          box.append(h);
+          i++;
+        } else if (/^[-*]\s+/.test(trim)) {
+          const ul = document.createElement("ul");
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            const li = document.createElement("li");
+            li.append(formatInline(lines[i].trim().replace(/^[-*]\s+/, "")));
+            ul.append(li);
+            i++;
+          }
+          box.append(ul);
+        } else if (/^\d+\.\s+/.test(trim)) {
+          const ol = document.createElement("ol");
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            const li = document.createElement("li");
+            li.append(formatInline(lines[i].trim().replace(/^\d+\.\s+/, "")));
+            ol.append(li);
+            i++;
+          }
+          box.append(ol);
+        } else {
+          const p = document.createElement("p");
+          p.append(formatInline(trim));
+          box.append(p);
+          i++;
+        }
       }
+      parent.append(box);
+    }
+
+    function renderBotContent(host, text, imageUrl, travelData) {
+      host.innerHTML = "";
+      if (travelData) {
+        const deck = renderTravelDeck(travelData);
+        if (deck) host.append(deck);
+      }
+      for (const seg of splitFences(text)) {
+        if (seg.type === "text" && seg.text) {
+          renderTextBlock(host, seg.text);
+        } else if (seg.type === "code") {
+          const card = el("div", "card");
+          const head = el("div", "chead");
+          const meta = parseFileMeta(seg.lang);
+          const actions = el("div", "cactions");
+          const cp = el("button", "btn", "Copy code");
+          cp.type = "button";
+          cp.onclick = () => copy(seg.text, cp);
+          const dl = el("button", "btn", "Download");
+          dl.type = "button";
+          dl.onclick = () => downloadCode(seg.text, seg.lang, dl);
+          actions.append(cp, dl);
+
+          const isPreviewable = ["html", "htm", "svg", "css"].includes(meta.ext);
+          let pvBtn = null;
+          let frame = null;
+          if (isPreviewable) {
+            pvBtn = el("button", "btn", "Preview");
+            pvBtn.type = "button";
+            frame = document.createElement("iframe");
+            frame.className = "live-frame hidden";
+            frame.sandbox = "allow-scripts";
+            pvBtn.onclick = () => {
+              const opening = frame.classList.contains("hidden");
+              if (opening && !frame.srcdoc) frame.srcdoc = buildPreviewDoc(seg.text, meta.ext);
+              frame.classList.toggle("hidden", !opening);
+              pvBtn.textContent = opening ? "Hide preview" : "Preview";
+            };
+            actions.append(pvBtn);
+          }
+
+          head.append(el("span", "", meta.label), actions);
+          const pre = document.createElement("pre");
+          pre.append(el("code", "", seg.text));
+          card.append(head, pre);
+          if (frame) card.append(frame);
+          host.append(card);
+        }
+      }
+      if (imageUrl) {
+        const img = el("img", "gen-img");
+        img.src = imageUrl;
+        img.alt = "Generated image";
+        host.append(img);
+      }
+    }
+
+    function renderSurveyCard() {
+      const st = SURVEY_STEPS[surveyDraft.step] || SURVEY_STEPS[0];
+      const curVal = surveyDraft.answers[st.key];
+
+      const card = el("div", "survey-card");
+      const top = el("div", "survey-top");
+      const badge = el("span", "survey-badge");
+      badge.append(
+        svgIcon("compass", "ico-sm"),
+        el("span", "", "Step " + (surveyDraft.step + 1) + " of " + SURVEY_STEPS.length + " · Trip Preferences")
+      );
+
+      const dots = el("div", "survey-steps");
+      SURVEY_STEPS.forEach((_, idx) => {
+        const d = el("span", "survey-dot");
+        if (idx < surveyDraft.step) d.classList.add("done");
+        else if (idx === surveyDraft.step) d.classList.add("active");
+        dots.append(d);
+      });
+      top.append(badge, dots);
+      card.append(top);
+
+      const body = el("div", "survey-step-body");
+      const qHead = el("div", "survey-q-head");
+      qHead.append(el("h3", "survey-q", st.question), el("div", "survey-hint", st.hint));
+      body.append(qHead);
+
+      const input = el("input", "survey-input");
+      input.placeholder = st.placeholder;
+
+      const chipsWrap = el("div", "survey-chips");
+      let selectedChips = st.multi
+        ? Array.isArray(curVal?.chips) ? [...curVal.chips] : []
+        : [];
+      let pickedSingle = !st.multi && typeof curVal === "string" && st.chips.includes(curVal) ? curVal : "";
+
+      if (st.multi) {
+        input.value = curVal?.custom || "";
+      } else {
+        input.value = pickedSingle ? "" : (curVal || "");
+      }
+
+      const paintChips = () => {
+        chipsWrap.querySelectorAll(".survey-chip").forEach((ch) => {
+          const val = ch.dataset.val;
+          const isPicked = st.multi ? selectedChips.includes(val) : pickedSingle === val;
+          ch.classList.toggle("picked", isPicked);
+        });
+      };
+
+      st.chips.forEach((label) => {
+        const chip = el("button", "survey-chip");
+        chip.type = "button";
+        chip.dataset.val = label;
+        const tick = svgIcon("check", "ico-sm");
+        tick.style.opacity = "0";
+        const span = el("span", "", label);
+        chip.append(tick, span);
+
+        chip.onclick = () => {
+          if (label === "Use current location") {
+            input.value = "Detecting current location...";
+            getDeviceCoords().then((coords) => {
+              if (coords) {
+                input.value = coords.label + " (" + coords.lat.toFixed(3) + ", " + coords.lng.toFixed(3) + ")";
+              } else {
+                input.value = "";
+                input.placeholder = "Location unavailable — type your city or address...";
+              }
+            });
+            return;
+          }
+          if (st.multi) {
+            if (selectedChips.includes(label)) {
+              selectedChips = selectedChips.filter((x) => x !== label);
+            } else {
+              selectedChips.push(label);
+            }
+            surveyDraft.answers[st.key] = { chips: selectedChips, custom: input.value.trim() };
+          } else {
+            pickedSingle = pickedSingle === label ? "" : label;
+            if (pickedSingle) input.value = "";
+            surveyDraft.answers[st.key] = pickedSingle;
+          }
+          paintChips();
+        };
+        chipsWrap.append(chip);
+      });
+
+      input.oninput = () => {
+        if (st.multi) {
+          surveyDraft.answers[st.key] = { chips: selectedChips, custom: input.value };
+        } else {
+          if (input.value.trim()) pickedSingle = "";
+          surveyDraft.answers[st.key] = input.value;
+          paintChips();
+        }
+      };
+
+      paintChips();
+      body.append(chipsWrap, input);
+      card.append(body);
+
+      const foot = el("div", "survey-foot");
+      const leftFoot = el("div", "seg");
+      const backBtn = el("button", "btn", "← Back");
+      backBtn.type = "button";
+      backBtn.disabled = surveyDraft.step === 0;
+      backBtn.onclick = () => {
+        if (surveyDraft.step > 0) {
+          surveyDraft.step -= 1;
+          renderLog();
+        }
+      };
+      const skipStepBtn = el("button", "btn", "Skip question");
+      skipStepBtn.type = "button";
+      skipStepBtn.onclick = () => {
+        if (surveyDraft.step < SURVEY_STEPS.length - 1) {
+          surveyDraft.step += 1;
+          renderLog();
+        } else {
+          submitSurveyAnswers();
+        }
+      };
+      leftFoot.append(backBtn, skipStepBtn);
+
+      const rightFoot = el("div", "seg");
+      const isLast = surveyDraft.step === SURVEY_STEPS.length - 1;
+      const nextBtn = el("button", "btn active", isLast ? "Build My Trip ✦" : "Next →");
+      nextBtn.type = "button";
+      nextBtn.onclick = () => {
+        if (st.multi) {
+          const combined = [...selectedChips, input.value.trim()].filter(Boolean).join(", ");
+          surveyDraft.answers[st.key] = combined;
+        } else {
+          const val = input.value.trim() || pickedSingle || "";
+          surveyDraft.answers[st.key] = val;
+        }
+        if (isLast) submitSurveyAnswers();
+        else {
+          surveyDraft.step += 1;
+          renderLog();
+        }
+      };
+      rightFoot.append(nextBtn);
+      foot.append(leftFoot, rightFoot);
+      card.append(foot);
       return card;
     }
 
-    function cleanLatex(s) {
-      return s
-        .replace(/\$\$([\s\S]+?)\$\$/g, "$1")
-        .replace(/\$([^$\n]+?)\$/g, "$1")
-        .replace(/\\overline\{([^}]+)\}/g, "<span class='overline'>$1</span>")
-        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)")
-        .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
-        .replace(/\\triangle/g, "△")
-        .replace(/\\angle/g, "∠")
-        .replace(/\\cong/g, "≅")
-        .replace(/\\sim/g, "∼")
-        .replace(/\\perp/g, "⊥")
-        .replace(/\\parallel/g, "∥")
-        .replace(/\\circ/g, "°")
-        .replace(/\\pi/g, "π")
-        .replace(/\\theta/g, "θ")
-        .replace(/\\leq/g, "≤")
-        .replace(/\\geq/g, "≥")
-        .replace(/\\neq/g, "≠")
-        .replace(/\\approx/g, "≈")
-        .replace(/\\times/g, "×")
-        .replace(/\\div/g, "÷")
-        .replace(/\\pm/g, "±")
-        .replace(/\\cdot/g, "·")
-        .replace(/\\text\{([^}]+)\}/g, "$1");
-    }
-
-    function escapeHtml(s) {
-      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function formatInline(s) {
-      let out = cleanLatex(escapeHtml(s));
-      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
-      out = out.replace(/==([^=\n]+)==/g, '<mark class="ai-hl">$1</mark>');
-      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-      return out;
-    }
-
-    function renderFormattedBlock(rawText) {
-      const wrap = el("div", "md-body");
-      const lines = String(rawText || "").split("\n");
-      let listEl = null;
-      let listTag = "";
-
-      const flushList = () => {
-        if (listEl) { wrap.append(listEl); listEl = null; listTag = ""; }
-      };
-
-      for (const line of lines) {
-        const t = line.trim();
-        if (!t) { flushList(); continue; }
-
-        if (/^#{1,3}\s+/.test(t)) {
-          flushList();
-          const h = el("h3");
-          h.innerHTML = formatInline(t.replace(/^#{1,3}\s+/, ""));
-          wrap.append(h);
-        } else if (/^[-*•]\s+/.test(t)) {
-          if (listTag !== "ul") { flushList(); listTag = "ul"; listEl = el("ul"); }
-          const li = el("li");
-          li.innerHTML = formatInline(t.replace(/^[-*•]\s+/, ""));
-          listEl.append(li);
-        } else if (/^\d+\.\s+/.test(t)) {
-          if (listTag !== "ol") { flushList(); listTag = "ol"; listEl = el("ol"); }
-          const li = el("li");
-          li.innerHTML = formatInline(t.replace(/^\d+\.\s+/, ""));
-          listEl.append(li);
-        } else {
-          flushList();
-          const p = el("p");
-          p.innerHTML = formatInline(t);
-          wrap.append(p);
-        }
+    function submitSurveyAnswers() {
+      const a = surveyDraft.answers;
+      const c = active();
+      if (c && a.homeAddress && a.homeAddress !== "Skip for now") {
+        ensureTripState(c).homeAddress = a.homeAddress;
       }
-      flushList();
-      return wrap;
+      const lines = [
+        "Plan my trip with these preferences:",
+        a.homeAddress ? "• Home / Starting Point: " + a.homeAddress : null,
+        a.location ? "• Ideal Location: " + a.location : null,
+        a.timing ? "• When: " + a.timing : null,
+        a.experience ? "• Ideal Experience: " + a.experience : null,
+        a.stay ? "• Place to Stay: " + a.stay : null,
+        a.budget ? "• Total Budget: " + a.budget : null,
+        a.distance ? "• Travel Distance: " + a.distance : null,
+        a.group ? "• Group Size: " + a.group : null,
+      ].filter(Boolean);
+
+      const prompt = lines.length > 1
+        ? lines.join("\n")
+        : "Plan a great trip for me and suggest top places with map coordinates, costs, and highlights.";
+
+      resetSurveyDraft();
+      m.value = prompt;
+      f.requestSubmit();
     }
 
-    function renderBot(box, txt, truncated = false, image = "", canRegen = false, widget = null, travelData = null) {
-      box.innerHTML = "";
-      const wNode = renderWidget(widget);
-      if (wNode) box.append(wNode);
-
-      const tNode = renderTravelDeck(travelData);
-      if (tNode) box.append(tNode);
-
-      const parts = splitFences(txt);
-
-      for (const part of parts) {
-        if (part.type === "text" && part.text) {
-          box.append(renderFormattedBlock(part.text));
-        } else if (part.type === "code") {
-          const meta = parseFileMeta(part.lang);
-          const card = el("div", "card");
-          const head = el("div", "chead");
-          const actions = el("div", "cactions");
-
-          const pre = el("pre");
-          pre.append(el("code", "", part.text));
-
-          let frame = null;
-          if (["html", "htm", "css", "svg"].includes(meta.ext)) {
-            const prevBtn = el("button", "btn", "Preview");
-            prevBtn.type = "button";
-            prevBtn.onclick = () => {
-              if (!frame) {
-                frame = document.createElement("iframe");
-                frame.className = "live-frame";
-                frame.setAttribute("sandbox", "allow-scripts");
-                frame.srcdoc = buildPreviewDoc(part.text, meta.ext);
-                card.append(frame);
-                pre.classList.add("hidden");
-                prevBtn.classList.add("active");
-                prevBtn.textContent = "Code";
-              } else {
-                const showing = !frame.classList.contains("hidden");
-                frame.classList.toggle("hidden", showing);
-                pre.classList.toggle("hidden", !showing);
-                prevBtn.classList.toggle("active", !showing);
-                prevBtn.textContent = showing ? "Preview" : "Code";
-              }
-            };
-            actions.append(prevBtn);
-          }
-
-          const copyBtn = el("button", "btn", "Copy code");
-          copyBtn.type = "button";
-          copyBtn.onclick = () => copy(part.text, copyBtn);
-
-          const dlBtn = el("button", "btn", "Download");
-          dlBtn.type = "button";
-          dlBtn.onclick = () => downloadCode(part.text, part.lang, dlBtn);
-
-          actions.append(copyBtn, dlBtn);
-          head.append(el("span", "", meta.label), actions);
-          card.append(head, pre);
-          box.append(card);
-        }
+    function renderHero(parent) {
+      const hero = el("div", "hero");
+      const title = appMode === "travel" ? "Where to next?" : "Hey, I'm Meebo";
+      const sub = appMode === "travel"
+        ? "Answer a few quick trip preferences or ask for destinations, itineraries, stays, and budgets."
+        : "Ask anything, paste code, or attach media.";
+      hero.append(el("h2", "", title), el("p", "", sub));
+      if (appMode === "travel") {
+        hero.append(renderSurveyCard());
       }
-
-      if (!box.childNodes.length && !image) box.append(el("div", "", txt));
-      if (image) {
-        const pic = el("img", "gen-img");
-        pic.src = image;
-        pic.alt = "Meebo picture";
-        box.append(pic);
-      }
-
-      if (truncated || canRegen) {
-        const foot = el("div", "bot-foot");
-        if (canRegen) {
-          const rBtn = el("button", "regen-btn", "↻ Regenerate");
-          rBtn.type = "button";
-          rBtn.onclick = () => regenerateLast(box);
-          foot.append(rBtn);
-        }
-        if (truncated) foot.append(el("span", "cap-note", CAP_TEXT));
-        box.append(foot);
-      }
+      parent.append(hero);
     }
 
-    function setThinking(box) {
-      box.innerHTML = "";
-      const wrap = el("div", "thinking");
-      wrap.append(el("span", "dot"), el("span", "dot"), el("span", "dot"));
-      const label =
-        mediaMode === "image"
-          ? "Meebo is drawing"
-          : appMode === "travel"
-            ? "Meebo Travel is mapping your itinerary"
-            : superMode
-              ? (deepThink ? "Meebo Super is deep thinking" : "Meebo Super is thinking")
-              : "Meebo is thinking";
-      wrap.append(el("span", "", label));
-      box.append(wrap);
+    function renderLog() {
+      const c = active();
+      log.innerHTML = "";
+      if (!c) {
+        renderHero(log);
+        return;
+      }
+      const total = c.messages.length;
+      const start = Math.max(0, total - visibleLimit);
+      if (start > 0) {
+        const more = el("button", "btn load-more", "Show earlier (" + start + " more)");
+        more.type = "button";
+        more.onclick = () => {
+          visibleLimit += 12;
+          renderLog();
+        };
+        log.append(more);
+      }
+      for (let i = start; i < total; i++) {
+        const msg = c.messages[i];
+        const isLastBot = i === total - 1 && msg.role === "assistant";
+        appendMsg(msg.role, msg.text, msg.image, isLastBot, msg.previews, msg.travelData);
+      }
       log.scrollTop = log.scrollHeight;
     }
 
-    function addThinking() {
-      const box = el("div", "msg bot");
-      setThinking(box);
-      log.append(box);
-      return box;
-    }
-
-    const add = (txt, who, truncated = false, image = "", previews = null, canRegen = false, widget = null, travelData = null) => {
-      const div = el("div", "msg " + who);
-      if (who === "bot") {
-        renderBot(div, txt, truncated, image, canRegen, widget, travelData);
-      } else {
+    function appendMsg(role, text, imageUrl, isLastBot = false, previews = null, travelData = null) {
+      const node = el("div", "msg " + role);
+      if (role === "user") {
         if (previews && previews.length) {
           const strip = el("div", "preview-strip");
           renderPreviewStrip(strip, previews, null);
-          div.append(strip);
+          node.append(strip);
         }
-        if (txt) div.append(el("div", "", txt));
+        if (text) node.append(el("span", "", text));
+      } else {
+        const body = el("div", "bot");
+        renderBotContent(body, text, imageUrl, travelData);
+        node.append(body);
+        const foot = el("div", "bot-foot");
+        if (text && text.endsWith(CAP_TEXT)) foot.append(el("span", "cap-note", CAP_TEXT));
+        if (isLastBot) {
+          const regen = el("button", "regen-btn", "Regenerate");
+          regen.type = "button";
+          regen.onclick = () => regenerateLast();
+          foot.append(regen);
+        }
+        if (foot.childNodes.length) node.append(foot);
       }
-      log.append(div);
+      log.append(node);
       log.scrollTop = log.scrollHeight;
-      return div;
-    };
+      return node;
+    }
 
-    function drawSaved() {
-      saved.innerHTML = "";
+    function matchesFilter(c) {
+      if (listFilter === "pinned" && !c.pinned) return false;
+      if (listFilter === "super" && !c.hasSuper) return false;
+      if (listFilter === "media" && !c.hasMedia) return false;
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      if ((c.title || "").toLowerCase().includes(q)) return true;
+      return (c.messages || []).some((msg) => (msg.text || "").toLowerCase().includes(q));
+    }
+
+    function paintSaved() {
       const list = currentConvos();
-      const curId = getActiveId();
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = list.filter((c) => {
-        if (listFilter === "pinned" && !c.pinned) return false;
-        if (listFilter === "super" && !c.hasSuper) return false;
-        if (listFilter === "media" && !c.hasMedia) return false;
-        if (!q) return true;
-        const inTitle = (c.title || "").toLowerCase().includes(q);
-        const inMsgs = c.messages.some((m) => String(m.content || "").toLowerCase().includes(q));
-        return inTitle || inMsgs;
-      });
-
+      saved.innerHTML = "";
+      const filtered = list.filter(matchesFilter);
       if (!filtered.length) {
-        const emptyMsg = appMode === "travel"
-          ? (list.length ? "No matching trips." : "No trip chats yet.")
-          : (list.length ? "No matching chats." : "No saved chats yet.");
-        saved.append(el("div", "sub", emptyMsg));
+        saved.append(el("span", "sub", list.length ? "No matching chats." : "No saved chats yet."));
         return;
       }
-
-      filtered.forEach((c) => {
-        const row = el("div", "row" + (c.id === curId ? " cur" : ""));
-        const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
-        pin.type = "button";
-        pin.title = "Pin chat";
-        pin.onclick = () => {
-          c.pinned = !c.pinned;
-          list.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
-          save();
-          drawSaved();
-        };
-
-        const open = el("button", "open", c.title || "Untitled");
-        open.type = "button";
-        open.onclick = () => {
+      const sorted = [...filtered].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      for (const c of sorted) {
+        const r = el("div", "row" + (c.id === getActiveId() ? " cur" : ""));
+        const b = el("button", "open", (c.pinned ? "★ " : "") + (c.title || "Untitled"));
+        b.type = "button";
+        b.onclick = () => {
           setActiveId(c.id);
           visibleLimit = 12;
           showSettings = false;
           if (isMobileActive()) sidebar.classList.add("closed");
           syncUI();
-          drawChat();
-          drawSaved();
+          renderLog();
+          paintSaved();
         };
-
+        const pin = el("button", "icon-btn", c.pinned ? "★" : "☆");
+        pin.type = "button";
+        pin.title = c.pinned ? "Unpin" : "Pin to top";
+        pin.onclick = (e) => {
+          e.stopPropagation();
+          c.pinned = !c.pinned;
+          save();
+          paintSaved();
+        };
         const ren = el("button", "icon-btn");
         ren.type = "button";
         ren.title = "Rename";
         ren.append(svgIcon("pencil", "ico-sm"));
-        ren.onclick = () => {
+        ren.onclick = (e) => {
+          e.stopPropagation();
           const next = prompt("Rename chat:", c.title || "");
           if (next && next.trim()) {
             c.title = next.trim().slice(0, 60);
             save();
-            drawSaved();
+            paintSaved();
           }
         };
-
-        const del = el("button", "icon-btn", "×");
-        del.type = "button";
-        del.title = "Delete";
-        del.onclick = () => {
-          const updated = list.filter((k) => k.id !== c.id);
-          if (appMode === "travel") travelConvos = updated;
-          else everydayConvos = updated;
-          if (getActiveId() === c.id) setActiveId(null);
+        const x = el("button", "icon-btn", "×");
+        x.type = "button";
+        x.title = "Delete";
+        x.onclick = (e) => {
+          e.stopPropagation();
+          const idx = list.findIndex((item) => item.id === c.id);
+          if (idx >= 0) list.splice(idx, 1);
+          if (getActiveId() === c.id) setActiveId(list[0]?.id || null);
           save();
-          drawSaved();
-          drawChat();
+          paintSaved();
+          renderLog();
+          renderTravelToolkit();
         };
-
-        row.append(pin, open, ren, del);
-        saved.append(row);
-      });
-    }
-
-    function renderTravelSurveyCard() {
-      const card = el("div", "survey-card");
-      const stepIdx = surveyDraft.step;
-      const stepObj = SURVEY_STEPS[stepIdx];
-
-      const top = el("div", "survey-top");
-      const badge = el("span", "survey-badge");
-      badge.append(svgIcon("compass", "ico-sm"), el("span", "", "Trip Designer · Step " + (stepIdx + 1) + " of " + SURVEY_STEPS.length));
-      top.append(badge);
-
-      const dots = el("div", "survey-steps");
-      SURVEY_STEPS.forEach((_, idx) => {
-        const d = el("span", "survey-dot" + (idx === stepIdx ? " active" : idx < stepIdx ? " done" : ""));
-        dots.append(d);
-      });
-      top.append(dots);
-      card.append(top);
-
-      const stepBody = el("div", "survey-step-body");
-      const qHead = el("div", "survey-q-head");
-      qHead.append(
-        el("h3", "survey-q", stepObj.question),
-        el("span", "survey-hint", stepObj.hint)
-      );
-      stepBody.append(qHead);
-
-      const chipsWrap = el("div", "survey-chips");
-      const curVal = surveyDraft.answers[stepObj.key] || (stepObj.multi ? [] : "");
-
-      stepObj.chips.forEach((chipLabel) => {
-        const isPicked = stepObj.multi ? curVal.includes(chipLabel) : curVal === chipLabel;
-        const ch = el("button", "survey-chip" + (isPicked ? " picked" : ""));
-        ch.type = "button";
-        if (isPicked) ch.append(svgIcon("check", "ico-sm"));
-        ch.append(el("span", "", chipLabel));
-        ch.onclick = () => {
-          if (stepObj.multi) {
-            const arr = Array.isArray(surveyDraft.answers[stepObj.key]) ? [...surveyDraft.answers[stepObj.key]] : [];
-            const i = arr.indexOf(chipLabel);
-            if (i >= 0) arr.splice(i, 1);
-            else arr.push(chipLabel);
-            surveyDraft.answers[stepObj.key] = arr;
-          } else {
-            surveyDraft.answers[stepObj.key] = isPicked ? "" : chipLabel;
-          }
-          drawChat();
-        };
-        chipsWrap.append(ch);
-      });
-      stepBody.append(chipsWrap);
-
-      const inp = el("input", "survey-input");
-      inp.placeholder = stepObj.placeholder;
-      if (stepObj.multi) {
-        inp.value = surveyDraft.answers.customExperience || "";
-      } else if (stepObj.key === "stay") {
-        inp.value = surveyDraft.answers.stayDetails || "";
-      } else if (typeof curVal === "string" && !stepObj.chips.includes(curVal)) {
-        inp.value = curVal;
-      }
-      inp.oninput = () => {
-        if (stepObj.multi) {
-          surveyDraft.answers.customExperience = inp.value;
-        } else if (stepObj.key === "stay") {
-          surveyDraft.answers.stayDetails = inp.value;
-        } else {
-          surveyDraft.answers[stepObj.key] = inp.value;
-        }
-      };
-      inp.onkeydown = (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          advanceSurvey();
-        }
-      };
-      stepBody.append(inp);
-      card.append(stepBody);
-
-      const foot = el("div", "survey-foot");
-      const leftNav = el("div", "seg");
-      if (stepIdx > 0) {
-        const backBtn = el("button", "btn", "← Back");
-        backBtn.type = "button";
-        backBtn.onclick = () => {
-          surveyDraft.step = Math.max(0, stepIdx - 1);
-          drawChat();
-        };
-        leftNav.append(backBtn);
-      }
-
-      const skipStepBtn = el("button", "btn", "Skip question");
-      skipStepBtn.type = "button";
-      skipStepBtn.onclick = () => {
-        delete surveyDraft.answers[stepObj.key];
-        if (stepObj.multi) delete surveyDraft.answers.customExperience;
-        if (stepObj.key === "stay") delete surveyDraft.answers.stayDetails;
-        advanceSurvey();
-      };
-      leftNav.append(skipStepBtn);
-
-      const rightNav = el("div", "seg");
-      const skipAllBtn = el("button", "btn", "Skip survey");
-      skipAllBtn.type = "button";
-      skipAllBtn.onclick = () => submitSurveyPrompt(true);
-
-      const isLast = stepIdx === SURVEY_STEPS.length - 1;
-      const nextBtn = el("button", "btn active");
-      nextBtn.type = "button";
-      if (isLast) {
-        nextBtn.append(svgIcon("sparkle", "ico-sm"), el("span", "", "Build My Trip"));
-      } else {
-        nextBtn.textContent = "Next →";
-      }
-      nextBtn.onclick = () => advanceSurvey();
-
-      rightNav.append(skipAllBtn, nextBtn);
-      foot.append(leftNav, rightNav);
-      card.append(foot);
-      return card;
-    }
-
-    function advanceSurvey() {
-      if (surveyDraft.step < SURVEY_STEPS.length - 1) {
-        surveyDraft.step += 1;
-        drawChat();
-      } else {
-        submitSurveyPrompt(false);
+        r.append(b, pin, ren, x);
+        saved.append(r);
       }
     }
 
-    async function submitSurveyPrompt(skippedAll) {
-      let prompt = "Suggest 3 diverse trip ideas with map locations, reviews, image URLs, and estimated budgets.";
-      let chatTitle = "Trip Ideas";
-      const capturedHome =
-        surveyDraft.answers.homeAddress &&
-        surveyDraft.answers.homeAddress !== "Skip for now" &&
-        surveyDraft.answers.homeAddress !== "Use current location"
-          ? surveyDraft.answers.homeAddress.trim()
-          : "";
-
-      if (!skippedAll) {
-        const a = surveyDraft.answers;
-        const exps = [
-          ...(Array.isArray(a.experience) ? a.experience : []),
-          ...(a.customExperience ? [a.customExperience.trim()] : []),
-        ].filter(Boolean);
-
-        const stayParts = [
-          a.stay && a.stay !== "No preference" ? a.stay : "",
-          a.stayDetails ? a.stayDetails.trim() : "",
-        ].filter(Boolean);
-
-        const parts = [];
-        if (capturedHome) {
-          parts.push("• Home Address / Departure Origin: " + capturedHome);
-        }
-        if (a.location) {
-          parts.push("• Ideal Location: " + a.location);
-          chatTitle = a.location.slice(0, 42);
-        }
-        if (a.timing) parts.push("• Trip Timing: " + a.timing);
-        if (exps.length) parts.push("• Ideal Experience: " + exps.join(", "));
-        if (stayParts.length) parts.push("• Ideal Place to Stay: " + stayParts.join(" — "));
-        if (a.budget) parts.push("• Ideal Budget: " + a.budget);
-        if (a.distance) parts.push("• Travel Distance: " + a.distance);
-        if (a.group) parts.push("• Group Size: " + a.group);
-
-        if (parts.length) {
-          prompt =
-            "Plan a tailored trip based on my preferences:\n" +
-            parts.join("\n") +
-            "\n\nInclude recommended places with lat/lng coordinates, rating, reviewsCount, review quote, image URL if available, estimated cost, and lodging recommendations matching my ideal place to stay.";
-        }
-      }
-
-      resetSurveyDraft();
-
-      const c = {
-        id: String(Date.now()),
-        title: chatTitle,
-        messages: [
-          { role: "user", content: prompt, fullPrompt: prompt, hiddenUser: true },
-        ],
-        hasSuper: true,
-        tripState: {
-          homeAddress: capturedHome,
-          pins: [],
-          budget: { flights: 450, lodging: 600, food: 300, activities: 200 },
-          packing: [
-            { text: "Passport / Government ID", done: false },
-            { text: "Phone charger & power bank", done: false },
-            { text: "Comfortable walking shoes", done: false },
-            { text: "Weather-appropriate jacket", done: false },
-          ],
-          phrases: [],
-        },
-      };
-      currentConvos().unshift(c);
-      setActiveId(c.id);
-      visibleLimit = 12;
-      save();
-      drawSaved();
-      renderTravelToolkit();
-
-      log.innerHTML = "";
-      const wait = addThinking();
-      await requestReply(c, wait, prompt, [], null);
-    }
-
-    function drawChat() {
-      log.innerHTML = "";
-      const c = active();
-      if (!c || !c.messages.length) {
-        const hero = el("div", "hero");
-        const h2 = el("h2");
-        if (appMode === "travel") {
-          h2.append(el("span", "spark", "where to next?"));
-          hero.append(
-            h2,
-            el("p", "", "Answer a few quick preferences below or type your dream destination directly."),
-            renderTravelSurveyCard()
-          );
-        } else {
-          h2.append(el("span", "spark", "what's good"));
-          hero.append(h2, el("p", "", "Ask Meebo anything, drop media, generate images, or share your screen."));
-        }
-        log.append(hero);
-        return;
-      }
-
-      const total = c.messages.length;
-      const start = Math.max(0, total - visibleLimit);
-      if (start > 0) {
-        const more = el("button", "btn load-more", "Load older messages (" + start + " hidden)");
-        more.type = "button";
-        more.onclick = () => {
-          visibleLimit += 20;
-          drawChat();
-        };
-        log.append(more);
-      }
-
-      const visible = c.messages.slice(start);
-      visible.forEach((x, i) => {
-        if (x.hiddenUser) return;
-        const isLastBot = x.role !== "user" && i === visible.length - 1;
-        add(
-          x.content,
-          x.role === "user" ? "user" : "bot",
-          Boolean(x.truncated),
-          x.image || "",
-          x.previews || null,
-          isLastBot,
-          x.widget || null,
-          x.travelData || null
-        );
-      });
-    }
-
-    const BUCKET_META = {
-      super: { label: "Meebo Super", rpmCap: 10, tpmCap: 250000, rpdCap: 500, reset: "3:00 AM EST" },
-      deep: { label: "Deep Think", rpmCap: 10, tpmCap: 250000, rpdCap: 50, reset: "3:00 AM EST" },
-      low: { label: "Meebo Low", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
-      medium: { label: "Meebo Medium", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
-      high: { label: "Meebo High", rpmCap: 30, tpmCap: 20000, rpdCap: 1000, reset: "7:00 PM EST" },
-    };
-
-    let chartSeq = 0;
-
-    function makeLineGraph(bins) {
-      const ns = "http://" + "www.w3.org" + "/2000/svg";
-      const W = 200;
-      const H = 64;
-      const pad = 6;
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      svg.setAttribute("preserveAspectRatio", "none");
-      svg.setAttribute("class", "line-chart");
-      const gradId = "g_" + (++chartSeq);
-      const defs = document.createElementNS(ns, "defs");
-      const grad = document.createElementNS(ns, "linearGradient");
-      grad.setAttribute("id", gradId);
-      grad.setAttribute("x1", "0");
-      grad.setAttribute("y1", "0");
-      grad.setAttribute("x2", "0");
-      grad.setAttribute("y2", "1");
-
-      const s1 = document.createElementNS(ns, "stop");
-      s1.setAttribute("offset", "0%");
-      s1.setAttribute("stop-color", "#34d399");
-      s1.setAttribute("stop-opacity", "0.35");
-
-      const s2 = document.createElementNS(ns, "stop");
-      s2.setAttribute("offset", "100%");
-      s2.setAttribute("stop-color", "#34d399");
-      s2.setAttribute("stop-opacity", "0.0");
-
-      grad.append(s1, s2);
-      defs.append(grad);
-      svg.append(defs);
-
-      const grid = document.createElementNS(ns, "line");
-      grid.setAttribute("x1", "0");
-      grid.setAttribute("x2", String(W));
-      grid.setAttribute("y1", String(H - pad));
-      grid.setAttribute("y2", String(H - pad));
-      grid.setAttribute("stroke", "#222b25");
-      grid.setAttribute("stroke-width", "1");
-      svg.append(grid);
-
-      const safeMax = Math.max(1, ...bins);
-      const pts = bins.map((v, i) => {
-        const x = (i / Math.max(1, bins.length - 1)) * W;
-        const y = H - pad - (v / safeMax) * (H - pad * 2);
-        return [Number(x.toFixed(1)), Number(y.toFixed(1))];
-      });
-
-      const lineStr = pts.map((p) => p[0] + "," + p[1]).join(" ");
-      const areaStr = "0," + (H - pad) + " " + lineStr + " " + W + "," + (H - pad);
-
-      const area = document.createElementNS(ns, "polygon");
-      area.setAttribute("points", areaStr);
-      area.setAttribute("fill", "url(#" + gradId + ")");
-
-      const line = document.createElementNS(ns, "polyline");
-      line.setAttribute("points", lineStr);
-      line.setAttribute("fill", "none");
-      line.setAttribute("stroke", "#34d399");
-      line.setAttribute("stroke-width", "2.2");
-      line.setAttribute("stroke-linecap", "round");
-      line.setAttribute("stroke-linejoin", "round");
-
-      const last = pts[pts.length - 1];
-      const dot = document.createElementNS(ns, "circle");
-      dot.setAttribute("cx", String(last[0]));
-      dot.setAttribute("cy", String(last[1]));
-      dot.setAttribute("r", "3");
-      dot.setAttribute("fill", "#bbf7d0");
-
-      svg.append(area, line, dot);
-      return svg;
-    }
-
-    function makeStatCard(title, usedLabel, bins, footLeft, footRight) {
-      const card = el("div", "stat-card");
-      const top = el("div", "stat-top");
-      top.append(el("span", "stat-title", title), el("span", "stat-used", usedLabel));
-      const foot = el("div", "stat-foot");
-      foot.append(el("span", "", footLeft), el("span", "", footRight));
-      card.append(top, makeLineGraph(bins), foot);
-      return card;
-    }
-
-    function drawStats() {
-      statsGrid.innerHTML = "";
-      const meta = BUCKET_META[statBucket] || BUCKET_META.super;
-      const b = liveStats?.[statBucket] || {
-        rpm: 0, tpm: 0, rpd: 0, tpd: 0,
-        bins: Array(12).fill(0), tokBins: Array(12).fill(0),
-      };
-
-      const rpmUsed = b.rpm + " / " + meta.rpmCap + " used";
-      const tpmUsed = b.tpm.toLocaleString() + " used";
-      const rpdUsed = b.rpd + " / " + meta.rpdCap + " used";
-      const rpdBins = Array.from({ length: 12 }, (_, i) => Math.round((b.rpd * (i + 1)) / 12));
-
-      statsGrid.append(
-        makeStatCard("RPM (last 60s)", rpmUsed, b.bins, "60s ago", "Now"),
-        makeStatCard("TPM (last 60s)", tpmUsed, b.tokBins, "60s ago", "Now"),
-        makeStatCard("RPD (today)", rpdUsed, rpdBins, b.tpd.toLocaleString() + " tok today", meta.reset)
-      );
-    }
-
-    async function pollStats() {
-      if (!showSettings) return;
-      if (!passInput.value) {
-        statsSub.textContent = "Enter Super password above to sync RPM, TPM & RPD across all devices.";
-        drawStats();
-        return;
-      }
-      try {
-        const r = await fetch(WORKER + "?stats=1", {
-          headers: { "X-Meebo-Pass": passInput.value },
-        });
-        const d = await r.json();
-        if (d.ok && d.stats) {
-          liveStats = d.stats;
-          const nowStr = new Date().toLocaleTimeString([], {
-            hour: "2-digit", minute: "2-digit", second: "2-digit",
-          });
-          statsSub.textContent = "Live across all devices · updates every 5s (" + nowStr + ")";
-          if (typeof d.stats.super?.rpd === "number") {
-            const today = pacificDateKey();
-            localStorage.setItem(SUPER_DAY_KEY, JSON.stringify({ day: today, used: d.stats.super.rpd }));
-            paintQuota();
-          }
-          drawStats();
-        } else {
-          statsSub.textContent = d.error || "Unable to load stats.";
-        }
-      } catch {
-        statsSub.textContent = "Offline — showing cached/zero stats.";
+    function applyBackgroundState() {
+      document.body.classList.remove("super-bg", "travel-bg", "no-bg");
+      if (!dynamicBg) {
+        document.body.classList.add("no-bg");
+      } else if (appMode === "travel") {
+        document.body.classList.add("travel-bg");
+      } else if (isSuperUnlocked()) {
+        document.body.classList.add("super-bg");
       }
     }
 
-    setInterval(pollStats, 5000);
-
-    function pacificDateKey() {
-      return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "America/Los_Angeles",
-        year: "numeric", month: "2-digit", day: "2-digit",
-      }).format(new Date());
-    }
-
-    function getDailySuperUsed() {
-      const today = pacificDateKey();
-      try {
-        const raw = JSON.parse(localStorage.getItem(SUPER_DAY_KEY) || "{}");
-        if (raw.day === today && typeof raw.used === "number") return raw.used;
-      } catch {}
-      return 0;
-    }
-
-    function bumpDailySuper(exhausted = false) {
-      const today = pacificDateKey();
-      const next = exhausted ? SUPER_DAILY_MAX : Math.min(SUPER_DAILY_MAX, getDailySuperUsed() + 1);
-      localStorage.setItem(SUPER_DAY_KEY, JSON.stringify({ day: today, used: next }));
-      paintQuota();
-    }
-
-    function paintQuota() {
-      const used = getDailySuperUsed();
-      const left = Math.max(0, SUPER_DAILY_MAX - used);
-      quotaText.textContent = left + " / " + SUPER_DAILY_MAX + " Super requests left today";
-      quotaFill.style.width = ((left / SUPER_DAILY_MAX) * 100) + "%";
-    }
-
-    function switchAppMode(nextMode) {
-      if (nextMode === "travel" && !isSuperUnlocked()) {
-        modeMenu.classList.add("hidden");
-        modalPassInput.value = passInput.value || "";
-        unlockModal.classList.remove("hidden");
-        setTimeout(() => modalPassInput.focus(), 30);
-        return;
-      }
-      appMode = nextMode;
-      sessionStorage.setItem("meebo_app_mode", appMode);
-      modeMenu.classList.add("hidden");
-      showSettings = false;
-      visibleLimit = 12;
-      syncUI();
-      drawSaved();
-      drawChat();
-      renderTravelToolkit();
-    }
-
-    modeTrigger.onclick = (e) => {
-      e.stopPropagation();
-      const open = modeMenu.classList.toggle("hidden");
-      modeTrigger.setAttribute("aria-expanded", String(!open));
-    };
-
-    document.addEventListener("click", (e) => {
-      if (!modeSwitcher.contains(e.target)) {
-        modeMenu.classList.add("hidden");
-        modeTrigger.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    modeMenu.querySelectorAll("[data-appmode]").forEach((btn) => {
-      btn.onclick = () => switchAppMode(btn.dataset.appmode);
-    });
-
-    modalCancelBtn.onclick = () => unlockModal.classList.add("hidden");
-    modalUnlockBtn.onclick = () => {
-      const key = modalPassInput.value.trim();
-      if (!key) {
-        modalPassInput.focus();
-        return;
-      }
-      passInput.value = key;
-      sessionStorage.setItem("meebo_super_pass", key);
-      superMode = true;
-      sessionStorage.setItem("meebo_super_on", "1");
-      unlockModal.classList.add("hidden");
-      switchAppMode("travel");
-    };
-    modalPassInput.onkeydown = (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        modalUnlockBtn.click();
-      }
-    };
-
-    function syncUI() {
-      const mobileActive = isMobileActive();
-      document.body.classList.toggle("mobile-ui", mobileActive);
-
+    function applyMobileState() {
+      const mobile = isMobileActive();
+      document.body.classList.toggle("mobile-ui", mobile);
       mobileGroup.querySelectorAll("[data-mobile]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.mobile === mobilePref);
       });
       mobileSub.textContent =
         mobilePref === "auto"
-          ? "Auto-detecting screen width (" + (mobileActive ? "Mobile active" : "Desktop active") + ")."
+          ? "Auto (currently " + (mobile ? "Mobile" : "Desktop") + " at " + window.innerWidth + "px)"
           : mobilePref === "on"
-            ? "Forced on · touch targets, slide-over drawer & safe-area padding active."
-            : "Forced off · using standard desktop layout.";
+            ? "Forced Mobile layout active."
+            : "Forced Desktop layout active.";
+    }
 
-      const isTravel = appMode === "travel";
+    function syncModeSwitcherUI() {
       const unlocked = isSuperUnlocked();
+      const isTravel = appMode === "travel";
 
-      brandName.textContent = isTravel
-        ? "Meebo"
-        : superMode
-          ? (deepThink ? "Meebo Super · Deep Think" : "Meebo Super")
-          : "Meebo";
-
+      modeTriggerLabel.textContent = isTravel ? "Travel" : "Everyday";
       modeTriggerIcon.innerHTML = "";
       modeTriggerIcon.append(svgIcon(isTravel ? "compass" : "sparkle", "ico-sm"));
-      modeTriggerLabel.textContent = isTravel ? "Travel" : "Everyday";
+
       superStatusBadge.textContent = unlocked ? "Super Active" : "Super Locked";
-
-      travelLockBadge.innerHTML = "";
-      if (unlocked) {
-        travelLockBadge.className = "unlock-pill";
-        travelLockBadge.textContent = "Unlocked";
-      } else {
-        travelLockBadge.className = "lock-pill";
-        travelLockBadge.append(svgIcon("lock", "ico-sm"), el("span", "", "Super"));
-      }
-
       modeMenu.querySelectorAll("[data-appmode]").forEach((opt) => {
         opt.classList.toggle("selected", opt.dataset.appmode === appMode);
       });
 
-      clear.textContent = isTravel ? "+ New trip" : "+ New chat";
-      searchBox.placeholder = isTravel ? "Search trips..." : "Search chats...";
+      travelLockBadge.className = unlocked ? "unlock-pill" : "lock-pill";
+      travelLockBadge.innerHTML = "";
+      travelLockBadge.append(
+        svgIcon(unlocked ? "check" : "lock", "ico-sm"),
+        el("span", "", unlocked ? "Ready" : "Super")
+      );
+    }
 
-      document.body.classList.toggle("travel-bg", isTravel && dynamicBg);
-      document.body.classList.toggle("super-bg", !isTravel && superMode && dynamicBg);
-      document.body.classList.toggle("no-bg", !dynamicBg);
+    function todayKey() {
+      const est = new Date(Date.now() - 5 * 3600 * 1000);
+      return est.toISOString().slice(0, 10);
+    }
+    function loadSuperDay() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SUPER_DAY_KEY) || "null");
+        if (raw && raw.day === todayKey()) return raw;
+      } catch {}
+      return { day: todayKey(), used: 0 };
+    }
+    function saveSuperDay(d) {
+      localStorage.setItem(SUPER_DAY_KEY, JSON.stringify(d));
+    }
+    function paintQuota() {
+      const unlocked = isSuperUnlocked();
+      quotaBox.classList.toggle("hidden", !unlocked);
+      if (!unlocked) return;
+      const d = loadSuperDay();
+      const rem = Math.max(0, SUPER_DAILY_MAX - d.used);
+      quotaText.textContent = rem + " / " + SUPER_DAILY_MAX + " Super requests left today";
+      quotaFill.style.width = (rem / SUPER_DAILY_MAX) * 100 + "%";
+    }
+    function loadRpmLog() {
+      const cutoff = Date.now() - 60000;
+      try {
+        return JSON.parse(localStorage.getItem(SUPER_LOG_KEY) || "[]").filter((t) => t > cutoff);
+      } catch {
+        return [];
+      }
+    }
+    function saveRpmLog(arr) {
+      localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(arr));
+    }
 
-      log.classList.toggle("hidden", showSettings);
-      dock.classList.toggle("hidden", showSettings);
-      settings.classList.toggle("hidden", !showSettings);
-      tabSet.classList.toggle("active", showSettings);
-      tabSet.textContent = showSettings ? "Back to chat" : "Settings";
+    let coolTimer = null;
+    function startCooldown(waitMs, reason) {
+      if (coolTimer) clearInterval(coolTimer);
+      const end = Date.now() + waitMs;
+      coolWrap.classList.remove("hidden");
+      const tick = () => {
+        const rem = Math.max(0, end - Date.now());
+        coolText.textContent = reason + " — ready in " + (rem / 1000).toFixed(1) + "s";
+        coolFill.style.width = ((waitMs - rem) / waitMs) * 100 + "%";
+        if (rem <= 0) {
+          clearInterval(coolTimer);
+          coolTimer = null;
+          coolWrap.classList.add("hidden");
+        }
+      };
+      tick();
+      coolTimer = setInterval(tick, 100);
+    }
 
-      imgModeBtn.classList.toggle("active", mediaMode === "image");
-      imgModeBtn.setAttribute("aria-pressed", String(mediaMode === "image"));
+    const BUCKET_CAPS = {
+      super: { rpm: 15, tpm: 1000000, rpd: 500 },
+      deep: { rpm: 10, tpm: 250000, rpd: 250 },
+      low: { rpm: 30, tpm: 250000, rpd: 1500 },
+      medium: { rpm: 20, tpm: 500000, rpd: 1000 },
+      high: { rpm: 15, tpm: 1000000, rpd: 500 },
+    };
 
-      const modeLabels = { image: "Image mode" };
-      modeBadge.classList.toggle("hidden", !mediaMode);
-      if (mediaMode) modeBadgeLabel.textContent = modeLabels[mediaMode] || "";
+    function sparkSvg(points, cap) {
+      const vals = (points && points.length ? points : [0]).map((v) => Number(v) || 0);
+      const maxVal = Math.max(cap || 1, ...vals, 1);
+      const w = 220;
+      const h = 64;
+      const pad = 4;
+      const step = vals.length > 1 ? (w - pad * 2) / (vals.length - 1) : 0;
+      const coords = vals.map((v, i) => {
+        const x = pad + i * step;
+        const y = h - pad - Math.min(1, v / maxVal) * (h - pad * 2);
+        return [x.toFixed(1), y.toFixed(1)];
+      });
+      const poly = coords.map((p) => p[0] + "," + p[1]).join(" ");
+      const area =
+        coords.length > 1
+          ? pad + "," + (h - pad) + " " + poly + " " + coords[coords.length - 1][0] + "," + (h - pad)
+          : "";
+      return (
+        `<svg class="line-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` +
+        `<line x1="${pad}" y1="${(h / 2).toFixed(1)}" x2="${w - pad}" y2="${(h / 2).toFixed(1)}" stroke="#1e2923" stroke-width="1" stroke-dasharray="3 3"/>` +
+        (area ? `<polygon points="${area}" fill="rgba(52,211,153,0.14)"/>` : "") +
+        (coords.length > 1
+          ? `<polyline fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>`
+          : "") +
+        `<circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3" fill="#a7f3d0"/>` +
+        `</svg>`
+      );
+    }
 
-      m.placeholder =
-        mediaMode === "image"
-          ? "Describe a picture to generate..."
-          : isTravel
-            ? "Ask Meebo Travel about destinations, routes, stays, or budgets..."
-            : superMode
-              ? "Ask Meebo Super..."
-              : "Ask Meebo...";
+    function renderStats() {
+      const pass = passInput.value.trim();
+      const caps = BUCKET_CAPS[statBucket] || BUCKET_CAPS.super;
+      const b = liveStats?.buckets?.[statBucket] || {
+        rpm: 0, tpm: 0, rpd: 0, rpmSeries: [0], tpmSeries: [0], rpdSeries: [0],
+      };
 
-      superBtn.classList.toggle("active", superMode);
-      superBtn.setAttribute("aria-pressed", String(superMode));
-      superBtn.textContent = superMode ? "On" : "Off";
-      deepSetting.classList.toggle("muted", !superMode);
-      deepBtn.disabled = !superMode;
-      deepBtn.classList.toggle("active", superMode && deepThink);
-      deepBtn.setAttribute("aria-pressed", String(superMode && deepThink));
-      deepBtn.textContent = superMode && deepThink ? "On" : "Off";
-      deepSub.textContent = superMode
-        ? "Uses deeper reasoning for complex prompts and code (separate daily cap)."
+      if (!pass) {
+        statsSub.textContent = "Enter Super password above to sync RPM, TPM & RPD across all devices.";
+      } else if (liveStats?.updatedAt) {
+        statsSub.textContent = "Synced across devices · updated " + new Date(liveStats.updatedAt).toLocaleTimeString();
+      } else {
+        statsSub.textContent = "Connecting to live telemetry...";
+      }
+
+      const cards = [
+        { title: "Requests / Min (RPM)", used: b.rpm || 0, cap: caps.rpm, series: b.rpmSeries, fmt: (n) => n.toLocaleString() },
+        { title: "Tokens / Min (TPM)", used: b.tpm || 0, cap: caps.tpm, series: b.tpmSeries, fmt: (n) => n.toLocaleString() },
+        { title: "Requests / Day (RPD)", used: b.rpd || 0, cap: caps.rpd, series: b.rpdSeries, fmt: (n) => n.toLocaleString() },
+      ];
+
+      statsGrid.innerHTML = "";
+      for (const item of cards) {
+        const pct = Math.min(100, Math.round((item.used / (item.cap || 1)) * 100));
+        const card = el("div", "stat-card");
+        const top = el("div", "stat-top");
+        top.append(el("span", "stat-title", item.title), el("span", "stat-used", pct + "% used"));
+        const chartWrap = document.createElement("div");
+        chartWrap.innerHTML = sparkSvg(item.series, item.cap);
+        const foot = el("div", "stat-foot");
+        foot.append(el("span", "", item.fmt(item.used) + " used"), el("span", "", "Limit: " + item.fmt(item.cap)));
+        card.append(top, chartWrap.firstChild, foot);
+        statsGrid.append(card);
+      }
+    }
+
+    async function fetchLiveStats() {
+      const pass = passInput.value.trim();
+      if (!pass) {
+        liveStats = null;
+        renderStats();
+        return;
+      }
+      try {
+        const res = await fetch(WORKER + "/stats", {
+          headers: { "x-super-pass": pass },
+        });
+        if (!res.ok) return;
+        liveStats = await res.json();
+        renderStats();
+      } catch {}
+    }
+
+    function syncUI() {
+      const isTravel = appMode === "travel";
+      const unlocked = isSuperUnlocked();
+
+      brandName.textContent = isTravel ? "Meebo Travel" : "Meebo";
+      m.placeholder = isTravel
+        ? "Ask Meebo Travel about destinations, routes, stays, or budgets..."
+        : unlocked
+          ? "Ask Meebo Super..."
+          : "Ask Meebo...";
+
+      superBtn.classList.toggle("active", unlocked);
+      superBtn.setAttribute("aria-pressed", String(unlocked));
+      superBtn.textContent = unlocked ? "On" : "Off";
+
+      deepSetting.classList.toggle("muted", !unlocked);
+      deepBtn.disabled = !unlocked;
+      const deepOn = unlocked && deepThink;
+      deepBtn.classList.toggle("active", deepOn);
+      deepBtn.setAttribute("aria-pressed", String(deepOn));
+      deepBtn.textContent = deepOn ? "On" : "Off";
+      deepSub.textContent = unlocked
+        ? "Extra reasoning tokens on Gemini replies."
         : "Turn on Meebo Super to unlock deeper reasoning.";
+
+      riddleBtn.classList.toggle("active", riddleMode);
+      riddleBtn.setAttribute("aria-pressed", String(riddleMode));
+      riddleBtn.textContent = riddleMode ? "On" : "Off";
 
       bgBtn.classList.toggle("active", dynamicBg);
       bgBtn.setAttribute("aria-pressed", String(dynamicBg));
@@ -3536,197 +3682,764 @@
       dynReplyBtn.setAttribute("aria-pressed", String(dynamicReplies));
       dynReplyBtn.textContent = dynamicReplies ? "On" : "Off";
 
-      quotaBox.classList.toggle("hidden", !superMode);
-      tierSetting.classList.toggle("muted", superMode || isTravel);
-      tierSub.textContent = (superMode || isTravel)
-        ? "Disabled while Meebo Super / Travel is active"
-        : "Low (220) · Medium (500) · High (900) tokens";
+      const pVal = personaInput.value.trim();
+      personaStatus.textContent = pVal ? "Custom active" : "Default Meebo";
+
       tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
-        btn.disabled = superMode || isTravel;
-        btn.classList.toggle("active", !superMode && !isTravel && btn.dataset.tier === tokenTier);
+        btn.classList.toggle("active", btn.dataset.tier === tokenTier);
       });
 
-      riddleBtn.classList.toggle("active", riddleMode);
-      riddleBtn.setAttribute("aria-pressed", String(riddleMode));
-      riddleBtn.textContent = riddleMode ? "On" : "Off";
+      imgModeBtn.classList.toggle("active", mediaMode === "image");
+      imgModeBtn.setAttribute("aria-pressed", String(mediaMode === "image"));
 
-      filterGroup.querySelectorAll("[data-filter]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.filter === listFilter);
-      });
+      if (mediaMode === "image") {
+        modeBadge.classList.remove("hidden");
+        modeBadgeLabel.textContent = "Image mode";
+      } else {
+        modeBadge.classList.add("hidden");
+        modeBadgeLabel.textContent = "";
+      }
 
-      statTabGroup.querySelectorAll("[data-sbucket]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.sbucket === statBucket);
-      });
+      log.classList.toggle("hidden", showSettings);
+      settings.classList.toggle("hidden", !showSettings);
+      dock.classList.toggle("hidden", showSettings);
+      tabSet.textContent = showSettings ? "Chat" : "Settings";
 
-      paintSyncUI();
+      syncModeSwitcherUI();
+      applyBackgroundState();
+      applyMobileState();
       paintQuota();
-      drawStats();
+      paintSyncUI();
+      renderStats();
       renderTravelToolkit();
     }
 
-    function getSuperHits() {
-      const cutoff = Date.now() - 60000;
-      try {
-        const arr = JSON.parse(localStorage.getItem(SUPER_LOG_KEY) || "[]");
-        return Array.isArray(arr) ? arr.filter((t) => typeof t === "number" && t > cutoff) : [];
-      } catch {
-        return [];
-      }
+    function openTravelUnlockModal() {
+      modalPassInput.value = passInput.value.trim();
+      unlockModal.classList.remove("hidden");
+      setTimeout(() => modalPassInput.focus(), 40);
     }
 
-    function getSuperCooldown() {
-      const now = Date.now();
-      const hits = getSuperHits();
-      let ms = 0;
-      let total = SUPER_GAP_MS;
-      if (hits.length) {
-        const gapLeft = hits[hits.length - 1] + SUPER_GAP_MS - now;
-        if (gapLeft > ms) { ms = gapLeft; total = SUPER_GAP_MS; }
+    function activateAppMode(nextMode) {
+      if (nextMode === "travel" && !isSuperUnlocked()) {
+        openTravelUnlockModal();
+        return;
       }
-      if (hits.length >= SUPER_RPM) {
-        const rpmLeft = hits[0] + 60000 - now;
-        if (rpmLeft > ms) { ms = rpmLeft; total = 60000; }
+      appMode = nextMode;
+      sessionStorage.setItem("meebo_app_mode", appMode);
+      if (appMode === "travel") {
+        mediaMode = null;
+        if (!activeTravelId && travelConvos.length) activeTravelId = travelConvos[0].id;
+      } else if (!activeEverydayId && everydayConvos.length) {
+        activeEverydayId = everydayConvos[0].id;
       }
-      return { ms: Math.max(0, ms), total };
+      showSettings = false;
+      visibleLimit = 12;
+      syncUI();
+      paintSaved();
+      renderLog();
     }
 
-    function recordSuperHit() {
-      const hits = getSuperHits();
-      hits.push(Date.now());
-      localStorage.setItem(SUPER_LOG_KEY, JSON.stringify(hits));
-    }
+    modeTrigger.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = modeMenu.classList.contains("hidden");
+      modeMenu.classList.toggle("hidden", !willOpen);
+      modeTrigger.setAttribute("aria-expanded", String(willOpen));
+    };
 
-    function paintCooldown() {
-      const activeCool = (superMode || appMode === "travel") && !mediaMode && !showSettings;
-      const { ms, total } = activeCool ? getSuperCooldown() : { ms: 0, total: SUPER_GAP_MS };
-      coolWrap.classList.toggle("hidden", ms <= 0);
-      if (ms > 0) {
-        coolText.textContent = "Meebo Super cooldown · " + (ms / 1000).toFixed(1) + "s";
-        coolFill.style.width = Math.min(100, (ms / total) * 100) + "%";
-        if (!send.disabled) send.textContent = Math.ceil(ms / 1000) + "s";
-      } else if (!send.disabled) {
-        send.textContent = "Send";
+    modeMenu.querySelectorAll("[data-appmode]").forEach((opt) => {
+      opt.onclick = () => {
+        modeMenu.classList.add("hidden");
+        modeTrigger.setAttribute("aria-expanded", "false");
+        activateAppMode(opt.dataset.appmode);
+      };
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!modeSwitcher.contains(e.target)) {
+        modeMenu.classList.add("hidden");
+        modeTrigger.setAttribute("aria-expanded", "false");
       }
-    }
+    });
 
-    setInterval(paintCooldown, 100);
+    modalCancelBtn.onclick = () => unlockModal.classList.add("hidden");
+    modalUnlockBtn.onclick = () => {
+      const key = modalPassInput.value.trim();
+      if (!key) { modalPassInput.focus(); return; }
+      passInput.value = key;
+      sessionStorage.setItem("meebo_super_pass", key);
+      superMode = true;
+      sessionStorage.setItem("meebo_super_on", "1");
+      unlockModal.classList.add("hidden");
+      fetchLiveStats();
+      activateAppMode("travel");
+    };
+    modalPassInput.onkeydown = (e) => {
+      if (e.key === "Enter") { e.preventDefault(); modalUnlockBtn.click(); }
+      if (e.key === "Escape") unlockModal.classList.add("hidden");
+    };
 
     function resizeComposer() {
       m.style.height = "auto";
       m.style.height = Math.min(m.scrollHeight, 150) + "px";
     }
 
-    m.oninput = resizeComposer;
+    let screenStream = null;
+    async function captureScreenFrame() {
+      if (!navigator.mediaDevices?.getDisplayMedia) {
+        throw new Error("Screen sharing isn't supported in this browser.");
+      }
+      if (!screenStream || !screenStream.active) {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 5 },
+          audio: false,
+        });
+      }
+      const track = screenStream.getVideoTracks()[0];
+      const video = document.createElement("video");
+      video.muted = true;
+      video.playsInline = true;
+      video.srcObject = new MediaStream([track]);
+      await video.play();
+      await new Promise((r) => setTimeout(r, 120));
+      const fullUrl = canvasThumb(video, video.videoWidth, video.videoHeight, 1280, 0.78);
+      const thumbUrl = canvasThumb(video, video.videoWidth, video.videoHeight, 320, 0.65);
+      video.pause();
+      video.srcObject = null;
+      return {
+        kind: "bin",
+        file: { mimeType: "image/jpeg", data: fullUrl.split(",")[1], name: "screen.jpg" },
+        preview: { type: "image", src: thumbUrl, name: "Screen" },
+      };
+    }
 
+    function weatherIconSvg(code) {
+      const c = Number(code);
+      if (c === 0 || c === 1) return svgIcon("sparkle", "ico-lg");
+      if (c >= 71 && c <= 86) return svgIcon("sparkle", "ico-lg");
+      if (c >= 51) return svgIcon("compass", "ico-lg");
+      return svgIcon("compass", "ico-lg");
+    }
+
+    function weatherSkyClass(code, isDay) {
+      const c = Number(code);
+      if (c >= 71 && c <= 86) return "sky-snow";
+      if (c >= 51) return "sky-rain";
+      if (c === 0 || c === 1) return "sky-clear " + (isDay ? "day" : "night");
+      return "sky-cloud";
+    }
+
+    function renderWeatherFx(fxEl, code, isDay) {
+      const c = Number(code);
+      if (c >= 71 && c <= 86) {
+        for (let i = 0; i < 14; i++) {
+          const fl = el("span", "dyn-flake");
+          fl.style.left = ((i * 7.3) % 96) + "%";
+          fl.style.animationDelay = ((i * 0.27) % 3.2) + "s";
+          fl.style.opacity = String(0.5 + (i % 4) * 0.15);
+          fxEl.append(fl);
+        }
+      } else if (c >= 51) {
+        for (let i = 0; i < 16; i++) {
+          const dr = el("span", "dyn-drop");
+          dr.style.left = ((i * 6.2) % 98) + "%";
+          dr.style.animationDelay = ((i * 0.08) % 0.9) + "s";
+          fxEl.append(dr);
+        }
+      } else if ((c === 0 || c === 1) && isDay) {
+        fxEl.append(el("span", "dyn-sun"));
+      } else {
+        for (let i = 0; i < 2; i++) {
+          const cl = el("span", "dyn-cloud");
+          cl.style.top = (10 + i * 26) + "px";
+          cl.style.animationDelay = (-i * 7) + "s";
+          fxEl.append(cl);
+        }
+      }
+    }
+
+    function weatherDesc(code) {
+      const c = Number(code);
+      if (c === 0) return "Clear sky";
+      if (c === 1) return "Mostly clear";
+      if (c === 2) return "Partly cloudy";
+      if (c === 3) return "Overcast";
+      if (c === 45 || c === 48) return "Fog";
+      if (c >= 51 && c <= 57) return "Drizzle";
+      if (c >= 61 && c <= 67) return "Rain";
+      if (c >= 71 && c <= 77) return "Snow";
+      if (c >= 80 && c <= 82) return "Rain showers";
+      if (c >= 85 && c <= 86) return "Snow showers";
+      if (c >= 95) return "Thunderstorm";
+      return "Conditions";
+    }
+
+    async function fetchWeatherCard(placeQuery) {
+      const q = (placeQuery || "").trim() || "New York";
+      const geoRes = await fetch(
+        "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=" + encodeURIComponent(q)
+      );
+      const geo = await geoRes.json();
+      const loc = geo?.results?.[0];
+      if (!loc) return null;
+
+      const wRes = await fetch(
+        "https://api.open-meteo.com/v1/forecast?latitude=" + loc.latitude +
+          "&longitude=" + loc.longitude +
+          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day" +
+          "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto"
+      );
+      const w = await wRes.json();
+      const cur = w?.current;
+      if (!cur) return null;
+
+      const isDay = Boolean(cur.is_day);
+      const card = el("div", "dyn-card " + weatherSkyClass(cur.weather_code, isDay));
+      const fx = el("div", "dyn-fx");
+      renderWeatherFx(fx, cur.weather_code, isDay);
+      card.append(fx);
+
+      const top = el("div", "dyn-top");
+      const tempWrap = el("div", "dyn-temp");
+      tempWrap.append(weatherIconSvg(cur.weather_code), el("span", "", Math.round(cur.temperature_2m) + "°F"));
+      top.append(tempWrap, el("span", "", weatherDesc(cur.weather_code)));
+      const meta = el("div", "dyn-meta");
+      meta.append(
+        el("span", "", [loc.name, loc.admin1, loc.country].filter(Boolean).join(", ")),
+        el("span", "", "Feels " + Math.round(cur.apparent_temperature) + "°F · Wind " + Math.round(cur.wind_speed_10m) + " mph")
+      );
+      card.append(top, meta);
+      return card;
+    }
+
+    function renderClockCard(tzQuery) {
+      let tz = undefined;
+      const clean = (tzQuery || "").trim().toLowerCase().replace(/\s+/g, "_");
+      if (clean) {
+        const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf("timeZone") : [];
+        tz = zones.find((z) => z.toLowerCase().endsWith("/" + clean) || z.toLowerCase() === clean);
+      }
+      const card = el("div", "dyn-card");
+      const top = el("div", "dyn-top");
+      const clock = el("div", "dyn-clock");
+      const paint = () => {
+        if (!clock.isConnected) return;
+        const now = new Date();
+        clock.textContent = now.toLocaleTimeString([], tz ? { timeZone: tz } : undefined);
+      };
+      paint();
+      setInterval(paint, 1000);
+      top.append(clock, el("span", "", tz || Intl.DateTimeFormat().resolvedOptions().timeZone || "Local Time"));
+      const meta = el("div", "dyn-meta");
+      meta.append(el("span", "", new Date().toLocaleDateString([], tz ? { timeZone: tz, dateStyle: "full" } : { dateStyle: "full" })));
+      card.append(top, meta);
+      return card;
+    }
+
+    function renderTimerCard(seconds) {
+      const total = Math.max(1, Math.min(3600, seconds || 60));
+      let rem = total;
+      let timerId = null;
+      const card = el("div", "dyn-card");
+      const top = el("div", "dyn-top");
+      const disp = el("div", "dyn-clock");
+      const fmt = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      disp.textContent = fmt(rem);
+      const ctrl = el("div", "seg");
+      const startBtn = el("button", "btn active", "Start");
+      startBtn.type = "button";
+      const resetBtn = el("button", "btn", "Reset");
+      resetBtn.type = "button";
+      const stop = () => {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        startBtn.textContent = "Start";
+      };
+      startBtn.onclick = () => {
+        if (timerId) { stop(); return; }
+        startBtn.textContent = "Pause";
+        timerId = setInterval(() => {
+          if (!disp.isConnected) { stop(); return; }
+          rem -= 1;
+          disp.textContent = fmt(Math.max(0, rem));
+          if (rem <= 0) { stop(); disp.textContent = "Done!"; }
+        }, 1000);
+      };
+      resetBtn.onclick = () => { stop(); rem = total; disp.textContent = fmt(rem); };
+      ctrl.append(startBtn, resetBtn);
+      top.append(disp, ctrl);
+      card.append(top, el("div", "dyn-meta", [el("span", "", total + "s countdown timer")]));
+      return card;
+    }
+
+    function renderCoinCard() {
+      const outcome = Math.random() < 0.5 ? "Heads" : "Tails";
+      const card = el("div", "dyn-card");
+      const top = el("div", "dyn-top");
+      const title = el("div", "dyn-temp");
+      title.append(svgIcon("coin", "ico-lg"), el("span", "", outcome));
+      const flipBtn = el("button", "btn", "Flip again");
+      flipBtn.type = "button";
+      flipBtn.onclick = () => {
+        title.lastChild.textContent = Math.random() < 0.5 ? "Heads" : "Tails";
+      };
+      top.append(title, flipBtn);
+      card.append(top);
+      return card;
+    }
+
+    function renderDiceCard(sides = 6) {
+      const n = Math.max(2, Math.min(100, sides || 6));
+      const roll = () => 1 + Math.floor(Math.random() * n);
+      const card = el("div", "dyn-card");
+      const top = el("div", "dyn-top");
+      const title = el("div", "dyn-temp");
+      title.append(svgIcon("dice", "ico-lg"), el("span", "", String(roll())));
+      const rollBtn = el("button", "btn", "Roll d" + n);
+      rollBtn.type = "button";
+      rollBtn.onclick = () => { title.lastChild.textContent = String(roll()); };
+      top.append(title, rollBtn);
+      card.append(top, el("div", "dyn-meta", [el("span", "", n + "-sided die")]));
+      return card;
+    }
+
+    async function maybeRenderDynamicCard(prompt) {
+      if (!dynamicReplies) return null;
+      const p = (prompt || "").trim();
+      const low = p.toLowerCase();
+
+      const wMatch = low.match(/\b(?:weather|forecast|temp|temperature)\b(?:\s+(?:in|for|at))?\s+([a-z0-9 ,'-]{2,40})?/);
+      if (wMatch) {
+        const place = (wMatch[1] || "").replace(/\b(?:today|now|right now|please)\b/gi, "").trim();
+        const wCard = await fetchWeatherCard(place || "New York");
+        if (wCard) return wCard;
+      }
+      if (/\b(?:current time|what time|clock|timezone|time in)\b/.test(low)) {
+        const tzMatch = low.match(/\btime in\s+([a-z0-9_\/ -]{2,30})/);
+        return renderClockCard(tzMatch ? tzMatch[1] : "");
+      }
+      const tMatch = low.match(/\b(\d+)\s*(?:sec|secs|second|seconds|min|mins|minute|minutes)\s*timer\b|\btimer\s*(?:for\s*)?(\d+)\s*(?:sec|secs|second|seconds|min|mins|minute|minutes)?\b/);
+      if (tMatch) {
+        const rawNum = Number(tMatch[1] || tMatch[2] || 60);
+        const isMin = /\b(?:min|mins|minute|minutes)\b/.test(low);
+        return renderTimerCard(isMin ? rawNum * 60 : rawNum);
+      }
+      if (/\b(?:flip a coin|coin flip|heads or tails)\b/.test(low)) return renderCoinCard();
+      const dMatch = low.match(/\broll\s*(?:a\s*)?d(\d+)\b|\b(?:roll dice|roll a die|dice)\b/);
+      if (dMatch) return renderDiceCard(Number(dMatch[1] || 6));
+      return null;
+    }
+
+    function systemPromptText() {
+      const parts = [];
+      const custom = personaInput.value.trim();
+      if (custom) {
+        parts.push(custom);
+      } else if (riddleMode) {
+        parts.push("Reply only in a clever 2-4 line riddle.");
+      } else {
+        parts.push("You are Meebo, a helpful, clear, and concise AI assistant.");
+      }
+
+      if (appMode === "travel") {
+        parts.push(
+          "You are in Meebo Travel mode. Give practical travel recommendations, realistic costs, timing tips, and structured options. " +
+          "Whenever recommending places, stays, restaurants, or stops, append ONE JSON block at the very end of your response fenced with ```traveldata ... ``` (no extra commentary after it) using this exact shape:\n" +
+          '{"destination":"City, Country","bestTime":"Months/Season","dailyBudgetEst":150,"currency":"$","places":[{"name":"Place Name","category":"Stay|Food|Attraction|Neighborhood","lat":35.0116,"lng":135.7681,"cost":"$120/night","rating":4.8,"reviewsCount":340,"note":"Short 1-line summary","extendedDescription":"Longer helpful overview of what makes this spot special, when to go, and practical tips.","review":"Short standout visitor highlight","reviews":[{"author":"Sam R.","rating":5,"text":"Memorable experience and great location."}]}]}'
+        );
+      }
+
+      if (syncMode) {
+        const sync = buildSyncSummary();
+        if (sync.prompt) parts.push(sync.prompt);
+      }
+      return parts.join("\n\n");
+    }
+
+    function extractTravelData(rawText) {
+      const mBlock = String(rawText || "").match(/```traveldata\s*([\s\S]*?)```/i);
+      if (!mBlock) return { cleanText: String(rawText || "").trim(), travelData: null };
+      const cleanText = String(rawText || "").replace(mBlock[0], "").trim();
+      try {
+        const parsed = JSON.parse(mBlock[1].trim());
+        return { cleanText, travelData: parsed && typeof parsed === "object" ? parsed : null };
+      } catch {
+        return { cleanText, travelData: null };
+      }
+    }
+
+    function buildHistoryPayload(c) {
+      const recent = c.messages.slice(-10);
+      return recent.map((msg) => {
+        const parts = [];
+        if (Array.isArray(msg.files)) {
+          for (const fItem of msg.files) {
+            if (fItem?.mimeType && fItem?.data) {
+              parts.push({ inlineData: { mimeType: fItem.mimeType, data: fItem.data } });
+            }
+          }
+        }
+        if (Array.isArray(msg.docTexts)) {
+          for (const d of msg.docTexts) {
+            parts.push({ text: "[Attached file: " + d.name + "]\n" + d.text });
+          }
+        }
+        if (msg.text) parts.push({ text: msg.text });
+        if (!parts.length) parts.push({ text: " " });
+        return { role: msg.role === "assistant" ? "model" : "user", parts };
+      });
+    }
+
+    async function callAI(c, prompt, items, mode) {
+      const unlocked = isSuperUnlocked();
+      const useSuper = unlocked || appMode === "travel";
+      const pass = passInput.value.trim();
+
+      if (useSuper) {
+        const now = Date.now();
+        const day = loadSuperDay();
+        if (day.used >= SUPER_DAILY_MAX) {
+          throw new Error("Daily Super limit reached (500/500). Resets at 3:00 AM EST.");
+        }
+        const rpmList = loadRpmLog();
+        if (rpmList.length >= SUPER_RPM) {
+          const waitMs = Math.max(1000, rpmList[0] + 60000 - now);
+          startCooldown(waitMs, "Super rate limit (10/min)");
+          throw new Error("Super rate limit reached (10 requests/min).");
+        }
+        const lastTs = rpmList[rpmList.length - 1] || 0;
+        if (now - lastTs < SUPER_GAP_MS) {
+          const waitMs = SUPER_GAP_MS - (now - lastTs);
+          startCooldown(waitMs, "Super pacing");
+          await new Promise((r) => setTimeout(r, waitMs));
+        }
+        rpmList.push(Date.now());
+        saveRpmLog(rpmList);
+        day.used += 1;
+        saveSuperDay(day);
+        paintQuota();
+      }
+
+      const files = [];
+      const docTexts = [];
+      for (const it of items || []) {
+        if (it.kind === "bin" && it.file) files.push(it.file);
+        else if (it.kind === "text") docTexts.push({ name: it.name, text: it.text });
+      }
+
+      const history = buildHistoryPayload(c);
+      const lastMsg = history[history.length - 1];
+      if (lastMsg && lastMsg.role === "user") {
+        const extra = [];
+        for (const fItem of files) extra.push({ inlineData: { mimeType: fItem.mimeType, data: fItem.data } });
+        for (const d of docTexts) extra.push({ text: "[Attached file: " + d.name + "]\n" + d.text });
+        if (extra.length) lastMsg.parts = [...extra, ...lastMsg.parts];
+      }
+
+      const payload = {
+        message: prompt || (files.length ? "Analyze the attached media." : ""),
+        history,
+        tier: tokenTier,
+        system: systemPromptText(),
+        super: useSuper,
+        deep: useSuper && deepThink,
+        mode: mode || "chat",
+        files,
+      };
+
+      const headers = { "Content-Type": "application/json" };
+      if (useSuper && pass) headers["x-super-pass"] = pass;
+
+      const res = await fetch(WORKER, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Request failed (" + res.status + ")");
+
+      if (useSuper && pass) fetchLiveStats();
+      return {
+        reply: data.reply || "",
+        image: data.image || "",
+      };
+    }
+
+    async function runTurn(promptText, itemsToSend, isRegen = false) {
+      let c = active();
+      if (!c) {
+        c = {
+          id: String(Date.now()),
+          title: (promptText || (itemsToSend[0]?.preview?.name) || "New chat").slice(0, 42),
+          pinned: false,
+          hasSuper: isSuperUnlocked() || appMode === "travel",
+          hasMedia: Boolean(itemsToSend.length || mediaMode),
+          messages: [],
+        };
+        currentConvos().unshift(c);
+        setActiveId(c.id);
+        paintSaved();
+      } else {
+        if (isSuperUnlocked() || appMode === "travel") c.hasSuper = true;
+        if (itemsToSend.length || mediaMode) c.hasMedia = true;
+      }
+
+      const previews = itemsToSend.map((it) => it.preview).filter(Boolean);
+      const binFiles = itemsToSend.filter((it) => it.kind === "bin" && it.file).map((it) => it.file);
+      const docTexts = itemsToSend.filter((it) => it.kind === "text").map((it) => ({ name: it.name, text: it.text }));
+
+      if (!isRegen) {
+        c.messages.push({
+          role: "user",
+          text: promptText,
+          previews,
+          files: binFiles,
+          docTexts,
+        });
+        appendMsg("user", promptText, null, false, previews, null);
+      }
+
+      const dynCard = !isRegen && promptText ? await maybeRenderDynamicCard(promptText) : null;
+      if (dynCard) {
+        log.append(dynCard);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      const thinking = el("div", "thinking");
+      thinking.append(
+        el("span", "dot"),
+        el("span", "dot"),
+        el("span", "dot"),
+        el("span", "", mediaMode === "image" ? "Generating image..." : "Thinking...")
+      );
+      log.append(thinking);
+      log.scrollTop = log.scrollHeight;
+
+      send.disabled = true;
+      try {
+        const res = await callAI(c, promptText, itemsToSend, mediaMode || "chat");
+        thinking.remove();
+
+        const { cleanText, travelData } = extractTravelData(res.reply);
+        if (appMode === "travel" && travelData && Array.isArray(travelData.phrases) && travelData.phrases.length) {
+          ensureTripState(c).phrases = travelData.phrases;
+        }
+
+        c.messages.push({
+          role: "assistant",
+          text: cleanText,
+          image: res.image || "",
+          travelData: travelData || null,
+        });
+        save();
+        renderLog();
+        renderTravelToolkit();
+      } catch (err) {
+        thinking.remove();
+        const errBox = el("div", "msg bot");
+        errBox.append(el("span", "", "Error: " + err.message));
+        log.append(errBox);
+        log.scrollTop = log.scrollHeight;
+      } finally {
+        send.disabled = false;
+        m.focus();
+      }
+    }
+
+    async function regenerateLast() {
+      const c = active();
+      if (!c || c.messages.length < 2) return;
+      if (c.messages[c.messages.length - 1].role === "assistant") {
+        c.messages.pop();
+      }
+      let lastUserIdx = -1;
+      for (let i = c.messages.length - 1; i >= 0; i--) {
+        if (c.messages[i].role === "user") { lastUserIdx = i; break; }
+      }
+      if (lastUserIdx < 0) return;
+      const uMsg = c.messages[lastUserIdx];
+      const rebuiltItems = [];
+      if (Array.isArray(uMsg.files)) {
+        for (const fItem of uMsg.files) {
+          rebuiltItems.push({ kind: "bin", file: fItem, preview: null });
+        }
+      }
+      if (Array.isArray(uMsg.docTexts)) {
+        for (const d of uMsg.docTexts) {
+          rebuiltItems.push({ kind: "text", name: d.name, text: d.text, preview: null });
+        }
+      }
+      save();
+      renderLog();
+      await runTurn(uMsg.text || "", rebuiltItems, true);
+    }
+
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      if (send.disabled) return;
+      const txt = m.value.trim();
+      const itemsToSend = [...pendingItems];
+      if (!txt && !itemsToSend.length) return;
+
+      recordUserHabit(txt);
+      m.value = "";
+      resizeComposer();
+      pendingItems = [];
+      drawPendingTray();
+      attachStatus.textContent = "";
+
+      await runTurn(txt, itemsToSend, false);
+    };
+
+    m.oninput = resizeComposer;
     m.onkeydown = (e) => {
       if (e.key === "Enter" && !e.shiftKey && !isMobileActive()) {
         e.preventDefault();
         f.requestSubmit();
-      } else if (e.key === "Enter") {
-        setTimeout(resizeComposer, 0);
       }
     };
 
-    m.onpaste = async (e) => {
-      const items = Array.from(e.clipboardData?.items || []);
-      const files = items
-        .filter((it) => it.kind === "file")
-        .map((it) => it.getAsFile())
-        .filter(Boolean);
-      if (!files.length) return;
-      e.preventDefault();
-      attachStatus.textContent = "Loading...";
+    attachBtn.onclick = () => filePick.click();
+    filePick.onchange = async () => {
+      if (!filePick.files?.length) return;
+      attachStatus.textContent = "Processing...";
       try {
-        for (const file of files) {
-          if (pendingItems.length >= 4) break;
+        for (const file of Array.from(filePick.files)) {
           pendingItems.push(await prepareFile(file));
         }
         drawPendingTray();
-        attachStatus.textContent = pendingItems.length ? pendingItems.length + " ready" : "";
+        attachStatus.textContent = pendingItems.length + " ready";
+      } catch (err) {
+        attachStatus.textContent = err.message;
+      }
+      filePick.value = "";
+    };
+
+    screenBtn.onclick = async () => {
+      try {
+        const cap = await captureScreenFrame();
+        pendingItems.push(cap);
+        drawPendingTray();
+        attachStatus.textContent = pendingItems.length + " ready";
       } catch (err) {
         attachStatus.textContent = err.message;
       }
     };
 
-    menuBtn.onclick = () => sidebar.classList.toggle("closed");
-    closeSideBtn.onclick = () => sidebar.classList.add("closed");
-    drawerBackdrop.onclick = () => sidebar.classList.add("closed");
-    window.addEventListener("resize", () => { if (mobilePref === "auto") syncUI(); });
-
-    mobileGroup.onclick = (e) => {
-      const mval = e.target.dataset?.mobile;
-      if (!MOBILE_MODES.includes(mval)) return;
-      mobilePref = mval;
-      localStorage.setItem(MOBILE_KEY, mobilePref);
-      sidebar.classList.toggle("closed", isMobileActive());
+    imgModeBtn.onclick = () => {
+      mediaMode = mediaMode === "image" ? null : "image";
       syncUI();
     };
+    clearModeBtn.onclick = () => {
+      mediaMode = null;
+      syncUI();
+    };
+
+    clear.onclick = () => {
+      setActiveId(null);
+      visibleLimit = 12;
+      showSettings = false;
+      if (appMode === "travel") resetSurveyDraft();
+      if (isMobileActive()) sidebar.classList.add("closed");
+      syncUI();
+      paintSaved();
+      renderLog();
+    };
+
+    menuBtn.onclick = () => {
+      sidebar.classList.toggle("closed");
+    };
+    closeSideBtn.onclick = () => sidebar.classList.add("closed");
+    drawerBackdrop.onclick = () => sidebar.classList.add("closed");
+
+    searchBox.oninput = () => {
+      searchQuery = searchBox.value.trim();
+      paintSaved();
+    };
+
+    filterGroup.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        listFilter = btn.dataset.filter;
+        filterGroup.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        paintSaved();
+      };
+    });
 
     tabSet.onclick = () => {
       showSettings = !showSettings;
       if (isMobileActive()) sidebar.classList.add("closed");
       syncUI();
-      paintCooldown();
-      if (showSettings) pollStats();
+      if (showSettings) fetchLiveStats();
     };
 
-    const toggleMediaMode = (mode) => {
-      mediaMode = mediaMode === mode ? null : mode;
-      syncUI();
-      paintCooldown();
-      m.focus();
-    };
-    imgModeBtn.onclick = () => toggleMediaMode("image");
-    clearModeBtn.onclick = () => {
-      mediaMode = null;
-      syncUI();
-      paintCooldown();
-      m.focus();
-    };
-    attachBtn.onclick = () => filePick.click();
-
-    searchBox.oninput = () => { searchQuery = searchBox.value; drawSaved(); };
-    filterGroup.onclick = (e) => {
-      const fval = e.target.dataset?.filter;
-      if (!fval) return;
-      listFilter = fval;
-      syncUI();
-      drawSaved();
-    };
-    statTabGroup.onclick = (e) => {
-      const bval = e.target.dataset?.sbucket;
-      if (!bval) return;
-      statBucket = bval;
+    superBtn.onclick = () => {
+      const next = !isSuperUnlocked();
+      if (next && !passInput.value.trim()) {
+        passInput.focus();
+        return;
+      }
+      superMode = next;
+      sessionStorage.setItem("meebo_super_on", next ? "1" : "0");
+      if (!next) {
+        deepThink = false;
+        sessionStorage.setItem("meebo_deep_on", "0");
+        if (appMode === "travel") {
+          appMode = "everyday";
+          sessionStorage.setItem("meebo_app_mode", "everyday");
+        }
+      } else {
+        fetchLiveStats();
+      }
       syncUI();
     };
 
     passInput.oninput = () => {
-      sessionStorage.setItem("meebo_super_pass", passInput.value);
-      if (!passInput.value.trim() && appMode === "travel") {
+      const val = passInput.value.trim();
+      sessionStorage.setItem("meebo_super_pass", val);
+      if (val) {
+        superMode = true;
+        sessionStorage.setItem("meebo_super_on", "1");
+        fetchLiveStats();
+      } else if (appMode === "travel") {
         appMode = "everyday";
         sessionStorage.setItem("meebo_app_mode", "everyday");
       }
       syncUI();
-      if (showSettings) pollStats();
-    };
-
-    superBtn.onclick = () => {
-      superMode = !superMode;
-      sessionStorage.setItem("meebo_super_on", superMode ? "1" : "0");
-      if (!superMode && appMode === "travel") {
-        appMode = "everyday";
-        sessionStorage.setItem("meebo_app_mode", "everyday");
-      }
-      if (superMode) statBucket = "super";
-      syncUI();
-      paintCooldown();
     };
 
     deepBtn.onclick = () => {
-      if (!superMode) return;
+      if (!isSuperUnlocked()) return;
       deepThink = !deepThink;
       sessionStorage.setItem("meebo_deep_on", deepThink ? "1" : "0");
-      if (deepThink) statBucket = "deep";
+      syncUI();
+    };
+
+    tierGroup.querySelectorAll("[data-tier]").forEach((btn) => {
+      btn.onclick = () => {
+        tokenTier = btn.dataset.tier;
+        localStorage.setItem("meebo_tier_v1", tokenTier);
+        syncUI();
+      };
+    });
+
+    riddleBtn.onclick = () => {
+      riddleMode = !riddleMode;
+      localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
+      syncUI();
+    };
+
+    dynReplyBtn.onclick = () => {
+      dynamicReplies = !dynamicReplies;
+      localStorage.setItem(DYN_REPLY_KEY, dynamicReplies ? "1" : "0");
+      syncUI();
+    };
+
+    savePersona.onclick = () => {
+      localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
+      syncUI();
+    };
+    resetPersona.onclick = () => {
+      personaInput.value = "";
+      localStorage.removeItem(PERSONA_KEY);
       syncUI();
     };
 
@@ -3736,17 +4449,19 @@
       syncUI();
     };
 
-    dynReplyBtn.onclick = () => {
-      dynamicReplies = !dynamicReplies;
-      localStorage.setItem(DYN_REPLY_KEY, dynamicReplies ? "1" : "0");
-      syncUI();
-      drawChat();
-    };
+    mobileGroup.querySelectorAll("[data-mobile]").forEach((btn) => {
+      btn.onclick = () => {
+        mobilePref = btn.dataset.mobile;
+        localStorage.setItem(MOBILE_KEY, mobilePref);
+        sidebar.classList.toggle("closed", isMobileActive());
+        syncUI();
+      };
+    });
 
     syncBtn.onclick = () => {
       syncMode = !syncMode;
       localStorage.setItem(SYNC_ON_KEY, syncMode ? "1" : "0");
-      syncUI();
+      paintSyncUI();
     };
 
     resetSyncBtn.onclick = () => {
@@ -3754,314 +4469,44 @@
       paintSyncUI();
     };
 
-    savePersona.onclick = () => {
-      localStorage.setItem(PERSONA_KEY, personaInput.value.trim());
-      personaStatus.textContent = "Saved";
-      setTimeout(() => { personaStatus.textContent = ""; }, 1400);
-    };
-
-    resetPersona.onclick = () => {
-      personaInput.value = "";
-      localStorage.removeItem(PERSONA_KEY);
-      personaStatus.textContent = "Reset to default";
-      setTimeout(() => { personaStatus.textContent = ""; }, 1400);
-    };
-
-    filePick.onchange = async () => {
-      const list = Array.from(filePick.files || []).slice(0, 4);
-      filePick.value = "";
-      if (!list.length) return;
-      attachStatus.textContent = "Loading...";
-      try {
-        for (const file of list) {
-          if (pendingItems.length >= 4) break;
-          pendingItems.push(await prepareFile(file));
-        }
-        drawPendingTray();
-        attachStatus.textContent = pendingItems.length ? pendingItems.length + " ready" : "";
-      } catch (err) {
-        attachStatus.textContent = err.message;
-      }
-    };
-
-    clear.onclick = () => {
-      setActiveId(null);
-      resetSurveyDraft();
-      visibleLimit = 12;
-      showSettings = false;
-      if (isMobileActive()) sidebar.classList.add("closed");
-      syncUI();
-      drawChat();
-      drawSaved();
-      m.focus();
-    };
-
-    riddleBtn.onclick = () => {
-      riddleMode = !riddleMode;
-      localStorage.setItem("meebo_riddle_v1", riddleMode ? "1" : "0");
-      syncUI();
-    };
-
-    tierGroup.onclick = (e) => {
-      if (superMode || appMode === "travel") return;
-      const tier = e.target.dataset?.tier;
-      if (!TIERS.includes(tier)) return;
-      tokenTier = tier;
-      localStorage.setItem("meebo_tier_v1", tokenTier);
-      syncUI();
-    };
+    statTabGroup.querySelectorAll("[data-sbucket]").forEach((btn) => {
+      btn.onclick = () => {
+        statBucket = btn.dataset.sbucket;
+        statTabGroup.querySelectorAll("[data-sbucket]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderStats();
+      };
+    });
 
     wipeAll.onclick = () => {
+      if (!confirm("Delete all saved chats in " + (appMode === "travel" ? "Travel" : "Everyday") + " mode?")) return;
       if (appMode === "travel") {
         travelConvos = [];
         activeTravelId = null;
+        resetSurveyDraft();
       } else {
         everydayConvos = [];
         activeEverydayId = null;
       }
       save();
-      showSettings = false;
-      syncUI();
-      drawSaved();
-      drawChat();
+      paintSaved();
+      renderLog();
+      renderTravelToolkit();
     };
 
-    let screenStream = null;
-    let screenVideo = null;
-
-    function stopScreenShare() {
-      if (screenStream) {
-        screenStream.getTracks().forEach((t) => t.stop());
-        screenStream = null;
+    window.addEventListener("resize", () => {
+      if (mobilePref === "auto") {
+        sidebar.classList.toggle("closed", window.innerWidth <= 700);
       }
-      if (screenVideo) {
-        screenVideo.srcObject = null;
-        screenVideo = null;
-      }
-      screenBtn.classList.remove("active");
-      screenBtn.setAttribute("aria-pressed", "false");
-      screenBtn.textContent = "Screen";
-    }
+      applyMobileState();
+    });
 
-    screenBtn.onclick = async () => {
-      if (screenStream) {
-        stopScreenShare();
-        return;
-      }
-      try {
-        screenStream = await navigator.mediaDevices.getDisplayMedia({
-          video: { frameRate: 5 },
-          audio: false,
-        });
-        screenVideo = document.createElement("video");
-        screenVideo.muted = true;
-        screenVideo.playsInline = true;
-        screenVideo.srcObject = screenStream;
-        await screenVideo.play();
-
-        screenStream.getVideoTracks()[0].onended = stopScreenShare;
-        screenBtn.classList.add("active");
-        screenBtn.setAttribute("aria-pressed", "true");
-        screenBtn.textContent = "Screen: Live";
-      } catch {
-        stopScreenShare();
-      }
-    };
-
-    function snapScreenFrame() {
-      if (!screenStream || !screenVideo || screenVideo.readyState < 2) return null;
-      const fullUrl = canvasThumb(screenVideo, screenVideo.videoWidth, screenVideo.videoHeight, 1280, 0.78);
-      const thumbUrl = canvasThumb(screenVideo, screenVideo.videoWidth, screenVideo.videoHeight, 320, 0.65);
-      return {
-        file: { mimeType: "image/jpeg", data: fullUrl.split(",")[1], name: "screen.jpg" },
-        preview: { type: "image", src: thumbUrl, name: "Screen snapshot" },
-      };
-    }
-
-    async function requestReply(c, waitBox, promptForAI, files = [], specialMode = null) {
-      send.disabled = true;
-      setThinking(waitBox);
-
-      const isTravel = appMode === "travel";
-      const sliceForAI = c.messages.slice((superMode || isTravel) ? -12 : -8).map((msg, idx, arr) =>
-        idx === arr.length - 1
-          ? { role: "user", content: promptForAI }
-          : { role: msg.role, content: msg.content }
-      );
-
-      try {
-        if ((superMode || isTravel) && !specialMode) {
-          recordSuperHit();
-          if (!deepThink) bumpDailySuper(false);
-          paintCooldown();
-        }
-
-        const payload = specialMode
-          ? { mode: specialMode, prompt: promptForAI }
-          : {
-              messages: sliceForAI,
-              riddleMode,
-              tokenTier,
-              files,
-              superMode: superMode || isTravel,
-              travelMode: isTravel,
-              deepThink: superMode && deepThink,
-              persona: localStorage.getItem(PERSONA_KEY) || "",
-              syncProfile: buildSyncSummary().prompt,
-              dynamicReplies,
-            };
-
-        const r = await fetch(WORKER, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Meebo-Pass": passInput.value,
-          },
-          body: JSON.stringify(payload),
-        });
-        const d = await r.json();
-        if (d.rateLimited) bumpDailySuper(true);
-
-        const reply = d.reply || d.error || "No reply.";
-        const truncated = Boolean(d.truncated);
-        const td = d.travelData || null;
-
-        if (isTravel && td) {
-          const st = ensureTripState(c);
-          if (td.destination && (!c.title || c.title === "Trip Ideas" || c.title.startsWith("Plan a tailored"))) {
-            c.title = td.destination.slice(0, 42);
-          }
-          if (typeof td.dailyBudgetEst === "number") {
-            st.budget.lodging = Math.round(td.dailyBudgetEst * 0.45 * 3);
-            st.budget.food = Math.round(td.dailyBudgetEst * 0.3 * 3);
-            st.budget.activities = Math.round(td.dailyBudgetEst * 0.25 * 3);
-          }
-          if (Array.isArray(td.packing) && td.packing.length) {
-            td.packing.forEach((item) => {
-              if (!st.packing.some((p) => p.text.toLowerCase() === String(item).toLowerCase())) {
-                st.packing.push({ text: String(item), done: false });
-              }
-            });
-          }
-          if (Array.isArray(td.phrases) && td.phrases.length) {
-            st.phrases = td.phrases;
-          }
-          renderTravelToolkit();
-          drawSaved();
-        }
-
-        renderBot(waitBox, reply, truncated, d.image || "", true, d.widget || null, td);
-        if (d.reply || d.image) {
-          c.messages.push({
-            role: "assistant",
-            content: reply,
-            truncated,
-            wasMode: specialMode || null,
-            widget: d.widget || null,
-            travelData: td,
-          });
-          save();
-        }
-      } catch (err) {
-        renderBot(waitBox, "Couldn't reach Meebo (" + err.message + ").", false, "", true, null, null);
-      }
-
-      send.disabled = false;
-      paintCooldown();
-      m.focus();
-    }
-
-    async function regenerateLast(waitBox) {
-      const c = active();
-      if (!c || send.disabled) return;
-      const last = c.messages[c.messages.length - 1];
-      const prevMode = last && last.role !== "user" ? (last.wasMode || null) : null;
-      if (last && last.role !== "user") c.messages.pop();
-
-      const lastUser = [...c.messages].reverse().find((msg) => msg.role === "user");
-      if (!lastUser) return;
-
-      if ((superMode || appMode === "travel") && !prevMode && getSuperCooldown().ms > 0) {
-        paintCooldown();
-        return;
-      }
-
-      save();
-      await requestReply(c, waitBox, lastUser.fullPrompt || lastUser.content, [], prevMode);
-    }
-
-    f.onsubmit = async (e) => {
-      e.preventDefault();
-      const rawText = m.value.trim();
-      let specialMode = mediaMode;
-      let txt = rawText;
-
-      if (rawText.startsWith("/img ")) { specialMode = "image"; txt = rawText.slice(5).trim(); }
-
-      if (!txt && !pendingItems.length && !screenStream) return;
-
-      if ((superMode || appMode === "travel") && !specialMode && getSuperCooldown().ms > 0) {
-        paintCooldown();
-        return;
-      }
-
-      m.value = "";
-      resizeComposer();
-
-      const items = pendingItems;
-      pendingItems = [];
-      drawPendingTray();
-      attachStatus.textContent = "";
-
-      const files = items.filter((it) => it.kind === "bin").map((it) => it.file);
-      const textNote = items
-        .filter((it) => it.kind === "text")
-        .map((it) => "\n\n[File: " + it.name + "]\n" + it.text)
-        .join("");
-      const previews = items.map((it) => it.preview);
-
-      if (!specialMode && screenStream) {
-        const snap = snapScreenFrame();
-        if (snap) files.push(snap.file);
-      }
-
-      let c = active();
-      if (!c) {
-        c = {
-          id: String(Date.now()),
-          title: (txt || previews[0]?.name || (appMode === "travel" ? "New Trip" : "Media chat")).slice(0, 42),
-          messages: [],
-        };
-        currentConvos().unshift(c);
-        setActiveId(c.id);
-        visibleLimit = 12;
-        drawChat();
-        renderTravelToolkit();
-      }
-
-      if ((superMode || appMode === "travel") && !specialMode) c.hasSuper = true;
-      if (previews.length || specialMode) c.hasMedia = true;
-
-      document.querySelectorAll(".regen-btn").forEach((b) => b.remove());
-
-      const shown = txt || (previews.length ? "" : "Sent");
-      const promptForAI = specialMode ? txt : (txt || "What's on my screen?") + textNote;
-
-      if (txt && !specialMode) recordUserHabit(txt);
-
-      c.messages.push({ role: "user", content: shown, fullPrompt: promptForAI, previews });
-      save();
-      drawSaved();
-      add(shown, "user", false, "", previews);
-      const wait = addThinking();
-
-      await requestReply(c, wait, promptForAI, files, specialMode);
-    };
+    if (appMode === "travel" && travelConvos.length) activeTravelId = travelConvos[0].id;
+    else if (everydayConvos.length) activeEverydayId = everydayConvos[0].id;
 
     syncUI();
-    drawSaved();
-    drawChat();
-    paintCooldown();
+    paintSaved();
+    renderLog();
+    if (isSuperUnlocked()) fetchLiveStats();
   </script>
 </body>
 </html>
