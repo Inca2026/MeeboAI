@@ -8,6 +8,27 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
+    :root {
+      --accent: #34d399;
+      --accent-2: #10b981;
+      --accent-soft: #a7f3d0;
+      --accent-ink: #bbf7d0;
+      --accent-deep: #14532d;
+      --accent-glow-1: rgba(16, 185, 129, 0.09);
+      --accent-glow-2: rgba(52, 211, 153, 0.07);
+      --accent-glow-3: rgba(20, 83, 45, 0.16);
+      --accent-super-1: rgba(52, 211, 153, 0.15);
+      --accent-super-2: rgba(16, 185, 129, 0.12);
+      --accent-super-3: rgba(6, 78, 59, 0.22);
+      --accent-pill-bg: rgba(52, 211, 153, 0.14);
+      --accent-pill-bd: rgba(52, 211, 153, 0.4);
+      --accent-hl: rgba(52, 211, 153, 0.24);
+      --accent-focus-ring: rgba(52, 211, 153, 0.12);
+      --accent-chip-shadow: rgba(16, 185, 129, 0.2);
+      --accent-pin-shadow: rgba(16, 185, 129, 0.55);
+      --accent-pin-ink: #052e16;
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -26,18 +47,18 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 22% 28%, rgba(16, 185, 129, 0.09), transparent 44%),
-        radial-gradient(circle at 78% 72%, rgba(52, 211, 153, 0.07), transparent 46%),
-        radial-gradient(circle at 55% 18%, rgba(20, 83, 45, 0.16), transparent 50%);
+        radial-gradient(circle at 22% 28%, var(--accent-glow-1), transparent 44%),
+        radial-gradient(circle at 78% 72%, var(--accent-glow-2), transparent 46%),
+        radial-gradient(circle at 55% 18%, var(--accent-glow-3), transparent 50%);
       animation: drift 18s ease-in-out infinite alternate;
       will-change: transform;
     }
     body.super-bg::before,
     body.travel-bg::before {
       background:
-        radial-gradient(circle at 20% 24%, rgba(52, 211, 153, 0.15), transparent 45%),
-        radial-gradient(circle at 80% 74%, rgba(16, 185, 129, 0.12), transparent 46%),
-        radial-gradient(circle at 50% 18%, rgba(6, 78, 59, 0.22), transparent 52%);
+        radial-gradient(circle at 20% 24%, var(--accent-super-1), transparent 45%),
+        radial-gradient(circle at 80% 74%, var(--accent-super-2), transparent 46%),
+        radial-gradient(circle at 50% 18%, var(--accent-super-3), transparent 52%);
     }
     body.no-bg::before { display: none; }
 
@@ -124,7 +145,7 @@
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; min-width: 0; }
     #brandName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .spark {
-      background: linear-gradient(135deg, #34d399, #10b981, #a7f3d0);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-soft));
       -webkit-background-clip: text;
       color: transparent;
       flex-shrink: 0;
@@ -145,11 +166,11 @@
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
     }
-    .mode-trigger:hover { border-color: #34d399; background: #19241e; }
+    .mode-trigger:hover { border-color: var(--accent); background: #19241e; }
     body.travel-bg .mode-trigger {
-      border-color: rgba(52, 211, 153, 0.45);
-      background: rgba(20, 83, 45, 0.35);
-      color: #d1fae5;
+      border-color: var(--accent-pill-bd);
+      background: var(--accent-pill-bg);
+      color: #f0fdf4;
     }
     .mode-caret { font-size: 0.7rem; opacity: 0.8; }
     .mode-menu {
@@ -195,7 +216,7 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .mode-opt:hover { background: #19211d; }
-    .mode-opt.selected { background: rgba(20, 83, 45, 0.45); border-color: rgba(52, 211, 153, 0.45); }
+    .mode-opt.selected { background: var(--accent-pill-bg); border-color: var(--accent-pill-bd); }
     .mode-opt-title { font-size: 0.88rem; font-weight: 600; display: flex; align-items: center; gap: 6px; color: #f0fdf4; }
     .mode-opt-desc { font-size: 0.75rem; color: #9cb0a3; margin-top: 2px; line-height: 1.35; }
     .lock-pill {
@@ -218,9 +239,9 @@
       font-size: 0.68rem;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.38);
-      color: #bbf7d0;
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--accent-pill-bd);
+      color: var(--accent-ink);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -249,7 +270,7 @@
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
       animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-card.wide-modal { max-width: 600px; max-height: 88dvh; overflow-y: auto; }
+    .modal-card.wide-modal { max-width: 540px; max-height: 88dvh; overflow-y: auto; }
     .modal-card h3 { margin: 0; font-size: 1.12rem; color: #f0fdf4; display: flex; align-items: center; gap: 8px; }
     .modal-card p { margin: 0; font-size: 0.85rem; color: #9cb0a3; }
     .modal-card input {
@@ -262,22 +283,9 @@
       font-size: 0.92rem;
       outline: 0;
     }
-    .modal-card input:focus { border-color: #34d399; }
+    .modal-card input:focus { border-color: var(--accent); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
-    .detail-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 8px;
-    }
-    .detail-gallery img {
-      width: 100%;
-      height: 118px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid #26332c;
-      display: block;
-    }
     .detail-ext-desc {
       background: #0b0f0d;
       border: 1px solid #1f2b24;
@@ -287,7 +295,6 @@
       color: #dce6e0;
       line-height: 1.5;
     }
-    .detail-source-note { font-size: 0.72rem; color: #8ca396; margin-top: 6px; }
     .detail-reviews-list { display: flex; flex-direction: column; gap: 8px; }
     .detail-review-item {
       background: #0b0f0d;
@@ -303,7 +310,7 @@
       align-items: center;
       margin-bottom: 4px;
       font-weight: 600;
-      color: #34d399;
+      color: var(--accent);
       font-size: 0.78rem;
     }
 
@@ -327,7 +334,7 @@
     .btn:hover:not(:disabled) { border-color: #3d5245; background: #202b25; }
     .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn.active { background: #14532d; border-color: #34d399; color: #bbf7d0; }
+    .btn.active { background: var(--accent-pill-bg); border-color: var(--accent); color: #f0fdf4; }
     .btn.danger:hover:not(:disabled) { border-color: #f87171; color: #fecaca; }
     .hidden { display: none !important; }
     .side-top { display: flex; gap: 6px; align-items: center; }
@@ -343,12 +350,12 @@
       font-size: 0.84rem;
       outline: 0;
     }
-    .side-search:focus { border-color: #34d399; }
+    .side-search:focus { border-color: var(--accent); }
     .filter-row { display: flex; gap: 4px; flex-wrap: wrap; }
     .filter-row .btn { padding: 4px 9px; font-size: 0.76rem; }
     #saved { flex: 1; min-height: 100px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .row { display: flex; align-items: center; gap: 4px; border-radius: 12px; padding: 6px 8px; }
-    .row.cur { background: #14532d; }
+    .row.cur { background: var(--accent-pill-bg); border: 1px solid var(--accent-pill-bd); }
     .open {
       flex: 1;
       text-align: left;
@@ -395,7 +402,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #34d399;
+      color: var(--accent);
     }
     .toolkit-head span:first-child { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     #tkTripBadge {
@@ -448,7 +455,7 @@
       border: 1px solid #1e2722;
     }
     .tk-item label { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 1; }
-    .tk-item input[type="checkbox"] { accent-color: #34d399; }
+    .tk-item input[type="checkbox"] { accent-color: var(--accent); }
     .tk-item.done span { text-decoration: line-through; opacity: 0.55; }
     .tk-row-input { display: flex; gap: 5px; }
     .tk-row-input input {
@@ -480,7 +487,7 @@
       padding-top: 6px;
       border-top: 1px solid #222b25;
       font-weight: 600;
-      color: #34d399;
+      color: var(--accent);
     }
 
     .panel {
@@ -502,13 +509,13 @@
 
     .survey-card {
       background: linear-gradient(155deg, rgba(18, 25, 21, 0.96), rgba(11, 15, 13, 0.98));
-      border: 1px solid rgba(52, 211, 153, 0.32);
+      border: 1px solid var(--accent-pill-bd);
       border-radius: 24px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .survey-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -518,9 +525,9 @@
       gap: 6px;
       font-size: 0.76rem;
       font-weight: 600;
-      color: #a7f3d0;
-      background: rgba(20, 83, 45, 0.55);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent-soft);
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--accent-pill-bd);
       padding: 4px 11px;
       border-radius: 999px;
     }
@@ -532,8 +539,8 @@
       background: #1f2923;
       transition: background 0.25s, width 0.25s;
     }
-    .survey-dot.active { background: #34d399; width: 22px; }
-    .survey-dot.done { background: #10b981; }
+    .survey-dot.active { background: var(--accent); width: 22px; }
+    .survey-dot.done { background: var(--accent-2); }
     .survey-step-body {
       display: flex;
       flex-direction: column;
@@ -547,7 +554,7 @@
     .survey-chip {
       background: #141c18;
       border: 1px solid #2a3830;
-      color: #d1fae5;
+      color: #e2eae4;
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.84rem;
@@ -557,13 +564,13 @@
       gap: 6px;
       transition: all 0.15s ease;
     }
-    .survey-chip:hover { border-color: #34d399; background: #19261f; transform: translateY(-1px); }
+    .survey-chip:hover { border-color: var(--accent); background: #19261f; transform: translateY(-1px); }
     .survey-chip.picked {
-      background: #14532d;
-      border-color: #34d399;
-      color: #ecfdf5;
+      background: var(--accent-pill-bg);
+      border-color: var(--accent);
+      color: #ffffff;
       font-weight: 500;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+      box-shadow: 0 4px 14px var(--accent-chip-shadow);
     }
     .survey-input {
       width: 100%;
@@ -577,8 +584,8 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .survey-input:focus {
-      border-color: #34d399;
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-focus-ring);
     }
     .survey-foot {
       display: flex;
@@ -598,8 +605,8 @@
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .travel-overview-card {
-      background: linear-gradient(135deg, #112219, #0b110e);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: linear-gradient(135deg, #121c17, #0b110e);
+      border: 1px solid var(--accent-pill-bd);
       border-radius: 18px;
       padding: 14px 16px;
       display: flex;
@@ -611,7 +618,7 @@
     .travel-overview-title {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #ecfdf5;
+      color: #f0fdf4;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -622,9 +629,9 @@
       align-items: center;
       gap: 5px;
       font-size: 0.76rem;
-      background: rgba(20, 83, 45, 0.5);
-      border: 1px solid rgba(52, 211, 153, 0.32);
-      color: #bbf7d0;
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--accent-pill-bd);
+      color: var(--accent-ink);
       border-radius: 999px;
       padding: 3px 10px;
       white-space: nowrap;
@@ -632,7 +639,7 @@
     .travel-map-wrap {
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(52, 211, 153, 0.28);
+      border: 1px solid var(--accent-pill-bd);
       background: #080c0a;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
@@ -646,7 +653,7 @@
       background: #101713;
       border-bottom: 1px solid #1f2b24;
       font-size: 0.8rem;
-      color: #34d399;
+      color: var(--accent);
       font-weight: 600;
     }
     .travel-map-head span:first-child { display: inline-flex; align-items: center; gap: 6px; }
@@ -659,138 +666,99 @@
     }
     .travel-map-canvas .leaflet-control-zoom a {
       background: #111814 !important;
-      color: #d1fae5 !important;
+      color: #e2eae4 !important;
       border-color: #29382f !important;
     }
     .travel-map-canvas .leaflet-control-zoom a:hover {
       background: #18251e !important;
-      color: #34d399 !important;
+      color: var(--accent) !important;
     }
     .travel-map-canvas .leaflet-control-attribution {
       background: rgba(11, 14, 12, 0.78) !important;
       color: #8ca396 !important;
       font-size: 10px !important;
     }
-    .travel-map-canvas .leaflet-control-attribution a { color: #6ee7b7 !important; }
+    .travel-map-canvas .leaflet-control-attribution a { color: var(--accent-soft) !important; }
     .meebo-pin-wrap { background: transparent !important; border: 0 !important; }
     .meebo-pin {
       width: 26px;
       height: 26px;
       border-radius: 50% 50% 50% 0;
       transform: rotate(-45deg);
-      background: linear-gradient(135deg, #34d399, #059669);
-      border: 2px solid #ecfdf5;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.55);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 2px solid #f0fdf4;
+      box-shadow: 0 4px 12px var(--accent-pin-shadow);
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .meebo-pin span {
       transform: rotate(45deg);
-      color: #052e16;
+      color: var(--accent-pin-ink);
       font-size: 11px;
       font-weight: 800;
       line-height: 1;
     }
     .meebo-pin.origin-pin {
-      background: linear-gradient(135deg, #a7f3d0, #10b981);
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent-2));
       border-color: #ffffff;
     }
 
     .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
     }
     .place-card {
       background: #111714;
       border: 1px solid #26332c;
-      border-radius: 18px;
-      overflow: hidden;
+      border-radius: 16px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 8px;
       transition: border-color 0.15s, transform 0.15s;
     }
-    .place-card:hover { border-color: #34d399; transform: translateY(-2px); }
-    .place-media {
-      position: relative;
-      height: 138px;
-      background: #0b130f;
-      overflow: hidden;
-      border-bottom: 1px solid #202c25;
-    }
-    .place-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .place-dist-badge {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(8, 12, 10, 0.88);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(52, 211, 153, 0.42);
-      color: #d1fae5;
-      font-size: 0.71rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .place-body {
-      padding: 12px 13px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      justify-content: space-between;
-    }
+    .place-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .place-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .place-name { font-weight: 600; font-size: 0.95rem; color: #f0fdf4; line-height: 1.3; }
+    .place-name { font-weight: 600; font-size: 0.94rem; color: #f0fdf4; }
     .place-cat {
       font-size: 0.68rem;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(20, 83, 45, 0.55);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      color: #a7f3d0;
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--accent-pill-bd);
+      color: var(--accent-soft);
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .place-rating-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      color: #fde68a;
-      font-weight: 600;
+    .place-dist-line {
+      font-size: 0.74rem;
+      color: var(--accent-ink);
+      font-weight: 500;
+      line-height: 1.35;
     }
-    .place-rating-row span.rev-count { color: #9cb0a3; font-weight: 400; }
-    .place-note { font-size: 0.81rem; color: #b7c6bd; line-height: 1.42; }
+    .place-note { font-size: 0.8rem; color: #b7c6bd; line-height: 1.4; }
     .place-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding-top: 8px;
+      padding-top: 6px;
       border-top: 1px solid rgba(38, 51, 44, 0.65);
       flex-wrap: wrap;
     }
     .place-cost {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #34d399;
+      color: var(--accent);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .place-btns { display: flex; gap: 5px; flex-wrap: wrap; }
-    .place-btns .btn { padding: 4px 9px; font-size: 0.72rem; white-space: nowrap; }
+    .place-btns .btn { padding: 3px 9px; font-size: 0.72rem; white-space: nowrap; }
 
     .msg {
       max-width: 88%;
@@ -811,11 +779,11 @@
     }
     .bot { align-self: flex-start; width: 100%; display: flex; flex-direction: column; gap: 10px; }
     .md-body { display: flex; flex-direction: column; gap: 8px; white-space: normal; }
-    .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: #bbf7d0; font-weight: 600; }
+    .md-body h2, .md-body h3 { margin: 6px 0 2px; font-size: 1.05rem; color: var(--accent-ink); font-weight: 600; }
     .md-body p { margin: 0; }
     .md-body mark.ai-hl {
-      background: rgba(52, 211, 153, 0.24);
-      color: #ecfdf5;
+      background: var(--accent-hl);
+      color: #ffffff;
       padding: 1px 6px;
       border-radius: 6px;
       font-weight: 600;
@@ -823,7 +791,7 @@
       -webkit-box-decoration-break: clone;
     }
     .md-body ul, .md-body ol { margin: 2px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
-    .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: #a7f3d0; }
+    .md-body code { background: #1b221e; padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.88em; color: var(--accent-soft); }
     .overline { text-decoration: overline; }
     .bot-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .regen-btn {
@@ -835,7 +803,7 @@
       font-size: 0.75rem;
       cursor: pointer;
     }
-    .regen-btn:hover { color: #e2eae4; border-color: #34d399; }
+    .regen-btn:hover { color: #e2eae4; border-color: var(--accent); }
     .cap-note { font-size: 0.76rem; color: #9cb0a3; }
     .gen-img { max-width: min(420px, 100%); border-radius: 16px; border: 1px solid #2c3830; background: #0b0e0c; }
     .preview-strip { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -873,7 +841,7 @@
       padding: 1px 6px;
       border-radius: 6px;
       background: rgba(11, 14, 12, 0.85);
-      color: #bbf7d0;
+      color: var(--accent-ink);
       font-size: 0.68rem;
       max-width: calc(100% - 8px);
       overflow: hidden;
@@ -889,7 +857,7 @@
       background: #0b0e0c;
       border: 1px solid #2c3830;
       font-size: 0.78rem;
-      color: #bbf7d0;
+      color: var(--accent-ink);
     }
     .card {
       width: 100%;
@@ -940,7 +908,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #34d399;
+      background: var(--accent);
       animation: bounce 1.1s infinite ease-in-out;
     }
     .dot:nth-child(2) { animation-delay: 0.16s; }
@@ -950,12 +918,12 @@
       40% { transform: translateY(-5px); opacity: 1; }
     }
     .cool-wrap { margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px; }
-    .cool-text { font-size: 0.78rem; color: #bbf7d0; }
+    .cool-text { font-size: 0.78rem; color: var(--accent-ink); }
     .cool-track, .quota-track { height: 6px; border-radius: 999px; background: #1b221e; overflow: hidden; }
     .cool-fill, .quota-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #10b981, #34d399);
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
       transition: width 0.15s linear;
     }
 
@@ -973,7 +941,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #34d399;
+      color: var(--accent);
       padding: 4px 2px 0;
     }
     .setting {
@@ -989,7 +957,7 @@
       flex: 0 0 auto;
       transition: border-color 0.15s;
     }
-    .setting:hover { border-color: rgba(52, 211, 153, 0.28); }
+    .setting:hover { border-color: var(--accent-pill-bd); }
     .setting.col { flex-direction: column; align-items: stretch; }
     .setting.muted { opacity: 0.48; }
     .setting-info { flex: 1 1 240px; min-width: 0; }
@@ -1004,7 +972,14 @@
       width: 185px;
       outline: 0;
     }
-    .setting input:focus, .setting textarea:focus { border-color: #34d399; }
+    .setting input[type="color"] {
+      width: 42px;
+      height: 34px;
+      padding: 2px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .setting input:focus, .setting textarea:focus { border-color: var(--accent); }
     .setting textarea {
       width: 100%;
       min-height: 82px;
@@ -1017,8 +992,25 @@
       font: inherit;
       outline: 0;
     }
+    .color-swatches { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.08); }
+    .swatch-btn.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.65), 0 0 12px var(--accent);
+      transform: scale(1.08);
+    }
+
     .quota-box { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid #1e2822; }
-    .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #bbf7d0; gap: 8px; flex-wrap: wrap; }
+    .quota-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--accent-ink); gap: 8px; flex-wrap: wrap; }
     .sync-card {
       width: 100%;
       background: #0b0e0c;
@@ -1032,9 +1024,9 @@
     }
     .sync-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .sync-tag {
-      background: #14532d;
-      border: 1px solid #2c3830;
-      color: #bbf7d0;
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--accent-pill-bd);
+      color: var(--accent-ink);
       border-radius: 999px;
       padding: 2px 9px;
       font-size: 0.74rem;
@@ -1045,22 +1037,22 @@
       border-radius: 18px;
       padding: 16px 18px;
       border: 1px solid #2c3830;
-      background: linear-gradient(135deg, #102018, #0b1310);
+      background: linear-gradient(135deg, #131d18, #0b1310);
       color: #e2eae4;
       display: flex;
       flex-direction: column;
       gap: 6px;
       margin-bottom: 4px;
     }
-    .dyn-card.sky-clear.day { background: linear-gradient(135deg, #064e3b, #059669 65%, #34d399); color: #ecfdf5; border-color: rgba(167,243,208,0.3); }
-    .dyn-card.sky-clear.night { background: linear-gradient(135deg, #090d0b, #112219 70%, #14532d); color: #d1fae5; border-color: rgba(52,211,153,0.28); }
-    .dyn-card.sky-cloud { background: linear-gradient(135deg, #141c18, #1f2d26 70%, #2d4037); color: #e2eae4; border-color: rgba(167,243,208,0.2); }
-    .dyn-card.sky-rain { background: linear-gradient(135deg, #0b1511, #132e24 70%, #065f46); color: #d1fae5; border-color: rgba(52,211,153,0.28); }
-    .dyn-card.sky-snow { background: linear-gradient(135deg, #16221c, #24362d 65%, #385245); color: #f0fdf4; border-color: rgba(167,243,208,0.3); }
+    .dyn-card.sky-clear.day { background: linear-gradient(135deg, #142820, var(--accent-2) 68%, var(--accent)); color: #ffffff; border-color: rgba(255,255,255,0.25); }
+    .dyn-card.sky-clear.night { background: linear-gradient(135deg, #090d0b, #122119 70%, #1b3829); color: #e2eae4; border-color: var(--accent-pill-bd); }
+    .dyn-card.sky-cloud { background: linear-gradient(135deg, #141c18, #1f2d26 70%, #2d4037); color: #e2eae4; border-color: rgba(255,255,255,0.16); }
+    .dyn-card.sky-rain { background: linear-gradient(135deg, #0b1511, #132e24 70%, #1b4332); color: #e2eae4; border-color: var(--accent-pill-bd); }
+    .dyn-card.sky-snow { background: linear-gradient(135deg, #16221c, #24362d 65%, #385245); color: #f0fdf4; border-color: rgba(255,255,255,0.24); }
     .dyn-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .dyn-sun {
       position: absolute; top: -18px; right: -18px; width: 92px; height: 92px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(167,243,208,0.75), rgba(52,211,153,0) 70%);
+      background: radial-gradient(circle, rgba(255,255,255,0.45), transparent 70%);
       animation: pulseSun 4s ease-in-out infinite alternate;
     }
     .dyn-cloud {
@@ -1070,12 +1062,12 @@
     }
     .dyn-drop {
       position: absolute; top: -12px; width: 2px; height: 14px;
-      background: rgba(110,231,183,0.65); border-radius: 2px;
+      background: rgba(255,255,255,0.45); border-radius: 2px;
       animation: fallDrop 0.9s linear infinite;
     }
     .dyn-flake {
       position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 50%;
-      background: rgba(236,253,245,0.85);
+      background: rgba(255,255,255,0.8);
       animation: fallSnow 3.2s linear infinite;
     }
     @keyframes pulseSun { from { transform: scale(0.95); opacity: 0.75; } to { transform: scale(1.15); opacity: 1; } }
@@ -1100,7 +1092,7 @@
     }
     .stat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.8rem; }
     .stat-title { color: #9cb0a3; font-weight: 600; }
-    .stat-used { color: #34d399; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .stat-used { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
     .line-chart { width: 100%; height: 64px; flex: 0 0 64px; display: block; overflow: hidden; }
     .stat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.72rem; color: #9cb0a3; }
     .sub { display: block; font-size: 0.78rem; color: #9cb0a3; margin-top: 2px; }
@@ -1140,9 +1132,9 @@
       gap: 5px;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #bbf7d0;
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--accent-pill-bd);
+      color: var(--accent-ink);
       font-size: 0.75rem;
       font-weight: 500;
     }
@@ -1155,7 +1147,7 @@
       font-size: 0.85rem;
       line-height: 1;
     }
-    .chip { font-size: 0.78rem; color: #bbf7d0; }
+    .chip { font-size: 0.78rem; color: var(--accent-ink); }
     body.mobile-ui .tool-sep { display: none; }
     body.mobile-ui header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; }
     body.mobile-ui .brand { gap: 8px; font-size: 1rem; }
@@ -1184,6 +1176,7 @@
     body.mobile-ui .setting > .seg, body.mobile-ui .setting > button.btn { width: 100%; }
     body.mobile-ui .setting > .seg .btn, body.mobile-ui .setting > button.btn { flex: 1; text-align: center; }
     body.mobile-ui .setting input { width: 100%; min-height: 40px; font-size: 16px; }
+    body.mobile-ui .setting input[type="color"] { width: 54px; min-height: 38px; flex: 0 0 auto; }
     body.mobile-ui .setting textarea, body.mobile-ui .side-search, body.mobile-ui .composer textarea, body.mobile-ui .survey-input { font-size: 16px; }
     body.mobile-ui .stat-card { flex: 1 1 100%; }
     body.mobile-ui .dock { padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
@@ -1243,7 +1236,7 @@
     </div>
   </div>
 
-  <!-- Location Reviews, Gallery & Extended Description Modal -->
+  <!-- Location Reviews & Details Modal -->
   <div id="placeDetailModal" class="modal-backdrop hidden">
     <div class="modal-card wide-modal">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
@@ -1253,11 +1246,7 @@
         </div>
         <button id="detailCloseBtn" class="btn" type="button">Close</button>
       </div>
-      <div id="detailGallery" class="detail-gallery"></div>
-      <div id="detailExtDesc" class="detail-ext-desc">
-        <div id="detailExtText"></div>
-        <div id="detailSourceNote" class="detail-source-note"></div>
-      </div>
+      <div id="detailExtDesc" class="detail-ext-desc"></div>
       <div id="detailReviews" class="detail-reviews-list"></div>
       <div class="modal-actions">
         <button id="detailAskBtn" class="btn" type="button">Circle back in chat</button>
@@ -1385,8 +1374,20 @@
 
         <div class="setting">
           <div class="setting-info">
+            <strong>Favorite color</strong>
+            <span class="sub">Adjusts accents, glows, active buttons, map pins &amp; highlights to match your color.</span>
+          </div>
+          <div class="seg">
+            <div id="colorSwatches" class="color-swatches"></div>
+            <input id="favColorPicker" type="color" value="#34d399" aria-label="Pick favorite color" />
+            <button id="resetFavColor" class="btn" type="button">Default</button>
+          </div>
+        </div>
+
+        <div class="setting">
+          <div class="setting-info">
             <strong>Dynamic background</strong>
-            <span class="sub">Subtle drifting emerald glow behind the chat.</span>
+            <span class="sub">Subtle drifting color glow behind the chat.</span>
           </div>
           <button id="bgBtn" class="btn active" type="button" aria-pressed="true">On</button>
         </div>
@@ -1500,7 +1501,18 @@
     const STORE_EVERYDAY = "meebo_convos_v1";
     const STORE_TRAVEL = "meebo_travel_convos_v1";
     const SAVED_LATER_KEY = "meebo_saved_later_pins_v1";
-    const WIKI_CACHE_KEY = "meebo_wiki_commons_cache_v1";
+    const FAV_COLOR_KEY = "meebo_fav_color_v1";
+    const DEFAULT_FAV_COLOR = "#34d399";
+    const PRESET_COLORS = [
+      { name: "Emerald", hex: "#34d399" },
+      { name: "Sky", hex: "#38bdf8" },
+      { name: "Indigo", hex: "#818cf8" },
+      { name: "Violet", hex: "#c084fc" },
+      { name: "Rose", hex: "#fb7185" },
+      { name: "Amber", hex: "#fbbf24" },
+      { name: "Coral", hex: "#fb923c" },
+      { name: "Teal", hex: "#2dd4bf" },
+    ];
     const TIERS = ["low", "medium", "high"];
     const MOBILE_MODES = ["auto", "on", "off"];
     const SUPER_DAILY_MAX = 500;
@@ -1529,7 +1541,7 @@
       compass: '<circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/>',
       plane: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
       calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
-      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+      wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 0 0 0 0 4h4v-4Z"/>',
       map: '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',
       pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
       lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -1559,6 +1571,86 @@
     grpUiTitle.prepend(svgIcon("sliders", "ico-sm"));
     grpMemTitle.prepend(svgIcon("shield", "ico-sm"));
     grpDataTitle.prepend(svgIcon("file", "ico-sm"));
+
+    /* Favorite Color Theme Engine */
+    function hexToRgb(hex) {
+      const clean = String(hex || "").replace("#", "").trim();
+      const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
+      if (!/^[0-9a-fA-F]{6}$/.test(full)) return { r: 52, g: 211, b: 153 };
+      return {
+        r: parseInt(full.slice(0, 2), 16),
+        g: parseInt(full.slice(2, 4), 16),
+        b: parseInt(full.slice(4, 6), 16),
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+      return "#" + [clamp(r), clamp(g), clamp(b)].map((v) => v.toString(16).padStart(2, "0")).join("");
+    }
+
+    function mixHex(hexA, hexB, weightB) {
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const w = Math.max(0, Math.min(1, weightB));
+      return rgbToHex(a.r * (1 - w) + b.r * w, a.g * (1 - w) + b.g * w, a.b * (1 - w) + b.b * w);
+    }
+
+    function applyFavoriteColor(hex) {
+      const baseHex = /^#[0-9a-fA-F]{6}$/.test(String(hex || "").trim()) ? hex.trim() : DEFAULT_FAV_COLOR;
+      const { r, g, b } = hexToRgb(baseHex);
+      const accent2 = mixHex(baseHex, "#000000", 0.24);
+      const accentSoft = mixHex(baseHex, "#ffffff", 0.52);
+      const accentInk = mixHex(baseHex, "#ffffff", 0.68);
+      const root = document.documentElement.style;
+
+      root.setProperty("--accent", baseHex);
+      root.setProperty("--accent-2", accent2);
+      root.setProperty("--accent-soft", accentSoft);
+      root.setProperty("--accent-ink", accentInk);
+      root.setProperty("--accent-glow-1", `rgba(${r}, ${g}, ${b}, 0.11)`);
+      root.setProperty("--accent-glow-2", `rgba(${r}, ${g}, ${b}, 0.08)`);
+      root.setProperty("--accent-glow-3", `rgba(${r}, ${g}, ${b}, 0.15)`);
+      root.setProperty("--accent-super-1", `rgba(${r}, ${g}, ${b}, 0.18)`);
+      root.setProperty("--accent-super-2", `rgba(${r}, ${g}, ${b}, 0.13)`);
+      root.setProperty("--accent-super-3", `rgba(${r}, ${g}, ${b}, 0.22)`);
+      root.setProperty("--accent-pill-bg", `rgba(${r}, ${g}, ${b}, 0.16)`);
+      root.setProperty("--accent-pill-bd", `rgba(${r}, ${g}, ${b}, 0.42)`);
+      root.setProperty("--accent-hl", `rgba(${r}, ${g}, ${b}, 0.26)`);
+      root.setProperty("--accent-focus-ring", `rgba(${r}, ${g}, ${b}, 0.15)`);
+      root.setProperty("--accent-chip-shadow", `rgba(${r}, ${g}, ${b}, 0.24)`);
+      root.setProperty("--accent-pin-shadow", `rgba(${r}, ${g}, ${b}, 0.55)`);
+      root.setProperty("--accent-pin-ink", "#08100c");
+
+      favColorPicker.value = baseHex;
+      colorSwatches.querySelectorAll(".swatch-btn").forEach((sw) => {
+        sw.classList.toggle("active", sw.dataset.hex.toLowerCase() === baseHex.toLowerCase());
+      });
+    }
+
+    PRESET_COLORS.forEach((p) => {
+      const sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "swatch-btn";
+      sw.dataset.hex = p.hex;
+      sw.title = p.name;
+      sw.style.background = p.hex;
+      sw.onclick = () => {
+        localStorage.setItem(FAV_COLOR_KEY, p.hex);
+        applyFavoriteColor(p.hex);
+      };
+      colorSwatches.append(sw);
+    });
+
+    favColorPicker.oninput = () => {
+      localStorage.setItem(FAV_COLOR_KEY, favColorPicker.value);
+      applyFavoriteColor(favColorPicker.value);
+    };
+
+    resetFavColor.onclick = () => {
+      localStorage.removeItem(FAV_COLOR_KEY);
+      applyFavoriteColor(DEFAULT_FAV_COLOR);
+    };
 
     function loadStore(key) {
       try {
@@ -1605,7 +1697,7 @@
       {
         key: "homeAddress",
         question: "One thing before we start, in order to get accurate results please provide your home address.",
-        hint: "Used to measure distance from your home/location and estimate travel time.",
+        hint: "Used to measure distance and estimate travel time (hours & minutes) from your home/location.",
         placeholder: "Enter your city, state, or full home address...",
         chips: ["Use current location", "Skip for now"],
         multi: false,
@@ -1672,7 +1764,6 @@
     let activeToolkitTab = "pins";
     let pinScopeTab = "chat";
     let modalCurrentPlace = null;
-    let modalCurrentDist = "";
 
     function resetSurveyDraft() {
       surveyDraft = { step: 0, answers: {} };
@@ -1696,6 +1787,7 @@
 
     passInput.value = sessionStorage.getItem("meebo_super_pass") || "";
     personaInput.value = localStorage.getItem(PERSONA_KEY) || "";
+    applyFavoriteColor(localStorage.getItem(FAV_COLOR_KEY) || DEFAULT_FAV_COLOR);
 
     const isSuperUnlocked = () => Boolean(superMode && passInput.value.trim());
 
@@ -1707,156 +1799,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* Fallback Thumbnail SVG when no external/Wikimedia image is found */
-    function makeScenicThumb(title, category, variant = 0) {
-      const palettes = [
-        ["#064e3b", "#10b981", "#a7f3d0"],
-        ["#0f2922", "#34d399", "#ecfdf5"],
-        ["#132a20", "#059669", "#6ee7b7"],
-      ];
-      const [c1, c2, fg] = palettes[variant % palettes.length];
-      const safeTitle = String(title || "Destination").slice(0, 26).replace(/[<>&"]/g, "");
-      const safeCat = String(category || "Spot").slice(0, 18).replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240">
-        <defs>
-          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${c1}"/>
-            <stop offset="100%" stop-color="#0b130f"/>
-          </linearGradient>
-        </defs>
-        <rect width="480" height="240" fill="url(#bg)"/>
-        <circle cx="395" cy="52" r="46" fill="${c2}" fill-opacity="0.22"/>
-        <polygon points="0,240 135,115 245,185 355,100 480,240" fill="${c2}" fill-opacity="0.18"/>
-        <polygon points="90,240 230,130 370,240" fill="${c2}" fill-opacity="0.26"/>
-        <rect x="20" y="20" width="${Math.max(76, safeCat.length * 8 + 24)}" height="26" rx="13" fill="${c2}" fill-opacity="0.22"/>
-        <text x="32" y="38" fill="${fg}" font-family="system-ui,sans-serif" font-size="13" font-weight="700">${safeCat}</text>
-        <text x="20" y="208" fill="#f0fdf4" font-family="system-ui,sans-serif" font-size="20" font-weight="700">${safeTitle}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    /* Direct Browser Fetch: Wikimedia Commons Photos + Wikipedia Summary (No Key, No Worker Edit) */
-    const wikiMemoryCache = new Map();
-    let wikiPersistentCache = null;
-
-    function loadWikiPersistentCache() {
-      if (wikiPersistentCache) return wikiPersistentCache;
-      try {
-        wikiPersistentCache = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}");
-      } catch {
-        wikiPersistentCache = {};
-      }
-      return wikiPersistentCache;
-    }
-
-    function saveWikiPersistentCache() {
-      try {
-        const cache = loadWikiPersistentCache();
-        const keys = Object.keys(cache);
-        if (keys.length > 60) {
-          keys.slice(0, keys.length - 60).forEach((k) => delete cache[k]);
-        }
-        localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(cache));
-      } catch {}
-    }
-
-    async function fetchPlaceMediaAndInfo(place, destinationContext = "") {
-      const queryName = String(place.name || "").trim();
-      const cacheKey = (queryName + "|" + destinationContext).toLowerCase();
-      if (!queryName) return null;
-
-      if (wikiMemoryCache.has(cacheKey)) return wikiMemoryCache.get(cacheKey);
-      const disk = loadWikiPersistentCache();
-      if (disk[cacheKey]) {
-        wikiMemoryCache.set(cacheKey, disk[cacheKey]);
-        return disk[cacheKey];
-      }
-
-      const result = { images: [], wikiExtract: "", wikiTitle: "" };
-      const searchTerm = destinationContext && !queryName.toLowerCase().includes(destinationContext.toLowerCase())
-        ? queryName + " " + destinationContext
-        : queryName;
-
-      // 1. Wikimedia Commons photo search (CORS enabled with origin=*)
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 4500);
-        const commonsUrl =
-          "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6" +
-          "&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*" +
-          "&gsrsearch=" + encodeURIComponent(searchTerm);
-        const res = await fetch(commonsUrl, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          const data = await res.json();
-          const pages = Object.values(data?.query?.pages || {});
-          for (const pg of pages) {
-            const imgUrl = pg?.imageinfo?.[0]?.thumburl || pg?.imageinfo?.[0]?.url || "";
-            if (
-              imgUrl &&
-              /^https?:\/\//i.test(imgUrl) &&
-              !/\.(svg|ogg|ogv|webm|wav|flac|pdf)$/i.test(imgUrl) &&
-              !result.images.includes(imgUrl)
-            ) {
-              result.images.push(imgUrl);
-              if (result.images.length >= 3) break;
-            }
-          }
-        }
-      } catch {}
-
-      // 2. Wikipedia intro extract + page image (CORS enabled with origin=*)
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 4500);
-        const wikiUrl =
-          "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1" +
-          "&prop=extracts|pageimages&exintro=1&explaintext=1&exsentences=4&piprop=thumbnail&pithumbsize=640" +
-          "&format=json&origin=*&gsrsearch=" + encodeURIComponent(searchTerm);
-        const res = await fetch(wikiUrl, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          const data = await res.json();
-          const pages = Object.values(data?.query?.pages || {});
-          const best = pages.sort((a, b) => (a.index ?? 99) - (b.index ?? 99))[0];
-          if (best) {
-            result.wikiTitle = best.title || "";
-            result.wikiExtract = String(best.extract || "").trim();
-            const pThumb = best?.thumbnail?.source || "";
-            if (pThumb && /^https?:\/\//i.test(pThumb) && !result.images.includes(pThumb)) {
-              result.images.unshift(pThumb);
-              result.images = result.images.slice(0, 3);
-            }
-          }
-        }
-      } catch {}
-
-      wikiMemoryCache.set(cacheKey, result);
-      disk[cacheKey] = result;
-      saveWikiPersistentCache();
-      return result;
-    }
-
-    function buildGalleryUrls(place, fetchedInfo) {
-      const imgs = [];
-      if (place.image && /^https?:\/\//i.test(place.image)) imgs.push(place.image);
-      if (Array.isArray(place.images)) {
-        place.images.forEach((u) => {
-          if (typeof u === "string" && /^https?:\/\//i.test(u) && !imgs.includes(u)) imgs.push(u);
-        });
-      }
-      if (fetchedInfo && Array.isArray(fetchedInfo.images)) {
-        fetchedInfo.images.forEach((u) => {
-          if (typeof u === "string" && /^https?:\/\//i.test(u) && !imgs.includes(u)) imgs.push(u);
-        });
-      }
-      for (let i = imgs.length; i < 3; i++) {
-        imgs.push(makeScenicThumb(place.name + (i > 0 ? " · View " + (i + 1) : ""), place.category || "Highlight", i));
-      }
-      return imgs.slice(0, 3);
-    }
-
-    /* Distance & Geocoding Helpers */
+    /* Distance & Travel Time (Hours, Minutes) Helpers */
     const geoCache = new Map();
 
     function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -1870,16 +1813,31 @@
       return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
     }
 
-    function formatDistanceFromMiles(miles) {
+    function formatTravelTimeFromMiles(miles) {
+      if (typeof miles !== "number" || !Number.isFinite(miles) || miles < 0) return "";
+      // Realistic blended travel speed: ~32 mph local/short, ~58 mph regional/highway, ~460 mph long-haul flight
+      const speedMph = miles < 15 ? 28 : miles < 350 ? 56 : 420;
+      const totalMinutes = Math.max(1, Math.round((miles / speedMph) * 60));
+      const hours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      const prefix = miles >= 350 ? "~" : "~";
+      if (hours > 0) {
+        return `${prefix}${hours} hr ${mins} min`;
+      }
+      return `${prefix}0 hr ${mins} min`;
+    }
+
+    function formatDistanceAndTime(miles) {
       if (typeof miles !== "number" || !Number.isFinite(miles)) return "";
       const km = miles * 1.60934;
-      if (miles < 1) {
-        return Math.round(miles * 5280) + " ft away (" + Math.round(km * 1000) + " m)";
-      }
-      if (miles < 100) {
-        return miles.toFixed(1) + " mi away (" + km.toFixed(1) + " km)";
-      }
-      return Math.round(miles).toLocaleString() + " mi away (" + Math.round(km).toLocaleString() + " km)";
+      const distStr =
+        miles < 1
+          ? `${Math.round(miles * 5280)} ft (${Math.round(km * 1000)} m)`
+          : miles < 100
+            ? `${miles.toFixed(1)} mi (${km.toFixed(1)} km)`
+            : `${Math.round(miles).toLocaleString()} mi (${Math.round(km).toLocaleString()} km)`;
+      const timeStr = formatTravelTimeFromMiles(miles);
+      return timeStr ? `${distStr} · ${timeStr}` : distStr;
     }
 
     async function geocodePlaceQuery(query) {
@@ -2341,49 +2299,24 @@
       renderTravelToolkit();
     };
 
-    /* Place Reviews, Gallery & Extended Description Modal */
-    async function openPlaceDetailModal(place, distText = "", destinationContext = "") {
+    /* Place Reviews & Details Modal */
+    function openPlaceDetailModal(place, distAndTimeText = "") {
       modalCurrentPlace = place;
-      modalCurrentDist = distText;
       detailTitle.textContent = place.name || "Place Details";
       detailMeta.textContent = [
         place.category || "Spot",
         place.cost || "",
         place.rating ? "★ " + Number(place.rating).toFixed(1) : "",
-        distText || "",
+        distAndTimeText || "",
       ]
         .filter(Boolean)
         .join(" · ");
 
-      const fetched = await fetchPlaceMediaAndInfo(place, destinationContext);
-      const galleryUrls = buildGalleryUrls(place, fetched);
-
-      detailGallery.innerHTML = "";
-      galleryUrls.forEach((src, idx) => {
-        const img = document.createElement("img");
-        const fb = makeScenicThumb(place.name + " · View " + (idx + 1), place.category || "Spot", idx);
-        img.src = src;
-        img.alt = (place.name || "Location") + " photo " + (idx + 1);
-        img.onerror = () => {
-          if (img.src !== fb) img.src = fb;
-        };
-        detailGallery.append(img);
-      });
-
-      const baseExt =
+      detailExtDesc.textContent =
         place.extendedDescription ||
         place.description ||
         place.note ||
         "A standout stop tailored to your trip preferences, offering great atmosphere, convenient access, and memorable local character.";
-      const combinedExt =
-        fetched && fetched.wikiExtract && !place.extendedDescription
-          ? baseExt + "\n\n" + fetched.wikiExtract
-          : baseExt;
-      detailExtText.textContent = combinedExt;
-      detailSourceNote.textContent =
-        fetched && (fetched.images.length || fetched.wikiExtract)
-          ? "Photos & overview enriched via Wikimedia Commons / Wikipedia (cached locally)."
-          : "Curated trip overview & fallback visuals (no external match needed).";
 
       detailReviews.innerHTML = "";
       const revs = Array.isArray(place.reviews) && place.reviews.length
@@ -2789,20 +2722,19 @@
       }
 
       const rawPlaces = Array.isArray(td.places) ? td.places.filter((p) => p && p.name) : [];
-      const distBadgeEls = new Map();
+      const distLineEls = new Map();
       const distTextMap = new Map();
-      const thumbImgEls = new Map();
-      const distHeadLabel = el("span", "sub", "Checking distance...");
+      const distHeadLabel = el("span", "sub", "Checking distance & time...");
 
       const setAllDistances = (labelText, computeFn) => {
         distHeadLabel.textContent = labelText;
         rawPlaces.forEach((p) => {
-          const badge = distBadgeEls.get(p);
-          if (!badge) return;
+          const line = distLineEls.get(p);
+          if (!line) return;
           const val = computeFn ? computeFn(p) : "";
-          const out = val || "Distance unavailable";
+          const out = val || "Distance & time unavailable";
           distTextMap.set(p, out);
-          badge.textContent = out;
+          line.textContent = out;
         });
       };
 
@@ -2854,7 +2786,7 @@
           });
 
           routeLine = window.L.polyline(latLngs, {
-            color: "#34d399",
+            color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#34d399",
             weight: 2.5,
             opacity: 0.72,
             dashArray: "6, 8",
@@ -2879,47 +2811,18 @@
 
       if (rawPlaces.length) {
         const grid = el("div", "places-grid");
-        rawPlaces.forEach((p, idx) => {
+        rawPlaces.forEach((p) => {
           const card = el("div", "place-card");
-
-          const media = el("div", "place-media");
-          const thumbImg = document.createElement("img");
-          const fallbackSrc = makeScenicThumb(p.name, p.category || "Spot", idx);
-          thumbImg.src = p.image && /^https?:\/\//i.test(p.image) ? p.image : fallbackSrc;
-          thumbImg.alt = p.name;
-          thumbImg.loading = "lazy";
-          thumbImg.onerror = () => {
-            if (thumbImg.src !== fallbackSrc) thumbImg.src = fallbackSrc;
-          };
-          thumbImgEls.set(p, { img: thumbImg, fallback: fallbackSrc });
-          media.append(thumbImg);
-
-          const distBadge = el("span", "place-dist-badge", "Checking...");
-          distBadgeEls.set(p, distBadge);
-          media.append(distBadge);
-          card.append(media);
-
-          const body = el("div", "place-body");
           const top = el("div", "place-top");
           top.append(
             el("div", "place-name", p.name),
             el("span", "place-cat", p.category || "Spot")
           );
-          body.append(top);
+          const distLine = el("div", "place-dist-line", "Checking distance & time...");
+          distLineEls.set(p, distLine);
 
-          if (p.rating || p.reviewsCount) {
-            const rRow = el("div", "place-rating-row");
-            rRow.append(
-              svgIcon("star", "ico-sm"),
-              el("span", "", p.rating ? Number(p.rating).toFixed(1) : "4.8"),
-              el("span", "rev-count", p.reviewsCount ? "(" + p.reviewsCount + " reviews)" : "(Reviews)")
-            );
-            body.append(rRow);
-          }
-
-          if (p.note) {
-            body.append(el("div", "place-note", p.note));
-          }
+          card.append(top, distLine);
+          if (p.note) card.append(el("div", "place-note", p.note));
 
           const foot = el("div", "place-foot");
           foot.append(el("span", "place-cost", p.cost || ""));
@@ -2927,7 +2830,7 @@
           const btns = el("div", "place-btns");
           const revBtn = el("button", "btn", "Reviews");
           revBtn.type = "button";
-          revBtn.onclick = () => openPlaceDetailModal(p, distTextMap.get(p) || "", td.destination || "");
+          revBtn.onclick = () => openPlaceDetailModal(p, distTextMap.get(p) || "");
           btns.append(revBtn);
 
           const pinBtn = el("button", "btn active", "+ Pin");
@@ -2939,14 +2842,12 @@
           btns.append(pinBtn);
 
           foot.append(btns);
-          body.append(foot);
-          card.append(body);
+          card.append(foot);
           grid.append(card);
         });
         deck.append(grid);
       }
 
-      // Async distance + Wikimedia Commons photo upgrade without blocking or getting stuck
       setTimeout(async () => {
         const c = active();
         const savedHome = c?.tripState?.homeAddress || surveyDraft.answers.homeAddress || "";
@@ -2959,48 +2860,34 @@
         }
 
         if (!originCoords) {
-          setAllDistances("Set home or allow location for distance", null);
-        } else {
-          if (mapInstance && mapInstance.isConnected) {
-            window.L.marker([originCoords.lat, originCoords.lng], {
-              icon: createPinDivIcon(0, true),
-            })
-              .addTo(mapInstance)
-              .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
-          }
-
-          for (const p of rawPlaces) {
-            if (typeof p.lat !== "number" || typeof p.lng !== "number") {
-              const g = await geocodePlaceQuery(p.name + (td.destination ? " " + td.destination : ""));
-              if (g) {
-                p.lat = g.lat;
-                p.lng = g.lng;
-              }
-            }
-          }
-
-          setAllDistances("From: " + (originCoords.label || "Your Location"), (p) => {
-            if (typeof p.lat === "number" && typeof p.lng === "number") {
-              return formatDistanceFromMiles(haversineMiles(originCoords.lat, originCoords.lng, p.lat, p.lng));
-            }
-            return "";
-          });
+          setAllDistances("Set home or allow location for distance & time", null);
+          return;
         }
 
-        // Upgrade card thumbnails via Wikimedia Commons if no explicit image was provided
+        if (mapInstance && mapInstance.isConnected) {
+          window.L.marker([originCoords.lat, originCoords.lng], {
+            icon: createPinDivIcon(0, true),
+          })
+            .addTo(mapInstance)
+            .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
+        }
+
         for (const p of rawPlaces) {
-          const entry = thumbImgEls.get(p);
-          if (!entry || !entry.img.isConnected) continue;
-          if (p.image && /^https?:\/\//i.test(p.image)) continue;
-          const info = await fetchPlaceMediaAndInfo(p, td.destination || "");
-          if (info && info.images && info.images[0]) {
-            const testImg = new Image();
-            testImg.onload = () => {
-              if (entry.img.isConnected) entry.img.src = info.images[0];
-            };
-            testImg.src = info.images[0];
+          if (typeof p.lat !== "number" || typeof p.lng !== "number") {
+            const g = await geocodePlaceQuery(p.name + (td.destination ? " " + td.destination : ""));
+            if (g) {
+              p.lat = g.lat;
+              p.lng = g.lng;
+            }
           }
         }
+
+        setAllDistances("From: " + (originCoords.label || "Your Location"), (p) => {
+          if (typeof p.lat === "number" && typeof p.lng === "number") {
+            return formatDistanceAndTime(haversineMiles(originCoords.lat, originCoords.lng, p.lat, p.lng));
+          }
+          return "";
+        });
       }, 80);
 
       return deck;
@@ -3566,6 +3453,9 @@
     function sparkSvg(points, cap) {
       const vals = (points && points.length ? points : [0]).map((v) => Number(v) || 0);
       const maxVal = Math.max(cap || 1, ...vals, 1);
+      const accentHex = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#34d399";
+      const softHex = getComputedStyle(document.documentElement).getPropertyValue("--accent-soft").trim() || "#a7f3d0";
+      const { r, g, b } = hexToRgb(accentHex);
       const w = 220;
       const h = 64;
       const pad = 4;
@@ -3583,11 +3473,11 @@
       return (
         `<svg class="line-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">` +
         `<line x1="${pad}" y1="${(h / 2).toFixed(1)}" x2="${w - pad}" y2="${(h / 2).toFixed(1)}" stroke="#1e2923" stroke-width="1" stroke-dasharray="3 3"/>` +
-        (area ? `<polygon points="${area}" fill="rgba(52,211,153,0.14)"/>` : "") +
+        (area ? `<polygon points="${area}" fill="rgba(${r},${g},${b},0.16)"/>` : "") +
         (coords.length > 1
-          ? `<polyline fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>`
+          ? `<polyline fill="none" stroke="${accentHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>`
           : "") +
-        `<circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3" fill="#a7f3d0"/>` +
+        `<circle cx="${coords[coords.length - 1][0]}" cy="${coords[coords.length - 1][1]}" r="3" fill="${softHex}"/>` +
         `</svg>`
       );
     }
@@ -4044,7 +3934,7 @@
         parts.push(
           "You are in Meebo Travel mode. Give practical travel recommendations, realistic costs, timing tips, and structured options. " +
           "Whenever recommending places, stays, restaurants, or stops, append ONE JSON block at the very end of your response fenced with ```traveldata ... ``` (no extra commentary after it) using this exact shape:\n" +
-          '{"destination":"City, Country","bestTime":"Months/Season","dailyBudgetEst":150,"currency":"$","places":[{"name":"Place Name","category":"Stay|Food|Attraction|Neighborhood","lat":35.0116,"lng":135.7681,"cost":"$120/night","rating":4.8,"reviewsCount":340,"note":"Short 1-line summary","extendedDescription":"Longer helpful overview of what makes this spot special, when to go, and practical tips.","review":"Short standout visitor highlight","reviews":[{"author":"Sam R.","rating":5,"text":"Memorable experience and great location."}]}]}'
+          '{"destination":"City, Country","bestTime":"Months/Season","dailyBudgetEst":150,"currency":"$","places":[{"name":"Place Name","category":"Stay|Food|Attraction|Neighborhood","lat":35.0116,"lng":135.7681,"cost":"$120/night","rating":4.8,"note":"Short 1-line summary","extendedDescription":"Longer helpful overview of what makes this spot special, when to go, and practical tips.","review":"Short standout visitor highlight","reviews":[{"author":"Sam R.","rating":5,"text":"Memorable experience and great location."}]}]}'
         );
       }
 
