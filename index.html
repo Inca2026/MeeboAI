@@ -25,8 +25,8 @@
       --accent-hl: rgba(52, 211, 153, 0.24);
       --accent-focus-ring: rgba(52, 211, 153, 0.12);
       --accent-chip-shadow: rgba(16, 185, 129, 0.2);
-      --accent-pin-shadow: rgba(16, 185, 129, 0.55);
-      --accent-pin-ink: #052e16;
+      --accent-pin-shadow: rgba(0, 0, 0, 0.65);
+      --accent-pin-ink: #ffffff;
     }
 
     * { box-sizing: border-box; }
@@ -675,11 +675,10 @@
     .travel-map-head span:first-child { display: inline-flex; align-items: center; gap: 6px; }
     .travel-map-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .travel-map-controls .btn { padding: 3px 9px; font-size: 0.72rem; }
-    .travel-map-canvas { width: 100%; height: 280px; z-index: 1; background: #18221d; }
+    .travel-map-canvas { width: 100%; height: 300px; z-index: 1; background: #18221d; }
 
-    /* Bright, natural-toned map styling with subtle emerald-tinted contrast (no harsh full inversion) */
     .travel-map-canvas .leaflet-tile-pane {
-      filter: brightness(96%) contrast(104%) saturate(108%);
+      filter: brightness(96%) contrast(106%) saturate(110%);
     }
     .travel-map-canvas .leaflet-control-zoom a {
       background: #111814 !important;
@@ -696,35 +695,63 @@
       font-size: 10px !important;
     }
     .travel-map-canvas .leaflet-control-attribution a { color: var(--accent-soft) !important; }
+
+    /* High-contrast detailed pins */
     .meebo-pin-wrap { background: transparent !important; border: 0 !important; }
-    .meebo-pin {
-      width: 26px;
-      height: 26px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: 2px solid #ffffff;
-      box-shadow: 0 4px 12px var(--accent-pin-shadow);
-      display: flex;
+    .meebo-detail-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px 4px 6px;
+      border-radius: 999px;
+      background: #0c120f;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 16px var(--accent-pin-shadow), 0 0 0 2px var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .meebo-detail-pin:hover,
+    .meebo-detail-pin.active-pin {
+      transform: translate(-50%, -106%) scale(1.06);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8), 0 0 0 3px #ffffff;
+    }
+    .meebo-pin-badge {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #06120c;
+      font-size: 10px;
+      font-weight: 900;
     }
-    .meebo-pin span {
-      transform: rotate(45deg);
-      color: var(--accent-pin-ink);
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1;
+    .meebo-pin-label {
+      max-width: 105px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
     }
-    .meebo-pin.origin-pin {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
+    .meebo-detail-pin.origin-pin {
+      background: #082f49;
       border-color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.72), 0 0 0 2px #38bdf8;
     }
-    .meebo-pin.origin-pin span { color: #ffffff; }
+    .meebo-detail-pin.origin-pin .meebo-pin-badge {
+      background: #38bdf8;
+      color: #041b2d;
+    }
 
     .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 10px;
     }
     .place-card {
@@ -776,7 +803,7 @@
       white-space: nowrap;
     }
     .place-btns { display: flex; gap: 5px; flex-wrap: wrap; }
-    .place-btns .btn { padding: 3px 9px; font-size: 0.72rem; white-space: nowrap; }
+    .place-btns .btn { padding: 3px 8px; font-size: 0.71rem; white-space: nowrap; }
 
     .msg {
       max-width: 88%;
@@ -1698,8 +1725,8 @@
       root.setProperty("--accent-hl", `rgba(${r}, ${g}, ${b}, 0.26)`);
       root.setProperty("--accent-focus-ring", `rgba(${r}, ${g}, ${b}, 0.15)`);
       root.setProperty("--accent-chip-shadow", `rgba(${r}, ${g}, ${b}, 0.24)`);
-      root.setProperty("--accent-pin-shadow", `rgba(${r}, ${g}, ${b}, 0.55)`);
-      root.setProperty("--accent-pin-ink", "#08100c");
+      root.setProperty("--accent-pin-shadow", `rgba(0, 0, 0, 0.72)`);
+      root.setProperty("--accent-pin-ink", "#ffffff");
 
       favColorPicker.value = baseHex;
       colorSwatches.querySelectorAll(".swatch-btn").forEach((sw) => {
@@ -1756,6 +1783,7 @@
     let showSettings = false;
     let mediaMode = null;
     let pendingItems = [];
+    let screenSharing = false;
     let hideNextUserBubbleOnce = false;
     let superMode = sessionStorage.getItem("meebo_super_on") === "1";
     let deepThink = sessionStorage.getItem("meebo_deep_on") === "1";
@@ -1892,13 +1920,21 @@
       return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
     }
 
+    function getTravelMethod(miles) {
+      if (typeof miles !== "number" || !Number.isFinite(miles)) return "Drive";
+      if (miles < 15) return "Local drive";
+      if (miles < 320) return "Road trip";
+      return "Flight";
+    }
+
     function formatTravelTimeFromMiles(miles) {
       if (typeof miles !== "number" || !Number.isFinite(miles) || miles < 0) return "";
-      const speedMph = miles < 15 ? 28 : miles < 350 ? 54 : 420;
+      const method = getTravelMethod(miles);
+      const speedMph = method === "Local drive" ? 28 : method === "Road trip" ? 54 : 430;
       const totalMinutes = Math.max(1, Math.round((miles / speedMph) * 60));
       const hours = Math.floor(totalMinutes / 60);
       const mins = totalMinutes % 60;
-      return `~${hours} hr ${mins} min`;
+      return `~${hours} hr ${mins} min · ${method}`;
     }
 
     function formatDistanceAndTime(miles) {
@@ -1910,8 +1946,8 @@
           : miles < 100
             ? `${miles.toFixed(1)} mi (${km.toFixed(1)} km)`
             : `${Math.round(miles).toLocaleString()} mi (${Math.round(km).toLocaleString()} km)`;
-      const timeStr = formatTravelTimeFromMiles(miles);
-      return timeStr ? `${distStr} · ${timeStr}` : distStr;
+      const timeAndMethod = formatTravelTimeFromMiles(miles);
+      return timeAndMethod ? `${distStr} · ${timeAndMethod}` : distStr;
     }
 
     function normalizeAddressQuery(raw) {
@@ -1924,7 +1960,6 @@
           label: q.replace(/\s*\([^)]+\)/, "").trim() || "Current Location",
         };
       }
-      // If a user types only a street/road without a state or city, append a helpful hint if missing
       const hasStateOrComma = /,|\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b/i.test(q);
       if (!hasStateOrComma && /\b(road|rd|street|st|avenue|ave|lane|ln|drive|dr|way|blvd|court|ct|pike)\b/i.test(q)) {
         q = q + ", Weirton, WV";
@@ -2790,13 +2825,24 @@
       return code;
     }
 
-    function createPinDivIcon(indexNum, isOrigin = false) {
+    function categoryBadgeChar(cat) {
+      const c = String(cat || "").toLowerCase();
+      if (c.includes("food") || c.includes("dining") || c.includes("cafe") || c.includes("restaurant")) return "🍽";
+      if (c.includes("stay") || c.includes("hotel") || c.includes("resort") || c.includes("cabin")) return "🛏";
+      if (c.includes("park") || c.includes("hike") || c.includes("nature") || c.includes("trail")) return "⛰";
+      if (c.includes("museum") || c.includes("culture") || c.includes("art") || c.includes("historic")) return "🏛";
+      return "📍";
+    }
+
+    function createDetailPinIcon(indexNum, labelText, categoryText, isOrigin = false) {
+      const shortLabel = String(labelText || "").split(",")[0].trim().slice(0, 18);
+      const badge = isOrigin ? "HOME" : `#${indexNum} ${categoryBadgeChar(categoryText)}`;
       return window.L.divIcon({
         className: "meebo-pin-wrap",
-        html: `<div class="meebo-pin ${isOrigin ? "origin-pin" : ""}"><span>${isOrigin ? "H" : indexNum}</span></div>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 26],
-        popupAnchor: [0, -24],
+        html: `<div class="meebo-detail-pin ${isOrigin ? "origin-pin" : ""}"><span class="meebo-pin-badge">${escapeHtml(badge)}</span><span class="meebo-pin-label">${escapeHtml(shortLabel)}</span></div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+        popupAnchor: [0, -34],
       });
     }
 
@@ -2842,16 +2888,92 @@
         });
       };
 
-      const geoPlaces = rawPlaces.filter((p) => typeof p.lat === "number" && typeof p.lng === "number");
       let mapInstance = null;
+      let mapWrap = null;
+      let mapDiv = null;
       let routeLine = null;
-      const markers = [];
+      const markersByPlace = new Map();
+      const bounds = [];
+      const latLngs = [];
 
-      if (geoPlaces.length && window.L) {
-        const mapWrap = el("div", "travel-map-wrap");
+      const mountOrInitMap = (focusLatLng = null, focusMarker = null) => {
+        if (!mapDiv || !window.L) return;
+        if (!mapInstance) {
+          mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
+          window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            attribution: "&copy; OpenStreetMap",
+          }).addTo(mapInstance);
+
+          rawPlaces.forEach((p, idx) => {
+            if (typeof p.lat !== "number" || typeof p.lng !== "number") return;
+            const latLng = [p.lat, p.lng];
+            latLngs.push(latLng);
+            bounds.push(latLng);
+            const mk = window.L.marker(latLng, {
+              icon: createDetailPinIcon(idx + 1, p.name, p.category, false),
+            }).addTo(mapInstance);
+            mk.bindPopup(
+              "<strong>" + escapeHtml(p.name) + "</strong><br/>" +
+              escapeHtml(p.category || "") + (p.cost ? " · " + escapeHtml(p.cost) : "") +
+              (p.note ? "<br/><small>" + escapeHtml(p.note) + "</small>" : "")
+            );
+            markersByPlace.set(p, { marker: mk, latLng });
+          });
+
+          if (latLngs.length > 1) {
+            routeLine = window.L.polyline(latLngs, {
+              color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#34d399",
+              weight: 3.5,
+              opacity: 0.9,
+              dashArray: "7, 8",
+            }).addTo(mapInstance);
+          }
+        }
+        mapInstance.invalidateSize();
+        if (focusLatLng) {
+          mapInstance.setView(focusLatLng, 14, { animate: true });
+          if (focusMarker) focusMarker.openPopup();
+        } else if (bounds.length === 1) {
+          mapInstance.setView(bounds[0], 13);
+        } else if (bounds.length > 1) {
+          mapInstance.fitBounds(bounds, { padding: [36, 36] });
+        }
+      };
+
+      const focusPlaceOnMap = async (place) => {
+        if (typeof place.lat !== "number" || typeof place.lng !== "number") {
+          const g = await geocodePlaceQuery(place.name + (td.destination ? " " + td.destination : ""));
+          if (g) {
+            place.lat = g.lat;
+            place.lng = g.lng;
+          }
+        }
+        if (mapWrap) {
+          mapWrap.classList.remove("hidden");
+          mapWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        const entry = markersByPlace.get(place);
+        if (entry) {
+          mountOrInitMap(entry.latLng, entry.marker);
+        } else if (typeof place.lat === "number" && typeof place.lng === "number") {
+          const ll = [place.lat, place.lng];
+          mountOrInitMap(ll, null);
+          if (mapInstance) {
+            const mk = window.L.marker(ll, {
+              icon: createDetailPinIcon("★", place.name, place.category, false),
+            }).addTo(mapInstance);
+            mk.bindPopup("<strong>" + escapeHtml(place.name) + "</strong>").openPopup();
+          }
+        }
+      };
+
+      const hasInitialGeo = rawPlaces.some((p) => typeof p.lat === "number" && typeof p.lng === "number");
+      if ((hasInitialGeo || rawPlaces.length) && window.L) {
+        mapWrap = el("div", "travel-map-wrap" + (hasInitialGeo ? "" : " hidden"));
         const mHead = el("div", "travel-map-head");
         const mTitle = el("span");
-        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Trip Map (" + geoPlaces.length + " stops)"));
+        mTitle.append(svgIcon("map", "ico-sm"), el("span", "", "Interactive Trip Map"));
 
         const controls = el("div", "travel-map-controls");
         const fitBtn = el("button", "btn", "Fit all");
@@ -2861,56 +2983,24 @@
         controls.append(distHeadLabel, fitBtn, routeBtn);
         mHead.append(mTitle, controls);
 
-        const mapDiv = el("div", "travel-map-canvas");
+        mapDiv = el("div", "travel-map-canvas");
         mapWrap.append(mHead, mapDiv);
         deck.append(mapWrap);
 
-        setTimeout(() => {
-          if (!mapDiv.isConnected) return;
-          mapInstance = window.L.map(mapDiv, { scrollWheelZoom: false });
-          window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            maxZoom: 18,
-            attribution: "&copy; OpenStreetMap",
-          }).addTo(mapInstance);
+        routeBtn.onclick = () => {
+          if (!routeLine || !mapInstance) return;
+          const routeVisible = !routeBtn.classList.contains("active");
+          routeBtn.classList.toggle("active", routeVisible);
+          if (routeVisible) routeLine.addTo(mapInstance);
+          else routeLine.remove();
+        };
+        fitBtn.onclick = () => mountOrInitMap(null, null);
 
-          const bounds = [];
-          const latLngs = [];
-
-          geoPlaces.forEach((p, idx) => {
-            const latLng = [p.lat, p.lng];
-            latLngs.push(latLng);
-            bounds.push(latLng);
-            const mk = window.L.marker(latLng, { icon: createPinDivIcon(idx + 1, false) }).addTo(mapInstance);
-            mk.bindPopup(
-              "<strong>" + escapeHtml(p.name) + "</strong><br/>" +
-              escapeHtml(p.category || "") + (p.cost ? " · " + escapeHtml(p.cost) : "") +
-              (p.note ? "<br/><small>" + escapeHtml(p.note) + "</small>" : "")
-            );
-            markers[idx] = mk;
-          });
-
-          routeLine = window.L.polyline(latLngs, {
-            color: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#34d399",
-            weight: 3,
-            opacity: 0.85,
-            dashArray: "6, 8",
-          }).addTo(mapInstance);
-
-          let routeVisible = true;
-          routeBtn.onclick = () => {
-            routeVisible = !routeVisible;
-            routeBtn.classList.toggle("active", routeVisible);
-            if (routeVisible) routeLine.addTo(mapInstance);
-            else routeLine.remove();
-          };
-
-          const fitAllStops = () => {
-            if (bounds.length === 1) mapInstance.setView(bounds[0], 13);
-            else mapInstance.fitBounds(bounds, { padding: [32, 32] });
-          };
-          fitBtn.onclick = fitAllStops;
-          fitAllStops();
-        }, 40);
+        if (hasInitialGeo) {
+          setTimeout(() => {
+            if (mapDiv.isConnected) mountOrInitMap(null, null);
+          }, 40);
+        }
       }
 
       if (rawPlaces.length) {
@@ -2932,6 +3022,11 @@
           foot.append(el("span", "place-cost", p.cost || ""));
 
           const btns = el("div", "place-btns");
+          const mapBtn = el("button", "btn", "Map");
+          mapBtn.type = "button";
+          mapBtn.onclick = () => focusPlaceOnMap(p);
+          btns.append(mapBtn);
+
           const revBtn = el("button", "btn", "Reviews");
           revBtn.type = "button";
           revBtn.onclick = () => openPlaceDetailModal(p, distTextMap.get(p) || "");
@@ -2962,22 +3057,13 @@
         if (!originCoords) {
           originCoords = await getDeviceCoords();
         }
-        if (!originCoords && geoPlaces.length) {
-          // Fallback to Weirton, WV area when no home address or browser geolocation is resolved
+        if (!originCoords) {
           originCoords = await geocodePlaceQuery("Weirton, WV");
         }
 
         if (!originCoords) {
           setAllDistances("Set home or allow location for distance & time", null);
           return;
-        }
-
-        if (mapInstance && mapInstance.isConnected) {
-          window.L.marker([originCoords.lat, originCoords.lng], {
-            icon: createPinDivIcon(0, true),
-          })
-            .addTo(mapInstance)
-            .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
         }
 
         for (const p of rawPlaces) {
@@ -2987,6 +3073,21 @@
               p.lat = g.lat;
               p.lng = g.lng;
             }
+          }
+        }
+
+        const anyGeoNow = rawPlaces.some((p) => typeof p.lat === "number" && typeof p.lng === "number");
+        if (anyGeoNow && mapWrap && mapWrap.classList.contains("hidden")) {
+          mapWrap.classList.remove("hidden");
+        }
+        if (anyGeoNow && mapDiv && mapDiv.isConnected) {
+          mountOrInitMap(null, null);
+          if (mapInstance) {
+            window.L.marker([originCoords.lat, originCoords.lng], {
+              icon: createDetailPinIcon(0, originCoords.label || "Starting Point", "Home", true),
+            })
+              .addTo(mapInstance)
+              .bindPopup("<strong>" + escapeHtml(originCoords.label || "Starting Point") + "</strong>");
           }
         }
 
@@ -3682,6 +3783,10 @@
           ? "Ask Meebo Super..."
           : "Ask Meebo...";
 
+      screenBtn.classList.toggle("active", screenSharing);
+      screenBtn.setAttribute("aria-pressed", String(screenSharing));
+      screenBtn.textContent = screenSharing ? "Screen: On" : "Screen";
+
       superBtn.classList.toggle("active", unlocked);
       superBtn.setAttribute("aria-pressed", String(unlocked));
       superBtn.textContent = unlocked ? "On" : "Off";
@@ -3811,31 +3916,56 @@
     }
 
     let screenStream = null;
-    async function captureScreenFrame() {
+    let screenVideo = null;
+
+    function stopScreenShare() {
+      screenSharing = false;
+      if (screenVideo) {
+        screenVideo.pause();
+        screenVideo.srcObject = null;
+        screenVideo = null;
+      }
+      if (screenStream) {
+        screenStream.getTracks().forEach((t) => t.stop());
+        screenStream = null;
+      }
+      syncUI();
+    }
+
+    async function ensureScreenStream() {
       if (!navigator.mediaDevices?.getDisplayMedia) {
         throw new Error("Screen sharing isn't supported in this browser.");
       }
-      if (!screenStream || !screenStream.active) {
+      if (!screenStream || !screenStream.active || !screenStream.getVideoTracks().some((t) => t.readyState === "live")) {
         screenStream = await navigator.mediaDevices.getDisplayMedia({
           video: { frameRate: 5 },
           audio: false,
         });
+        const track = screenStream.getVideoTracks()[0];
+        if (track) {
+          track.onended = () => {
+            stopScreenShare();
+            attachStatus.textContent = "Screen share stopped";
+          };
+        }
+        screenVideo = document.createElement("video");
+        screenVideo.muted = true;
+        screenVideo.playsInline = true;
+        screenVideo.srcObject = new MediaStream([track]);
+        await screenVideo.play();
       }
-      const track = screenStream.getVideoTracks()[0];
-      const video = document.createElement("video");
-      video.muted = true;
-      video.playsInline = true;
-      video.srcObject = new MediaStream([track]);
-      await video.play();
-      await new Promise((r) => setTimeout(r, 120));
-      const fullUrl = canvasThumb(video, video.videoWidth, video.videoHeight, 1280, 0.78);
-      const thumbUrl = canvasThumb(video, video.videoWidth, video.videoHeight, 320, 0.65);
-      video.pause();
-      video.srcObject = null;
+    }
+
+    async function grabHiddenScreenFile() {
+      await ensureScreenStream();
+      await new Promise((r) => setTimeout(r, 80));
+      const w = screenVideo?.videoWidth || 1280;
+      const h = screenVideo?.videoHeight || 720;
+      const fullUrl = canvasThumb(screenVideo, w, h, 1280, 0.78);
       return {
-        kind: "bin",
-        file: { mimeType: "image/jpeg", data: fullUrl.split(",")[1], name: "screen.jpg" },
-        preview: { type: "image", src: thumbUrl, name: "Screen" },
+        mimeType: "image/jpeg",
+        data: fullUrl.split(",")[1],
+        name: "screen.jpg",
       };
     }
 
@@ -4321,14 +4451,25 @@
       if (send.disabled) return;
       const txt = m.value.trim();
       const itemsToSend = [...pendingItems];
-      if (!txt && !itemsToSend.length) return;
+      if (!txt && !itemsToSend.length && !screenSharing) return;
+
+      if (screenSharing) {
+        try {
+          const hiddenScreen = await grabHiddenScreenFile();
+          itemsToSend.push({ kind: "bin", file: hiddenScreen, preview: null });
+        } catch (err) {
+          stopScreenShare();
+          attachStatus.textContent = err.message;
+          return;
+        }
+      }
 
       recordUserHabit(txt);
       m.value = "";
       resizeComposer();
       pendingItems = [];
       drawPendingTray();
-      attachStatus.textContent = "";
+      if (!screenSharing) attachStatus.textContent = "";
 
       await runTurn(txt, itemsToSend, false);
     };
@@ -4358,12 +4499,18 @@
     };
 
     screenBtn.onclick = async () => {
+      if (screenSharing) {
+        stopScreenShare();
+        attachStatus.textContent = "";
+        return;
+      }
       try {
-        const cap = await captureScreenFrame();
-        pendingItems.push(cap);
-        drawPendingTray();
-        attachStatus.textContent = pendingItems.length + " ready";
+        await ensureScreenStream();
+        screenSharing = true;
+        attachStatus.textContent = "Screen active (sent with messages)";
+        syncUI();
       } catch (err) {
+        stopScreenShare();
         attachStatus.textContent = err.message;
       }
     };
