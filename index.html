@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>MeeboAI</title>
+  <title>Meebo</title>
   <link rel="icon" href="./favicon.ico" type="image/x-icon" />
   <style>
     * { box-sizing: border-box; }
@@ -726,12 +726,6 @@
               type="file"
               accept="image/*,audio/*,video/*,application/pdf,text/*,.js,.ts,.py,.json,.md,.csv,.html,.css"
               multiple
-              class="hidden"
-            />
-            <input
-              id="iosScreenPick"
-              type="file"
-              accept="video/*,image/*"
               class="hidden"
             />
             <div class="tool-group" aria-label="Inputs">
@@ -2156,9 +2150,9 @@
       setTimeout(() => { personaStatus.textContent = ""; }, 1400);
     };
 
-    async function handlePickedFiles(inputEl) {
-      const list = Array.from(inputEl.files || []).slice(0, 4);
-      inputEl.value = "";
+    filePick.onchange = async () => {
+      const list = Array.from(filePick.files || []).slice(0, 4);
+      filePick.value = "";
       if (!list.length) return;
       attachStatus.textContent = "Loading...";
       try {
@@ -2171,10 +2165,7 @@
       } catch (err) {
         attachStatus.textContent = err.message;
       }
-    }
-
-    filePick.onchange = () => handlePickedFiles(filePick);
-    iosScreenPick.onchange = () => handlePickedFiles(iosScreenPick);
+    };
 
     clear.onclick = () => {
       activeId = null;
@@ -2234,14 +2225,9 @@
         stopScreenShare();
         return;
       }
-      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function") {
-        attachStatus.textContent = "Pick a screen recording or image";
-        iosScreenPick.click();
-        return;
-      }
       try {
         screenStream = await navigator.mediaDevices.getDisplayMedia({
-          video: true,
+          video: { frameRate: 5 },
           audio: false,
         });
         screenVideo = document.createElement("video");
@@ -2250,16 +2236,12 @@
         screenVideo.srcObject = screenStream;
         await screenVideo.play();
 
-        const track = screenStream.getVideoTracks()[0];
-        if (track) track.onended = stopScreenShare;
+        screenStream.getVideoTracks()[0].onended = stopScreenShare;
         screenBtn.classList.add("active");
         screenBtn.setAttribute("aria-pressed", "true");
         screenBtn.textContent = "Screen: Live";
-        attachStatus.textContent = "";
       } catch {
         stopScreenShare();
-        attachStatus.textContent = "Screen capture unavailable — pick a recording";
-        iosScreenPick.click();
       }
     };
 
